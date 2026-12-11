@@ -1,7 +1,5 @@
 import type { Config } from "@puckeditor/core";
 
-const mono = { fontFamily: '"Space Mono", monospace' };
-
 export const portfolioConfig = {
   categories: {
     layout: { title: "Structure", components: ["Hero", "Statement", "ProjectFeature", "ProjectGrid", "ExperienceList", "Contact"] },
@@ -112,7 +110,7 @@ export const portfolioConfig = {
       ),
     },
   },
-};
+} satisfies Config;
 
 export const starterLayouts = {
   home: {
