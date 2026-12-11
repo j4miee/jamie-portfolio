@@ -115,3 +115,106 @@ body{background:var(--paper);color:var(--blue);font-family:"Space Grotesk",Arial
  .editor-workspace{height:calc(100vh - 124px);min-height:480px}
  .editor-footnote{font-size:7px;padding:0 10px}
 }
+
+
+/* Screenshot-matched blue editorial portfolio */
+:root{--blue:#101df5;--paper:#fff;--line:rgba(16,29,245,.9);--mono:"Space Mono",monospace}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--blue);font-family:"Space Grotesk",Arial,sans-serif}
+.site-header{height:70px;padding:0;display:grid;grid-template-columns:70px 1fr 66px;border:0;border-bottom:1px solid var(--line);background:#fff;color:var(--blue);font:inherit;text-transform:none}
+.header-back,.header-email{height:100%;display:grid;place-items:center;border:0;border-right:1px solid var(--line);background:transparent;color:var(--blue);font:28px "Space Grotesk",sans-serif;cursor:pointer}
+.header-main{height:100%;display:flex;align-items:center;gap:26px;padding:0 32px}
+.wordmark{font:500 24px "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.site-header nav{display:flex;justify-content:flex-start;gap:25px;font:24px "Space Grotesk",sans-serif;text-transform:lowercase}
+.site-header nav a:hover,.header-email:hover{opacity:.55}
+.header-email{border-right:0;border-left:1px solid var(--line);font-size:25px}
+.section-pad{padding-left:7.3%;padding-right:7.3%}
+.home-intro{position:relative;min-height:calc(100svh - 70px);padding:5vh 7.3% 36px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.home-hero-grid{position:relative;min-height:0;flex:1;display:flex;align-items:center;overflow:hidden}
+.home-hero-grid h1{position:relative;z-index:1;width:100%;margin:0;font:400 clamp(110px,24vw,390px)/.84 "Space Grotesk",sans-serif;letter-spacing:-.095em}
+.home-hero-grid h1 span{display:block;white-space:nowrap}
+.home-hero-grid h1 span:last-child{text-align:right}
+.hero-pattern{position:absolute;inset:5% 0;background-image:radial-gradient(rgba(16,29,245,.13) .7px,transparent .9px);background-size:8px 8px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);opacity:.45}
+.intro-bottom{display:flex;justify-content:space-between;align-items:flex-end;font:20px "Space Grotesk",sans-serif;gap:25px}
+.intro-bottom p{max-width:780px;line-height:1.1;margin:0}
+.intro-bottom a{font:16px var(--mono);border:1px solid var(--blue);padding:9px 18px}
+.scroll-cue{position:absolute;left:20px;bottom:36%;width:56px;height:56px;border-radius:50%;background:var(--blue);color:white;display:grid;place-items:center;font:40px "Space Grotesk";z-index:2}
+.home-skills{height:80px;display:flex;align-items:center;gap:52px;overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#777;font:22px "Space Grotesk",sans-serif}
+.home-skills span{display:flex;align-items:center;gap:45px;flex:none}.home-skills i{width:21px;height:21px;border:1px solid var(--blue);border-radius:50%;display:block}
+.selected-work{padding-top:70px;padding-bottom:85px}
+.section-heading{border:0;border-top:1px solid var(--line);padding-top:12px;margin-bottom:40px;font:14px var(--mono);color:var(--blue)}
+.project-grid,.works-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;row-gap:52px}
+.project-image{aspect-ratio:1.12/1;border-radius:9px;background:#e8e8e8}
+.project-image img{object-fit:cover}
+.project-number{display:none}
+.project-card-meta{padding:13px 0 0;align-items:baseline}
+.project-card-meta h2{font-size:clamp(22px,3vw,38px);font-weight:400;letter-spacing:-.05em}
+.project-card-meta>span{font:12px var(--mono);text-transform:none}
+.all-works-link{margin-top:55px;padding:20px 0;border-color:var(--line);font:20px "Space Grotesk",sans-serif}
+.experience-section{padding-top:55px;padding-bottom:70px;border-top:1px solid var(--line)}
+.experience-list{border-color:var(--line)}
+.experience-row{border-color:var(--line);font-size:20px;color:#777;padding:14px 12px;grid-template-columns:1fr 1fr 150px;letter-spacing:0}
+.experience-row span:last-child{font:16px var(--mono);color:var(--blue);padding-top:2px}
+.experience-summary{display:flex;justify-content:space-between;gap:30px;padding:50px 12px;border-bottom:1px solid var(--line);font-size:24px;color:#777}
+.experience-summary p{max-width:680px;margin:0}.experience-summary span{font:16px var(--mono);color:var(--blue)}
+.home-image-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 2% 75px}
+.home-image-pair img{width:100%;height:420px;object-fit:cover;border-radius:8px}
+.hire-section{border-top:1px solid var(--line);padding-top:40px;padding-bottom:42px}
+.hire-section h2{font:400 clamp(110px,22vw,330px)/.82 "Space Grotesk",sans-serif;letter-spacing:-.095em;margin:30px 0 45px;white-space:nowrap}
+.hire-email{display:inline-block;font:clamp(22px,3vw,40px) var(--mono);margin-bottom:45px}
+.hire-links{display:flex;align-items:center;gap:12px;font:16px var(--mono)}
+.hire-links a{border:1px solid var(--blue);border-radius:9px;padding:7px 20px}
+.hire-links span{margin-left:auto}
+.site-footer{padding:0 7.3%;border:0;border-top:1px solid var(--line);font:20px "Space Grotesk",sans-serif;text-transform:uppercase}
+.footer-copy{padding:16px 0;border-bottom:1px solid var(--line)}
+.footer-legal{padding:18px 0;text-align:right;font-size:13px}
+.about-intro{padding-top:32px;padding-bottom:60px}
+.about-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:10%;padding:18px 0 35px;font-size:24px;line-height:1.05}
+.about-intro-grid>div:first-child{max-width:660px}.about-intro-grid p{margin:0 0 20px}
+.qualification{text-align:right}.qualification span{display:block}
+.about-profile{max-width:1000px;color:#777;font-size:22px;line-height:1.2;margin:10px 0 0}
+.about-skills{margin-top:0}
+.about-portrait{padding-top:45px;padding-bottom:85px;display:grid;grid-template-columns:40% 1fr;gap:7%}
+.portrait-placeholder{background:#d4d4d4;min-height:500px;display:grid;place-items:center;color:#777;font:12px var(--mono)}
+.about-experience .section-heading{margin-bottom:20px}
+.works-index{padding:25px 7.3% 65px}
+.work-title-list{border-top:1px solid var(--line)}
+.work-title-list a{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:15px 0 18px;font:clamp(42px,6vw,82px)/1 "Space Grotesk",sans-serif;letter-spacing:-.06em}
+.work-title-list a:hover{background:#f7f7ff;padding-left:20px}
+.work-title-list small{font:13px var(--mono)}
+.works-gallery{padding-bottom:90px}
+.about-hero,.about-copy,.about-disciplines{color:var(--blue)}
+@media(max-width:700px){
+ .site-header{height:58px;grid-template-columns:48px 1fr 48px}
+ .header-main{padding:0 12px;gap:16px}.wordmark{font-size:15px}
+ .site-header nav{font-size:16px;gap:15px}
+ .header-back,.header-email{font-size:21px}
+ .section-pad{padding-left:7%;padding-right:7%}
+ .home-intro{min-height:calc(78svh - 58px);padding:4vh 7% 24px}
+ .home-hero-grid h1{font-size:25vw;line-height:.88}
+ .intro-bottom{font-size:14px}.intro-bottom p{max-width:75%}.intro-bottom a{font-size:10px;padding:7px 10px}
+ .scroll-cue{left:8px;bottom:35%;width:42px;height:42px;font-size:29px}
+ .home-skills{height:58px;font-size:15px;gap:25px}.home-skills span{gap:23px}.home-skills i{width:15px;height:15px}
+ .selected-work{padding-top:40px;padding-bottom:55px}.section-heading{font-size:10px;margin-bottom:24px}
+ .project-grid,.works-grid{grid-template-columns:1fr;row-gap:30px}
+ .project-image{aspect-ratio:1.2/1}.project-card-meta h2{font-size:25px}.project-card-meta>span{font-size:9px}
+ .experience-section{padding-top:35px;padding-bottom:45px}
+ .experience-row{grid-template-columns:1.2fr .8fr 68px;font-size:13px;padding:13px 4px}
+ .experience-row span:last-child{font-size:9px}
+ .experience-summary{padding:28px 4px;font-size:17px}.experience-summary span{font-size:10px}
+ .home-image-pair{grid-template-columns:1fr;gap:12px;padding:0 3% 45px}
+ .home-image-pair img{height:300px}
+ .hire-section{padding-top:25px;padding-bottom:25px}.hire-section h2{font-size:21vw;margin:30px 0}
+ .hire-email{font-size:18px;margin-bottom:30px}.hire-links{font-size:9px;flex-wrap:wrap;gap:8px}
+ .hire-links a{padding:6px 12px}.hire-links span{width:100%;margin:15px 0 0}
+ .site-footer{padding:0 7%;font-size:13px}
+ .footer-copy{padding:13px 0}.footer-legal{font-size:10px;padding:13px 0}
+ .about-intro{padding-top:22px;padding-bottom:40px}
+ .about-intro-grid{grid-template-columns:1fr;gap:18px;font-size:19px}
+ .qualification{text-align:left;font-size:15px}.about-profile{font-size:17px}
+ .about-portrait{grid-template-columns:1fr;gap:35px;padding-top:25px;padding-bottom:55px}
+ .portrait-placeholder{min-height:360px}
+ .works-index{padding:20px 7% 45px}.work-title-list a{font-size:10vw;padding:13px 0}
+ .work-title-list small{font-size:9px}
+ .works-gallery{padding-bottom:55px}
+}
