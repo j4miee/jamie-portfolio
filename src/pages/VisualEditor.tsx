@@ -83,6 +83,7 @@ export default function VisualEditor() {
         {loading ? <div className="editor-loading">Preparing {pageLabel.toLowerCase()}…</div> : (
           <Puck
             key={page}
+            height="100%"
             config={portfolioConfig}
             data={data}
             onChange={onChange}
