@@ -1,4 +1,5 @@
 import type { Config } from "@puckeditor/core";
+import { CmsProjectGrid, CmsExperienceList } from "./CmsBlocks";
 
 export const portfolioConfig = {
   categories: {
@@ -69,13 +70,7 @@ export const portfolioConfig = {
         intro: { type: "textarea", label: "Optional introduction" },
       },
       defaultProps: { heading: "/ SELECTED WORKS", subheading: "2023 — 26", intro: "A selection of recent projects." },
-      render: ({ heading, subheading, intro }) => (
-        <section className="selected-work section-pad">
-          <div className="section-heading"><span>{heading}</span><span>{subheading}</span></div>
-          <p className="editor-cms-note">{intro} Project cards will be connected to your Projects collection in the next stage.</p>
-          <div className="editor-grid-sample"><span>PROJECT COLLECTION</span><span>MANAGED IN CMS ↗</span></div>
-        </section>
-      ),
+      render: ({ heading, subheading, intro }) => <CmsProjectGrid heading={heading} subheading={subheading} intro={intro} />,
     },
     ExperienceList: {
       label: "Experience timeline",
@@ -85,13 +80,7 @@ export const portfolioConfig = {
         description: { type: "textarea", label: "Supporting text" },
       },
       defaultProps: { heading: "/ EXPERIENCE", note: "SELECTED ROLES", description: "Your roles and dates will be managed from the Experience collection." },
-      render: ({ heading, note, description }) => (
-        <section className="experience-section section-pad">
-          <div className="section-heading"><span>{heading}</span><span>{note}</span></div>
-          <p className="editor-cms-note">{description}</p>
-          <div className="experience-list"><div className="experience-row"><span>Role title</span><span>Organisation</span><span>2026 —</span></div></div>
-        </section>
-      ),
+      render: ({ heading, note, description }) => <CmsExperienceList heading={heading} note={note} description={description} />,
     },
     Contact: {
       label: "Contact / hire me",
