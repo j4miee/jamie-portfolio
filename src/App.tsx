@@ -15,15 +15,30 @@ function SiteShell(){
   useEffect(()=>{
     window.scrollTo(0,0);
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const nodes=Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
-    if(!reduced&&"IntersectionObserver" in window){
-      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-        if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}
-      }),{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+    const observeReveals=(root:ParentNode,observer?:IntersectionObserver)=>{
+      const nodes=Array.from(root.querySelectorAll<HTMLElement>(".reveal"));
+      if(reduced||!observer){nodes.forEach(node=>node.classList.add("is-visible"));return;}
       nodes.forEach(node=>observer.observe(node));
-      return()=>observer.disconnect();
+    };
+    if(reduced||!("IntersectionObserver" in window)){
+      observeReveals(document);
+      return;
     }
-    nodes.forEach(node=>node.classList.add("is-visible"));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}
+    }),{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+    observeReveals(document,observer);
+    const mutationObserver=new MutationObserver(records=>{
+      records.forEach(record=>record.addedNodes.forEach(node=>{
+        if(node instanceof HTMLElement){
+          if(node.matches(".reveal"))observer.observe(node);
+          observeReveals(node,observer);
+        }
+      }));
+    });
+    const target=document.querySelector("main")||document.body;
+    mutationObserver.observe(target,{childList:true,subtree:true});
+    return()=>{observer.disconnect();mutationObserver.disconnect();};
   },[location.pathname]);
   useEffect(()=>{
     if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
