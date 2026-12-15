@@ -15,7 +15,7 @@ export const portfolioConfig = {
         description: { type: "textarea", label: "Introduction" },
         location: { type: "text", label: "Location" },
       },
-      defaultProps: { eyebrow: "INDEPENDENT DESIGNER", firstLine: "JAMIE", secondLine: "GOUGH", description: "Focussed on brand systems, motion, web and experience design.", location: "MANCHESTER, UK" },
+      defaultProps: { eyebrow: "INDEPENDENT DESIGNER", firstLine: "JAMIE", secondLine: "GOUGH", description: "Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design.", location: "MANCHESTER, UK" },
       render: ({ eyebrow = "INDEPENDENT DESIGNER", firstLine = "JAMIE", secondLine = "GOUGH", description = "Focussed on brand systems, motion, web and experience design.", location = "MANCHESTER, UK" }) => (
         <section className="home-intro editor-hero">
           <div className="intro-kicker"><span>{eyebrow}</span><span>{location}</span></div>
@@ -38,7 +38,7 @@ export const portfolioConfig = {
         text: { type: "textarea", label: "Statement" },
         columns: { type: "select", label: "Text width", options: [{ label: "Wide", value: "wide" }, { label: "Narrow", value: "narrow" }] },
       },
-      defaultProps: { eyebrow: "/ ABOUT MY PRACTICE", note: "DESIGNING GRAPHICALLY", text: "My work focusses primarily on brand identity, motion design but also extends into campaign, 3D design and web development.", columns: "wide" },
+      defaultProps: { eyebrow: "/ ABOUT MY PRACTICE", note: "DESIGNING GRAPHICALLY", text: "My work focusses primarily on brand identity and motion design, but also extends into campaign, 3D design and web development.", columns: "wide" },
       render: ({ eyebrow, note, text, columns }) => (
         <section className="approach-section section-pad">
           <div className="section-heading"><span>{eyebrow}</span><span>{note}</span></div>
