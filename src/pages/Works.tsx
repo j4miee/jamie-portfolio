@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { MouseEvent } from "react";
 import Footer from "../components/Footer";
 import { supabase } from "../lib/supabase";
 
@@ -25,7 +26,7 @@ export default function Works(){
   void supabase.from("projects").select("id,title,slug,cover_image,category,year,project_url").eq("is_published",true).order("sort_order").then(({data})=>{if(alive&&data?.length)setProjects(data as Project[]);});
   return()=>{alive=false;};
  },[]);
- const movePreview=(event:React.MouseEvent<HTMLDivElement>)=>setCursor({x:event.clientX,y:event.clientY});
+ const movePreview=(event:MouseEvent<HTMLDivElement>)=>setCursor({x:event.clientX,y:event.clientY});
  return <><section className="works-index">
   <div className="section-heading"><span>/ SELECTED WORKS</span></div>
   <div className="work-title-list" onMouseLeave={()=>setActive(null)} onMouseMove={movePreview}>
