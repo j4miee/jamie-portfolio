@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Works from "./pages/Works";
-import Admin from "./pages/Admin";
+import Admin from "./pages/Admin";\nimport DynamicPage from "./pages/DynamicPage";
 import SiteNavigation from "./components/SiteNavigation";
 import PublishedPage from "./components/PublishedPage";
 
@@ -49,7 +49,7 @@ function SiteShell(){
         <Route path="/" element={<PublishedPage slug="home" fallback={<Home/>}/>}/>
         <Route path="/about" element={<PublishedPage slug="about" fallback={<About/>}/>}/>
         <Route path="/works/*" element={<PublishedPage slug="works" fallback={<Works/>}/>}/>
-        <Route path="*" element={<PublishedPage slug="home" fallback={<Home/>}/>}/>
+        <Route path="*" element={<DynamicPage/>}/>
       </Routes>
     </main>
     <div className="site-grid-lines" aria-hidden="true"><span/><span/></div>
