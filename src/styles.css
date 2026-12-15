@@ -773,3 +773,49 @@ main{position:relative;z-index:1}
 .editor-hero .home-hero-grid h1 span{
   display:block!important;
 }
+
+
+/* Works index: clean title-only rows with cursor-following project artwork. */
+.works-index{position:relative;padding:28px 7.3% 100px;min-height:70vh}
+.works-index>.section-heading{margin-bottom:26px}
+.work-title-list{position:relative;border-top:1px solid var(--line)}
+.work-title-list .work-row{
+ position:relative;display:grid;grid-template-columns:0fr minmax(0,1fr);align-items:center;
+ min-height:clamp(76px,9vw,126px);padding:0;border-top:0;border-bottom:1px solid var(--line);
+ color:var(--blue);text-decoration:none;overflow:hidden;
+}
+.work-title-list .work-index-number,.work-title-list .work-category,.work-title-list .work-year{display:none!important}
+.work-title-list .work-row-arrow{
+ display:block;overflow:hidden;width:0;opacity:0;transform:translateX(-10px);
+ font:clamp(20px,2.6vw,34px)/1 "Space Grotesk",sans-serif;
+ transition:width .32s ease,opacity .25s ease,transform .32s ease;
+}
+.work-title-list .work-name{
+ display:block;min-width:0;font:400 clamp(30px,5.2vw,76px)/1.05 "Space Grotesk",sans-serif;
+ letter-spacing:-.065em;transform:translateX(0);
+ transition:transform .32s cubic-bezier(.2,.7,.2,1),opacity .2s ease;
+}
+.work-title-list .work-row:hover .work-row-arrow,
+.work-title-list .work-row:focus-visible .work-row-arrow,
+.work-title-list .work-row.active .work-row-arrow{
+ width:34px;opacity:1;transform:translateX(0)
+}
+.work-title-list .work-row:hover .work-name,
+.work-title-list .work-row:focus-visible .work-name,
+.work-title-list .work-row.active .work-name{transform:translateX(4px)}
+.work-cursor-preview{
+ position:fixed;z-index:1000;width:min(300px,34vw);aspect-ratio:1.45/1;
+ pointer-events:none;overflow:hidden;background:#eee;
+ opacity:1;transform:translate3d(0,0,0) scale(1);
+ transition:opacity .22s ease,transform .28s cubic-bezier(.2,.7,.2,1);
+ box-shadow:0 10px 35px rgba(0,0,0,.12)
+}
+.work-cursor-preview img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){
+ .works-index{padding:22px 14px 65px}
+ .work-title-list .work-row{min-height:76px}
+ .work-title-list .work-name{font-size:clamp(28px,8vw,44px)}
+ .work-title-list .work-row-arrow{font-size:22px}
+ .work-cursor-preview{display:none}
+}
+@media(hover:none),(pointer:coarse){.work-cursor-preview{display:none}}
