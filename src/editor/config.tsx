@@ -139,7 +139,8 @@ export const portfolioConfig = {
         const srcDoc = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent}' + (css || "") + '</style></head><body>' + (html || "") + '<script>' + (javascript || "") + '</scr' + 'ipt></body></html>';
         return <iframe title="Custom embedded section" sandbox="allow-scripts" srcDoc={srcDoc} style={{width:"100%",height:Math.max(80,Math.min(1200,Number(height)||240)) + "px",border:0,display:"block"}} />;
       },
-    },    Contact: {
+    },
+    Contact: {
       label: "Contact / hire me",
       fields: {
         eyebrow: { type: "text", label: "Eyebrow" },
