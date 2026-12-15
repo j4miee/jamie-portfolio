@@ -1,36 +1,27 @@
-# Visual editor setup
+# Visual editor and portfolio CMS
 
-The portfolio visual editor is available at `/admin/editor`.
+The portfolio editor is available at `/admin/editor`. It uses Puck for drag-and-drop page composition and Supabase for draft/published layouts and CMS collections.
 
-## Frontend environment
+## Environment
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the hosting environment. Never expose a service-role key in browser code.
 
-Set these build-time variables in the hosting provider:
+## Admin access
+The authenticated Supabase user must have app metadata `{ "role": "admin" }`. This is enforced by database row-level security.
 
-- `VITE_SUPABASE_URL`: the Jamie Portfolio Supabase project URL.
-- `VITE_SUPABASE_ANON_KEY`: the project's publishable key (or legacy anon key).
+## Database setup
+Apply all SQL files in `supabase/migrations` in order. The new portfolio CMS migration creates:
+- `site_navigation`: sortable, hideable links and external links.
+- `projects`: editable project metadata, cover images, order and publish state.
+- `experience`: editable roles and timeline order.
+- `page_layouts`: page builder draft and published JSON.
 
-Never put a Supabase service-role or secret key in a `VITE_*` variable.
+The new migration seeds the navigation and six existing homepage projects. It does not overwrite existing project records.
 
-## Administrator access
+## Publishing
+The public routes read `page_layouts.published_data` and render published Puck layouts when present. Until a page has a published layout, the existing React page remains the fallback. Drafts remain private to admins under RLS.
 
-The editor requires a Supabase Auth user whose **app metadata** contains:
+## Media
+Project cover images currently accept hosted image URLs. Supabase Storage upload and media library are the next media-specific enhancement; do not use a service-role key in the browser.
 
-```json
-{ "role": "admin" }
-```
-
-This must be app metadata, not user-editable user metadata. The database checks this claim with Row Level Security. The frontend also checks it before showing the editor.
-
-## Current editor scope
-
-The first version provides a Puck-based visual editor for Home, About and Works layouts, with portfolio-specific blocks, desktop/tablet/mobile preview, draft saving and publishing to `public.page_layouts`.
-
-The existing public React pages remain the fallback until the published-layout renderer and CMS collections are connected. Publishing a layout currently stores the published JSON; it does not yet replace the public page.
-
-## Next implementation steps
-
-1. Connect the published page renderer to `page_layouts.published_data`.
-2. Connect Project Grid and Experience blocks to the existing CMS tables.
-3. Add media upload/browsing through Supabase Storage.
-4. Add revision history and restore.
-5. Verify the complete build and deployment.
+## Grid system
+The site uses a single shared CSS grid token and two fixed vertical guides. The guides are viewport-fixed so they begin at the navigation and continue to the bottom of the page. Content sections use the same spacing tokens, preventing independent section gutters from drifting.
