@@ -16,7 +16,7 @@ export const portfolioConfig = {
         location: { type: "text", label: "Location" },
       },
       defaultProps: { eyebrow: "INDEPENDENT DESIGNER", firstLine: "JAMIE", secondLine: "GOUGH", description: "Focussed on brand systems, motion, web and experience design.", location: "MANCHESTER, UK" },
-      render: ({ eyebrow, firstLine, secondLine, description, location }) => (
+      render: ({ eyebrow = "INDEPENDENT DESIGNER", firstLine = "JAMIE", secondLine = "GOUGH", description = "Focussed on brand systems, motion, web and experience design.", location = "MANCHESTER, UK" }) => (
         <section className="home-intro editor-hero">
           <div className="intro-kicker"><span>{eyebrow}</span><span>{location}</span></div>
           <div className="home-hero-grid">
