@@ -39,6 +39,34 @@ create table if not exists public.experience (
   updated_at timestamptz not null default now()
 );
 
+-- The project already has an earlier CMS schema. Add the fields used by this
+-- portfolio editor without replacing or discarding the existing CMS columns.
+alter table public.projects add column if not exists category text not null default '';
+alter table public.projects add column if not exists year text not null default '';
+alter table public.projects add column if not exists image_alt text not null default '';
+alter table public.projects add column if not exists project_url text not null default '';
+alter table public.projects add column if not exists description text not null default '';
+alter table public.projects add column if not exists is_featured boolean not null default false;
+alter table public.projects add column if not exists is_published boolean not null default true;
+
+update public.projects
+set category = coalesce(nullif(category,''), array_to_string(categories,' / '), ''),
+    year = coalesce(nullif(year,''), year_label, ''),
+    description = coalesce(nullif(description,''), summary, ''),
+    is_featured = featured,
+    is_published = published,
+    project_url = coalesce(nullif(project_url,''), '/works/' || slug);
+
+alter table public.experience add column if not exists date_label text not null default '';
+alter table public.experience add column if not exists is_visible boolean not null default true;
+
+update public.experience
+set date_label = coalesce(nullif(date_label,''), case
+      when start_date is not null and end_date is not null then start_date || ' — ' || end_date
+      when start_date is not null then start_date || ' —'
+      else '' end),
+    is_visible = published;
+
 alter table public.site_navigation enable row level security;
 alter table public.projects enable row level security;
 alter table public.experience enable row level security;
