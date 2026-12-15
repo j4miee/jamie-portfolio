@@ -1,0 +1,15 @@
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase";
+
+type Project={id:string;title:string;slug:string;category:string;year:string;cover_image:string;project_url:string};
+type Role={id:string;role:string;organisation:string;date_label:string};
+export function CmsProjectGrid({heading="/ SELECTED WORKS",subheading="2023 — 26",intro=""}:{heading?:string;subheading?:string;intro?:string}){
+ const [items,setItems]=useState<Project[]>([]);
+ useEffect(()=>{if(!supabase)return;let alive=true;void supabase.from("projects").select("id,title,slug,category,year,cover_image,project_url").eq("is_published",true).order("sort_order").then(({data})=>{if(alive&&data)setItems(data as Project[]);});return()=>{alive=false;};},[]);
+ return <section className="selected-work section-pad editor-project-collection"><div className="section-heading"><span>{heading}</span><span>{subheading}</span></div>{intro&&<p className="editor-collection-intro">{intro}</p>}<div className="project-grid">{items.map((p,i)=><a className="project-card" href={p.project_url||`/works/${p.slug}`} key={p.id}><div className="project-image"><img src={p.cover_image} alt={p.title} loading="lazy"/><span className="project-number">{String(i+1).padStart(2,"0")}</span><span className="project-arrow">↗</span></div><div className="project-card-meta"><h2>{p.title}</h2><span>{p.category} / {p.year}</span></div></a>)}</div></section>;
+}
+export function CmsExperienceList({heading="/ EXPERIENCE",note="SELECTED ROLES",description=""}:{heading?:string;note?:string;description?:string}){
+ const [items,setItems]=useState<Role[]>([]);
+ useEffect(()=>{if(!supabase)return;let alive=true;void supabase.from("experience").select("id,role,organisation,date_label").eq("is_visible",true).order("sort_order").then(({data})=>{if(alive&&data)setItems(data as Role[]);});return()=>{alive=false;};},[]);
+ return <section className="experience-section section-pad"><div className="section-heading"><span>{heading}</span><span>{note}</span></div>{description&&<p className="editor-collection-intro">{description}</p>}<div className="experience-list">{items.map(item=><div className="experience-row" key={item.id}><span>{item.role}</span><span>{item.organisation}</span><span>{item.date_label}</span></div>)}</div></section>;
+}
