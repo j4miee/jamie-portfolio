@@ -49,7 +49,7 @@ function SiteShell(){
         <Route path="/" element={<PublishedPage slug="home" fallback={<Home/>}/>}/>
         <Route path="/about" element={<PublishedPage slug="about" fallback={<About/>}/>}/>
         <Route path="/works/*" element={<PublishedPage slug="works" fallback={<Works/>}/>}/>
-        <Route path="*" element={<DynamicPage/>}/>
+        <Route path="/:slug" element={<DynamicPage/>}/>\n        <Route path="*" element={<DynamicPage/>}/>
       </Routes>
     </main>
     <div className="site-grid-lines" aria-hidden="true"><span/><span/></div>
