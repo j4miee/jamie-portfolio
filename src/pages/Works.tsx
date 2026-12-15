@@ -31,7 +31,7 @@ export default function Works(){
   <div className="section-heading"><span>/ SELECTED WORKS</span></div>
   <div className="work-title-list" onMouseLeave={()=>setActive(null)} onMouseMove={movePreview}>
    {projects.map((project)=><a className={active?.slug===project.slug?"work-row active":"work-row"} href={project.project_url||`/works/${project.slug}`} key={project.id||project.slug} onMouseEnter={()=>setActive(project)} onFocus={()=>setActive(project)} onBlur={()=>setActive(null)}>
-    <span className="work-row-arrow" aria-hidden="true">↗</span>
+    <span className="work-row-arrow" aria-hidden="true">←</span>
     <span className="work-name">{project.title}</span>
    </a>)}
   </div>
