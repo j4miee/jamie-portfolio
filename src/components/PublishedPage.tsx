@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { Render } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import { portfolioConfig } from "../editor/config";
