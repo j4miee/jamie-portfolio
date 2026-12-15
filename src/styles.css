@@ -445,3 +445,42 @@ main{position:relative;z-index:1}
   .nav-toggle{display:flex;right:var(--header-cell);width:var(--header-cell);height:var(--header-cell);border-left:1px solid var(--grid-line)}
   .header-email{font-size:20px}
 }
+
+
+/* Align page guides with the navigation's square control boundaries.
+   Content starts 24px inside the central column, leaving consistent breathing room. */
+:root{
+  --grid-gutter:calc(var(--header-cell) + 24px);
+  --content-left:var(--grid-gutter);
+  --content-right:var(--grid-gutter);
+}
+.site-grid-lines span:first-child{left:var(--header-cell)}
+.site-grid-lines span:last-child{right:var(--header-cell)}
+
+/* Keep the CMS hero typography visible immediately, independent of motion scripts. */
+.editor-hero .name-lockup,
+.editor-hero .name-lockup h1{
+  opacity:1!important;
+  visibility:visible!important;
+}
+.editor-hero .name-lockup{
+  position:relative;
+  z-index:1;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+}
+.editor-hero .name-jamie,
+.editor-hero .name-gough{
+  display:block;
+  opacity:1!important;
+  visibility:visible!important;
+  color:var(--blue);
+}
+@media(max-width:700px){
+  :root{--grid-gutter:calc(var(--header-cell) + 24px)}
+  .editor-hero{min-height:calc(78svh - var(--header-cell));padding-top:18px;padding-bottom:24px}
+  .editor-hero .name-lockup{padding:8vh 0}
+}
