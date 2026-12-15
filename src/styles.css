@@ -484,3 +484,69 @@ main{position:relative;z-index:1}
   .editor-hero{min-height:calc(78svh - var(--header-cell));padding-top:18px;padding-bottom:24px}
   .editor-hero .name-lockup{padding:8vh 0}
 }
+
+
+/* Final grid authority: the fixed guides are the only vertical separators. */
+.header-back{border-right:0!important}
+.header-email{border-left:0!important}
+.nav-toggle{border-left:0!important}
+.site-grid-lines{z-index:45}
+.site-grid-lines span{width:1px;min-width:1px;max-width:1px;opacity:1;transform:translateZ(0)}
+.site-header{border-bottom:1px solid var(--blue)}
+/* The content edge is inset 24px from the guide; do not alter the header geometry. */
+.section-pad,.home-intro,.works-index,.site-footer,.about-intro,.about-portrait{
+  padding-left:calc(var(--header-cell) + 24px);
+  padding-right:calc(var(--header-cell) + 24px);
+}
+.approach-section,.kirb-feature{margin-left:calc(var(--header-cell) + 24px);margin-right:calc(var(--header-cell) + 24px)}
+.home-skills{padding-left:calc(var(--header-cell) + 24px)}
+.selected-work{padding-top:clamp(52px,8vw,112px);padding-bottom:clamp(70px,10vw,130px)}
+.project-grid,.works-grid{grid-template-columns:minmax(0,1fr);row-gap:clamp(38px,6vw,76px)}
+.project-image{aspect-ratio:2.15/1}
+.project-image img{transform:translate3d(0,var(--parallax-y,0px),0) scale(1.035);will-change:transform}
+.project-card:hover .project-image img{transform:translate3d(0,var(--parallax-y,0px),0) scale(1.075)}
+.project-card{transition:opacity .35s ease}
+.project-card-meta{padding-top:15px}
+.project-card-meta h2{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.project-card:hover .project-card-meta h2{transform:translateX(8px)}
+.home-hero-grid h1,.editor-hero .name-lockup h1,.hire-section h2{
+  transform:translate3d(0,var(--parallax-y,0px),0);
+  will-change:transform;
+}
+.home-hero-grid h1{animation:hero-rise 1.05s cubic-bezier(.2,.75,.2,1) both}
+.home-hero-grid h1 span{animation:hero-line-in 1.1s cubic-bezier(.2,.75,.2,1) both}
+.home-hero-grid h1 span:last-child{animation-delay:.12s}
+.editor-hero .name-lockup h1{animation:hero-line-in 1s cubic-bezier(.2,.75,.2,1) both}
+.editor-hero .name-lockup h1:last-child{animation-delay:.12s}
+.intro-kicker,.intro-bottom{animation:fade-up .8s .18s both}
+.home-skills{overflow:hidden}
+.home-skills-track{display:flex;align-items:center;gap:52px;width:max-content;min-width:max-content;animation:skills-marquee 38s linear infinite}
+.home-skills:hover .home-skills-track{animation-play-state:paused}
+.home-skills-track span{display:flex;align-items:center;gap:45px;flex:none}
+.home-skills-track i{width:21px;height:21px;border:1px solid var(--blue);border-radius:50%;display:block}
+.reveal{opacity:0;transform:translate3d(0,30px,0);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.project-card.reveal:nth-child(2){transition-delay:.08s}
+.project-card.reveal:nth-child(3){transition-delay:.14s}
+.project-card.reveal:nth-child(4){transition-delay:.2s}
+.experience-row{transition:padding-left .3s ease,color .3s ease}
+.experience-row:hover{padding-left:10px;color:var(--blue)}
+.section-heading{letter-spacing:.045em}
+@keyframes hero-rise{from{opacity:0;transform:translate3d(0,34px,0)}to{opacity:1;transform:translate3d(0,var(--parallax-y,0px),0)}}
+@keyframes hero-line-in{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translate3d(0,38px,0)}to{opacity:1;clip-path:inset(0);transform:translate3d(0,var(--parallax-y,0px),0)}}
+@keyframes fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes skills-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:700px){
+  .section-pad,.home-intro,.works-index,.site-footer,.about-intro,.about-portrait{padding-left:calc(var(--header-cell) + 24px);padding-right:calc(var(--header-cell) + 24px)}
+  .approach-section,.kirb-feature{margin-left:calc(var(--header-cell) + 24px);margin-right:calc(var(--header-cell) + 24px)}
+  .project-grid,.works-grid{grid-template-columns:minmax(0,1fr);row-gap:34px}
+  .project-image{aspect-ratio:1.65/1}
+  .home-skills-track{gap:28px}
+  .home-skills-track span{gap:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-hero-grid h1,.home-hero-grid h1 span,.editor-hero .name-lockup h1,.intro-kicker,.intro-bottom{animation:none!important}
+  .home-skills-track{animation:none!important}
+  .project-image img,.project-card-meta h2{transition:none!important;transform:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
