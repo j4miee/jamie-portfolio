@@ -10,7 +10,6 @@ type Project={
  content:unknown;
 };
 type GalleryItem={type?:string;image?:string;src?:string;url?:string;alt?:string;caption?:string;size?:string};
-const order=["barbour","missguided","thekirb","tfs","runriot","being"];
 const fallback:Project[]=[
  {id:"barbour",title:"Barbour Fragrances",slug:"barbour",subtitle:null,summary:null,category:"Campaign / Art Direction",categories:["Campaign","Art Direction"],year:"2026",year_label:"2026",cover_image:"https://framerusercontent.com/images/fsNPXmWwELemsnqv90yi0zdlqs_1.png",image_alt:"Barbour Fragrances project",description:"",project_url:"",content:[]},
  {id:"missguided",title:"Missguided",slug:"missguided",subtitle:null,summary:null,category:"Campaign / Activations",categories:["Campaign","Activations"],year:"2026",year_label:"2026",cover_image:"https://framerusercontent.com/images/jfw6i5EDbK7PBUI1fJzo2GQY4.png",image_alt:"Missguided project",description:"",project_url:"",content:[]},
