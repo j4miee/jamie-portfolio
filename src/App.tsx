@@ -3,7 +3,9 @@ import { useEffect } from "react";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Works from "./pages/Works";
-import Admin from "./pages/Admin";\nimport DynamicPage from "./pages/DynamicPage";\nimport ProjectDetail from "./pages/ProjectDetail";
+import Admin from "./pages/Admin";
+import DynamicPage from "./pages/DynamicPage";
+import ProjectDetail from "./pages/ProjectDetail";
 import SiteNavigation from "./components/SiteNavigation";
 import PublishedPage from "./components/PublishedPage";
 
@@ -48,8 +50,11 @@ function SiteShell(){
       <Routes>
         <Route path="/" element={<PublishedPage slug="home" fallback={<Home/>}/>}/>
         <Route path="/about" element={<PublishedPage slug="about" fallback={<About/>}/>}/>
-        <Route path="/works/:slug" element={<ProjectDetail/>}/>\n        <Route path="/works" element={<PublishedPage slug="works" fallback={<Works/>}/>}/>\n        <Route path="/works/*" element={<PublishedPage slug="works" fallback={<Works/>}/>}/>
-        <Route path="/:slug" element={<DynamicPage/>}/>\n        <Route path="*" element={<DynamicPage/>}/>
+        <Route path="/works/:slug" element={<ProjectDetail/>}/>
+        <Route path="/works" element={<PublishedPage slug="works" fallback={<Works/>}/>}/>
+        <Route path="/works/*" element={<PublishedPage slug="works" fallback={<Works/>}/>}/>
+        <Route path="/:slug" element={<DynamicPage/>}/>
+        <Route path="*" element={<DynamicPage/>}/>
       </Routes>
     </main>
     <div className="site-grid-lines" aria-hidden="true"><span/><span/></div>
