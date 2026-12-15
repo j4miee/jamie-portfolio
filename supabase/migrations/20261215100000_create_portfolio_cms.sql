@@ -108,6 +108,10 @@ values
 ('Being','being','Brand Identity','2024','https://framerusercontent.com/images/KEYEJOcJr9h6uSjbgIqE84iqFI.jpg','/works/being',6,false)
 on conflict(slug) do nothing;
 
+-- Keep the original CMS publication flags and metadata in sync for existing tools.
+update public.projects set published=is_published, featured=is_featured, year_label=year,
+  categories=case when category<>'' then string_to_array(category,' / ') else '{}'::text[] end;
+
 insert into public.experience(role,organisation,date_label,sort_order)
 select v.role,v.organisation,v.date_label,v.sort_order
 from (values
