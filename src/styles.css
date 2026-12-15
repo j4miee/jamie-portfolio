@@ -795,6 +795,7 @@ main{position:relative;z-index:1}
  letter-spacing:-.065em;transform:translateX(0);
  transition:transform .32s cubic-bezier(.2,.7,.2,1),opacity .2s ease;
 }
+.work-title-list .work-row:hover,.work-title-list .work-row:focus-visible,.work-title-list .work-row.active{grid-template-columns:34px minmax(0,1fr)}
 .work-title-list .work-row:hover .work-row-arrow,
 .work-title-list .work-row:focus-visible .work-row-arrow,
 .work-title-list .work-row.active .work-row-arrow{
