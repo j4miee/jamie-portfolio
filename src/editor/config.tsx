@@ -3,7 +3,7 @@ import { CmsProjectGrid, CmsExperienceList } from "./CmsBlocks";
 
 export const portfolioConfig = {
   categories: {
-    layout: { title: "Structure", components: ["Hero", "Statement", "ProjectFeature", "ProjectGrid", "ExperienceList", "Contact"] },
+    layout: { title: "Structure", components: ["Hero", "Statement", "TextBlock", "ImageBlock", "ProjectFeature", "ProjectGrid", "ExperienceList", "Spacer", "Divider", "CustomEmbed", "Contact"] },
   },
   components: {
     Hero: {
@@ -82,7 +82,61 @@ export const portfolioConfig = {
       defaultProps: { heading: "/ EXPERIENCE", note: "SELECTED ROLES", description: "Your roles and dates will be managed from the Experience collection." },
       render: ({ heading, note, description }) => <CmsExperienceList heading={heading} note={note} description={description} />,
     },
-    Contact: {
+    TextBlock: {
+      label: "Editable text",
+      fields: {
+        eyebrow: { type: "text", label: "Small label" },
+        heading: { type: "text", label: "Heading" },
+        body: { type: "textarea", label: "Body copy" },
+        width: { type: "select", label: "Text width", options: [{label:"Wide",value:"wide"},{label:"Narrow",value:"narrow"}] },
+        size: { type: "select", label: "Text size", options: [{label:"Large",value:"large"},{label:"Medium",value:"medium"},{label:"Small",value:"small"}] },
+      },
+      defaultProps: { eyebrow: "/ SECTION", heading: "A considered approach.", body: "Add your own copy here. Every line can be edited in the page builder.", width: "wide", size: "large" },
+      render: ({ eyebrow, heading, body, width, size }) => (
+        <section className={"editable-text-block section-pad text-" + size + " text-" + width}>
+          {eyebrow && <div className="section-heading"><span>{eyebrow}</span></div>}
+          {heading && <h2>{heading}</h2>}
+          <p>{body}</p>
+        </section>
+      ),
+    },
+    ImageBlock: {
+      label: "Image / media",
+      fields: {
+        image: { type: "text", label: "Image URL" },
+        alt: { type: "text", label: "Alt text" },
+        caption: { type: "text", label: "Caption" },
+        ratio: { type: "select", label: "Aspect ratio", options: [{label:"Landscape",value:"landscape"},{label:"Wide",value:"wide"},{label:"Portrait",value:"portrait"},{label:"Square",value:"square"}] },
+      },
+      defaultProps: { image: "", alt: "", caption: "", ratio: "wide" },
+      render: ({ image, alt, caption, ratio }) => (
+        <figure className={"editable-image-block section-pad ratio-" + ratio}>
+          {image ? <img src={image} alt={alt || caption || ""} loading="lazy" /> : <div className="editor-image-placeholder">ADD AN IMAGE URL IN THE INSPECTOR</div>}
+          {caption && <figcaption>{caption}</figcaption>}
+        </figure>
+      ),
+    },
+    Spacer: {
+      label: "Spacing",
+      fields: { height: { type: "number", label: "Height in pixels" } },
+      defaultProps: { height: 80 },
+      render: ({ height }) => <div aria-hidden="true" style={{height: (Math.max(0,Math.min(500,Number(height)||0))) + "px"}} />
+    },
+    Divider: {
+      label: "Rule / divider",
+      fields: { label: { type: "text", label: "Optional label" }, inset: { type: "select", label: "Width", options: [{label:"Content width",value:"inset"},{label:"Full bleed",value:"full"}] } },
+      defaultProps: { label: "", inset: "inset" },
+      render: ({ label, inset }) => <div className={"editable-divider " + inset}>{label && <span>{label}</span>}<i /></div>
+    },
+    CustomEmbed: {
+      label: "Custom HTML / CSS / JS",
+      fields: { html: { type: "textarea", label: "HTML" }, css: { type: "textarea", label: "CSS" }, javascript: { type: "textarea", label: "JavaScript" }, height: { type: "number", label: "Frame height (px)" } },
+      defaultProps: { html: "<div class='custom-canvas'>Your custom section</div>", css: "body{margin:0;font-family:Arial,sans-serif;color:#101df5}.custom-canvas{padding:32px;font-size:32px}", javascript: "", height: 240 },
+      render: ({ html, css, javascript, height }) => {
+        const srcDoc = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent}' + (css || "") + '</style></head><body>' + (html || "") + '<script>' + (javascript || "") + '</scr' + 'ipt></body></html>';
+        return <iframe title="Custom embedded section" sandbox="allow-scripts" srcDoc={srcDoc} style={{width:"100%",height:Math.max(80,Math.min(1200,Number(height)||240)) + "px",border:0,display:"block"}} />;
+      },
+    },    Contact: {
       label: "Contact / hire me",
       fields: {
         eyebrow: { type: "text", label: "Eyebrow" },
