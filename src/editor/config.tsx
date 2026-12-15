@@ -19,7 +19,7 @@ export const portfolioConfig = {
       render: ({ eyebrow, firstLine, secondLine, description, location }) => (
         <section className="home-intro editor-hero">
           <div className="intro-kicker"><span>{eyebrow}</span><span>{location}</span></div>
-          <div className="name-lockup"><h1 className="name-jamie" data-parallax="0.018">{firstLine}</h1><h1 className="name-gough" data-parallax="0.018">{secondLine}<span>®</span></h1></div>
+          <div className="name-lockup"><h1 className="name-jamie">{firstLine}</h1><h1 className="name-gough">{secondLine}<span>®</span></h1></div>
           <div className="intro-bottom"><p>{description}</p><span className="mono-link">SCROLL TO EXPLORE ↓</span></div>
         </section>
       ),
