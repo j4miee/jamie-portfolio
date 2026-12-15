@@ -29,7 +29,7 @@ export default function CmsManager(){
  },[active]);
  useEffect(()=>{void load();setForm(empty(collection));setEditing(null);},[load,active]);
  const update=(key:string,value:any)=>setForm(current=>({...current,[key]:value}));
- const save=async(event:React.FormEvent)=>{
+ const save=async(event:FormEvent)=>{
   event.preventDefault();if(!supabase)return;
   setLoading(true);
   const payload={...form,updated_at:new Date().toISOString()};
