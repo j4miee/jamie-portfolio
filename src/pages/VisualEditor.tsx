@@ -70,10 +70,13 @@ export default function VisualEditor(){
   const props={...(component.defaultProps||{}),id:`section-${Date.now()}-${Math.random().toString(36).slice(2,7)}`};
   updateLayers([...layers,{type,props}]);
  };
- const addPreset=(items:string[])=>items.forEach((type,index)=>{
-  const component=(portfolioConfig.components as Record<string,{defaultProps?:Record<string,unknown>}>)[type];
-  if(component){const props={...(component.defaultProps||{}),id:`section-${Date.now()}-${index}`};layers.push({type,props});}
- });
+ const addPreset=(items:string[])=>{
+  const additions=items.flatMap((type,index)=>{
+   const component=(portfolioConfig.components as Record<string,{defaultProps?:Record<string,unknown>}>)[type];
+   return component?[{type,props:{...(component.defaultProps||{}),id:`section-${Date.now()}-${index}`}}]:[];
+  });
+  updateLayers([...layers,...additions]);
+ };
  const moveLayer=(index:number,direction:-1|1)=>{
   const next=[...layers];const target=index+direction;if(target<0||target>=next.length)return;
   [next[index],next[target]]=[next[target],next[index]];updateLayers(next);
