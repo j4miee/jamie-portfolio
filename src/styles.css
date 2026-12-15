@@ -702,3 +702,15 @@ main{position:relative;z-index:1}
   .editor-workspace{height:calc(100vh - 190px)}
   .layer-item strong{min-width:55px}
 }
+
+
+/* Motion presets for editor-managed content blocks */
+.editable-text-block.motion-fade-up,.editable-image-block.motion-fade-up{transform:translate3d(0,28px,0)}
+.editable-text-block.motion-fade-in,.editable-image-block.motion-fade-in{transform:none}
+.editable-text-block.motion-slide-left,.editable-image-block.motion-slide-left{transform:translate3d(34px,0,0)}
+.editable-text-block.motion-fade-up.is-visible,.editable-image-block.motion-fade-up.is-visible,
+.editable-text-block.motion-fade-in.is-visible,.editable-image-block.motion-fade-in.is-visible,
+.editable-text-block.motion-slide-left.is-visible,.editable-image-block.motion-slide-left.is-visible{transform:translate3d(0,0,0)}
+.editable-text-block.motion-fade-in,.editable-image-block.motion-fade-in{transition:opacity .9s ease}
+.editor-workspace{height:calc(100vh - 200px)}
+@media(max-width:700px){.editor-workspace{height:calc(100vh - 260px)}}
