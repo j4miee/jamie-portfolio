@@ -748,3 +748,28 @@ main{position:relative;z-index:1}
   display:block!important;
 }
 .home-intro .hero-pattern{z-index:0;pointer-events:none}
+
+
+/* Published CMS hero: keep the actual heading visible without motion dependencies. */
+.editor-hero .home-hero-grid,
+.editor-hero .home-hero-grid h1,
+.editor-hero .home-hero-grid h1 span{
+  opacity:1!important;
+  visibility:visible!important;
+  color:var(--blue)!important;
+  -webkit-text-fill-color:var(--blue)!important;
+  animation:none!important;
+  transition:none!important;
+  clip-path:none!important;
+  transform:none!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+}
+.editor-hero .home-hero-grid h1{
+  position:relative!important;
+  z-index:2!important;
+  display:block!important;
+}
+.editor-hero .home-hero-grid h1 span{
+  display:block!important;
+}
