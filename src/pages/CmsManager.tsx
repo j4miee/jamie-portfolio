@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import type { FormEvent } from "react";
 import { supabase } from "../lib/supabase";
 
 type Collection="site_navigation"|"projects"|"experience"|"site_pages";
