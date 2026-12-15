@@ -807,11 +807,11 @@ main{position:relative;z-index:1}
 .work-cursor-preview{
  position:fixed;z-index:1000;width:min(300px,34vw);aspect-ratio:1.45/1;
  pointer-events:none;overflow:hidden;background:#eee;
- opacity:1;transform:translate3d(0,0,0) scale(1);
+ opacity:0;transform:translate3d(0,8px,0) scale(.98);
  transition:opacity .22s ease,transform .28s cubic-bezier(.2,.7,.2,1);
  box-shadow:0 10px 35px rgba(0,0,0,.12)
 }
-.work-cursor-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.work-cursor-preview.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1)}\n.work-cursor-preview img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:700px){
  .works-index{padding:22px 14px 65px}
  .work-title-list .work-row{min-height:76px}
