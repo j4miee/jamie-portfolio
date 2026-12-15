@@ -26,7 +26,7 @@ export default function Works(){
   void supabase.from("projects").select("id,title,slug,cover_image,category,year,project_url").eq("is_published",true).order("sort_order").then(({data})=>{if(alive&&data?.length)setProjects(data as Project[]);});
   return()=>{alive=false;};
  },[]);
- const movePreview=(event:MouseEvent<HTMLDivElement>)=>setCursor({x:event.clientX,y:event.clientY});
+ const movePreview=(event:MouseEvent<HTMLDivElement>)=>setCursor({x:Math.max(12,Math.min(event.clientX+24,window.innerWidth-312)),y:Math.max(12,Math.min(event.clientY+18,window.innerHeight-220))});
  return <><section className="works-index">
   <div className="section-heading"><span>/ SELECTED WORKS</span></div>
   <div className="work-title-list" onMouseLeave={()=>setActive(null)} onMouseMove={movePreview}>
@@ -35,6 +35,6 @@ export default function Works(){
     <span className="work-name">{project.title}</span>
    </a>)}
   </div>
-  {active?.cover_image&&<div className="work-cursor-preview" style={{left:cursor.x+24,top:cursor.y+18}} aria-hidden="true"><img src={active.cover_image} alt="" /></div>}
+  <div className={active?.cover_image?"work-cursor-preview is-visible":"work-cursor-preview"} style={{left:cursor.x,top:cursor.y}} aria-hidden="true">{active?.cover_image&&<img src={active.cover_image} alt="" />}</div>
  </section><Footer/></>;
 }
