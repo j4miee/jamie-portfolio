@@ -1,35 +1,46 @@
 # Jamie Gough Portfolio
 
-A rebuild of [jamiegough.com](https://www.jamiegough.com/) with a React frontend and Supabase-powered private CMS.
-
-## Project status
-
-- [x] Repository created
-- [x] Supabase database schema prepared
-- [ ] Frontend implementation
-- [ ] Asset migration
-- [ ] CMS authentication and admin interface
-- [ ] Supabase Storage setup
-- [ ] Deployment and domain connection
-
-## Design reference
-
-The Framer export contains the Home, About and Works/navigation pages, original media assets, fonts and CMS export data. The rebuild should preserve the existing visual language, page structure, project URLs, typography, spacing and interactions as closely as possible.
+React + Vite portfolio rebuild with a Puck drag-and-drop editor and Supabase CMS.
 
 ## Stack
+- React + TypeScript + Vite
+- Puck visual page builder
+- Supabase Postgres, Auth and Storage-ready media URLs
 
-- React + Vite
-- TypeScript
-- Supabase (Postgres, Auth and Storage)
-- Private admin area at `/admin`
+## Routes
+- Public homepage: `/`
+- About: `/about`
+- Works index: `/works`
+- Project details: `/works/:slug`
+- CMS-created pages: `/:slug`
+- Admin dashboard: `/admin`
+- Visual page builder: `/admin/editor`
+- CMS collections: `/admin/cms`
 
-## Environment variables
+## CMS collections
+- Pages: create and publish pages, then edit their layouts in the visual builder.
+- Navigation: add, reorder, hide and configure internal or external navigation links.
+- Projects: manage titles, slugs, categories, years, cover image URLs, descriptions, ordering and publication.
+- Experience: manage roles, organisations, dates and ordering.
 
-Create a local `.env` based on `.env.example`. Use only the Supabase publishable/anon key in browser code. Never expose a service-role key.
+The homepage and Works index read the Projects collection. The homepage reads Experience. The header reads Navigation. Puck's Project Collection and Experience Timeline blocks also read from the CMS.
+
+## Database setup
+Apply all SQL migrations in `supabase/migrations` in filename order. Existing `page_layouts` migration must be applied before the CMS migrations.
+
+## Environment
+Create `.env` from `.env.example` and set:
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+
+Never expose a Supabase service-role key in browser code.
+
+## Admin access
+The Supabase Auth user must have app metadata `{ "role": "admin" }`. The database enforces this with row-level security.
 
 ## Development
-
 ```bash
 npm install
 npm run dev
+npm run build
 ```
