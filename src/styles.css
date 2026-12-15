@@ -550,3 +550,35 @@ main{position:relative;z-index:1}
   .project-image img,.project-card-meta h2{transition:none!important;transform:none!important}
   .reveal{opacity:1!important;transform:none!important}
 }
+
+
+/* Hero colour stability: prevent inherited/editor animation styles from washing text to white. */
+.home-intro,
+.home-hero-grid,
+.home-hero-grid h1,
+.home-hero-grid h1 span,
+.editor-hero .name-lockup,
+.editor-hero .name-lockup h1,
+.editor-hero .name-lockup h1 span{
+  color:#101df5!important;
+  -webkit-text-fill-color:#101df5!important;
+  opacity:1;
+  visibility:visible;
+}
+.home-hero-grid h1,.editor-hero .name-lockup h1{
+  animation:hero-text-enter .9s cubic-bezier(.2,.75,.2,1) both!important;
+  clip-path:none!important;
+}
+.home-hero-grid h1 span,.editor-hero .name-lockup h1 span{
+  color:#101df5!important;
+  -webkit-text-fill-color:#101df5!important;
+}
+.home-hero-grid h1 span:last-child{animation-delay:.1s!important}
+.editor-hero .name-lockup h1:last-child{animation-delay:.1s!important}
+@keyframes hero-text-enter{
+  from{opacity:0;transform:translate3d(0,22px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-hero-grid h1,.home-hero-grid h1 span,.editor-hero .name-lockup h1{animation:none!important;opacity:1!important;transform:none!important}
+}
