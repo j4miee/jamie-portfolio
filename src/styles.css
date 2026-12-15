@@ -714,3 +714,37 @@ main{position:relative;z-index:1}
 .editable-text-block.motion-fade-in,.editable-image-block.motion-fade-in{transition:opacity .9s ease}
 .editor-workspace{height:calc(100vh - 200px)}
 @media(max-width:700px){.editor-workspace{height:calc(100vh - 280px)}}
+
+
+/* HERO: deliberately static typography. No reveal, parallax, masks or colour transitions. */
+.home-intro .home-hero-grid,
+.home-intro .home-hero-grid h1,
+.home-intro .home-hero-grid h1 *,
+.home-intro .name-lockup,
+.home-intro .name-lockup h1,
+.home-intro .name-lockup h1 *,
+.editor-hero .name-lockup,
+.editor-hero .name-lockup h1,
+.editor-hero .name-lockup h1 *{
+  opacity:1!important;
+  visibility:visible!important;
+  color:#101df5!important;
+  -webkit-text-fill-color:#101df5!important;
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  clip-path:none!important;
+  mask:none!important;
+  text-shadow:none!important;
+  will-change:auto!important;
+}
+.home-intro .home-hero-grid h1,
+.home-intro .name-lockup h1,
+.editor-hero .name-lockup h1{
+  position:relative!important;
+  z-index:2!important;
+  display:block!important;
+}
+.home-intro .hero-pattern{z-index:0;pointer-events:none}
