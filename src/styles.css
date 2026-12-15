@@ -713,4 +713,4 @@ main{position:relative;z-index:1}
 .editable-text-block.motion-slide-left.is-visible,.editable-image-block.motion-slide-left.is-visible{transform:translate3d(0,0,0)}
 .editable-text-block.motion-fade-in,.editable-image-block.motion-fade-in{transition:opacity .9s ease}
 .editor-workspace{height:calc(100vh - 200px)}
-@media(max-width:700px){.editor-workspace{height:calc(100vh - 260px)}}
+@media(max-width:700px){.editor-workspace{height:calc(100vh - 280px)}}
