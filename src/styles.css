@@ -359,3 +359,24 @@ main{position:relative;z-index:1}
  .cms-row-actions{gap:5px}
  .cms-row-actions button{padding:7px;font-size:8px}
 }
+
+/* CMS-rendered blocks and project detail templates */
+.editor-collection-intro{max-width:760px;margin:0 0 30px;font-size:clamp(18px,2.2vw,27px);line-height:1.2;color:#777}
+.editor-project-collection .project-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:42px}
+.editor-project-collection .project-image{aspect-ratio:2.15/1}
+.project-detail{padding-top:34px;padding-bottom:90px;min-height:70vh}
+.project-detail h1{font-size:clamp(64px,13vw,190px);font-weight:400;letter-spacing:-.09em;line-height:.86;margin:8vh 0 30px;overflow-wrap:anywhere}
+.project-detail-description{max-width:760px;font-size:clamp(20px,3vw,38px);line-height:1.12;color:#777;margin:0 0 45px}
+.project-detail-cover{width:100%;aspect-ratio:2.05/1;overflow:hidden;margin:0 0 30px}
+.project-detail-cover img{width:100%;height:100%;object-fit:cover}
+.project-detail-link,.project-detail-back{display:inline-block;margin:18px 24px 0 0;border:1px solid var(--blue);padding:11px 16px;font:10px var(--mono)}
+.project-detail-link:hover,.project-detail-back:hover{background:var(--blue);color:white}
+.project-detail-state,.dynamic-page-state{min-height:65vh;padding:10vh var(--grid-gutter);display:flex;flex-direction:column;gap:22px;align-items:flex-start;justify-content:center;font:11px var(--mono)}
+.project-detail-state a,.dynamic-page-state a{border-bottom:1px solid;padding-bottom:5px}
+@media(max-width:700px){
+ .editor-project-collection .project-grid{gap:28px}
+ .editor-project-collection .project-image{aspect-ratio:1.45/1}
+ .project-detail{padding-top:24px;padding-bottom:60px}
+ .project-detail h1{font-size:19vw;margin:8vh 0 24px}
+ .project-detail-cover{aspect-ratio:1.2/1}
+}
