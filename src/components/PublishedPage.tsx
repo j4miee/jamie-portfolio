@@ -5,7 +5,7 @@ import type { Data } from "@puckeditor/core";
 import { portfolioConfig } from "../editor/config";
 import { supabase } from "../lib/supabase";
 
-export default function PublishedPage({slug,fallback}:{slug:string;fallback:React.ReactNode}){
+export default function PublishedPage({slug,fallback}:{slug:string;fallback:ReactNode}){
   const [data,setData]=useState<Data|null>(null);
   useEffect(()=>{
     let alive=true;
