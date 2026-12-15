@@ -90,10 +90,12 @@ export const portfolioConfig = {
         body: { type: "textarea", label: "Body copy" },
         width: { type: "select", label: "Text width", options: [{label:"Wide",value:"wide"},{label:"Narrow",value:"narrow"}] },
         size: { type: "select", label: "Text size", options: [{label:"Large",value:"large"},{label:"Medium",value:"medium"},{label:"Small",value:"small"}] },
+        motion: { type: "select", label: "Entrance animation", options: [{label:"None",value:"none"},{label:"Fade up",value:"fade-up"},{label:"Fade in",value:"fade-in"},{label:"Slide left",value:"slide-left"}] },
+        customClass: { type: "text", label: "Additional CSS class" },
       },
-      defaultProps: { eyebrow: "/ SECTION", heading: "A considered approach.", body: "Add your own copy here. Every line can be edited in the page builder.", width: "wide", size: "large" },
-      render: ({ eyebrow, heading, body, width, size }) => (
-        <section className={"editable-text-block section-pad text-" + size + " text-" + width}>
+      defaultProps: { eyebrow: "/ SECTION", heading: "A considered approach.", body: "Add your own copy here. Every line can be edited in the page builder.", width: "wide", size: "large", motion: "fade-up", customClass: "" },
+      render: ({ eyebrow, heading, body, width, size, motion, customClass }) => (
+        <section className={"editable-text-block section-pad text-" + size + " text-" + width + (motion && motion !== "none" ? " reveal motion-" + motion : "") + (customClass ? " " + customClass : "")}>
           {eyebrow && <div className="section-heading"><span>{eyebrow}</span></div>}
           {heading && <h2>{heading}</h2>}
           <p>{body}</p>
@@ -106,11 +108,12 @@ export const portfolioConfig = {
         image: { type: "text", label: "Image URL" },
         alt: { type: "text", label: "Alt text" },
         caption: { type: "text", label: "Caption" },
+        motion: { type: "select", label: "Entrance animation", options: [{label:"None",value:"none"},{label:"Fade up",value:"fade-up"},{label:"Fade in",value:"fade-in"},{label:"Slide left",value:"slide-left"}] },
         ratio: { type: "select", label: "Aspect ratio", options: [{label:"Landscape",value:"landscape"},{label:"Wide",value:"wide"},{label:"Portrait",value:"portrait"},{label:"Square",value:"square"}] },
       },
-      defaultProps: { image: "", alt: "", caption: "", ratio: "wide" },
-      render: ({ image, alt, caption, ratio }) => (
-        <figure className={"editable-image-block section-pad ratio-" + ratio}>
+      defaultProps: { image: "", alt: "", caption: "", ratio: "wide", motion: "fade-up" },
+      render: ({ image, alt, caption, ratio, motion }) => (
+        <figure className={"editable-image-block section-pad ratio-" + ratio + (motion && motion !== "none" ? " reveal motion-" + motion : "")}>
           {image ? <img src={image} alt={alt || caption || ""} loading="lazy" /> : <div className="editor-image-placeholder">ADD AN IMAGE URL IN THE INSPECTOR</div>}
           {caption && <figcaption>{caption}</figcaption>}
         </figure>
