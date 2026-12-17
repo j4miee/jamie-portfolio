@@ -1,0 +1,126 @@
+import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import type { ChangeEvent, FormEvent } from "react";
+import { supabase } from "../lib/supabase";
+
+type Media = { id:string; type:"image"|"video"; url:string; alt:string; caption:string; width:"normal"|"wide" };
+type Section = { id:string; heading:string; body:string; mediaId:string };
+type Project = { id:string; title:string; slug:string; category:string; year:string; cover_image:string; image_alt:string; description:string; challenge:string; deliverables:string[]; tags:string[]; content:any; sort_order:number; is_featured:boolean; is_published:boolean };
+const blank:Omit<Project,"id">={title:"",slug:"",category:"",year:new Date().getFullYear().toString(),cover_image:"",image_alt:"",description:"",challenge:"",deliverables:[],tags:[],content:{media:[],sections:[]},sort_order:0,is_featured:false,is_published:false};
+const asList=(v:string)=>v.split(",").map(x=>x.trim()).filter(Boolean);
+const slugify=(v:string)=>v.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+export default function ProjectCms(){
+ const [projects,setProjects]=useState<Project[]>([]);
+ const [form,setForm]=useState<any>(blank);
+ const [media,setMedia]=useState<Media[]>([]);
+ const [sections,setSections]=useState<Section[]>([]);
+ const [editing,setEditing]=useState<string|null>(null);
+ const [busy,setBusy]=useState(false);
+ const [message,setMessage]=useState("Manage project content, media and page structure.");
+ const [profile,setProfile]=useState({bio:"",intro:"",profile_text:""});
+ const [profileId,setProfileId]=useState<string|null>(null);
+ const load=useCallback(async()=>{
+  if(!supabase)return;
+  setBusy(true);
+  const [p,b]=await Promise.all([supabase.from("projects").select("*").order("sort_order"),supabase.from("site_profile").select("*").limit(1).maybeSingle()]);
+  if(p.error)setMessage(p.error.message);else setProjects((p.data||[]) as Project[]);
+  if(b.data){setProfileId(b.data.id);setProfile({bio:b.data.bio||"",intro:b.data.intro||"",profile_text:b.data.profile_text||""});}
+  setBusy(false);
+ },[]);
+ useEffect(()=>{void load();},[load]);
+ const start=(p?:Project)=>{
+  if(!p){setEditing(null);setForm({...blank,sort_order:projects.length+1});setMedia([]);setSections([]);return;}
+  setEditing(p.id);setForm({...p,tags:p.tags||[],deliverables:p.deliverables||[]});
+  setMedia(Array.isArray(p.content?.media)?p.content.media:[]);
+  setSections(Array.isArray(p.content?.sections)?p.content.sections:[]);
+  window.scrollTo({top:0,behavior:"smooth"});
+ };
+ const set=(key:string,value:any)=>setForm((f:any)=>({...f,[key]:value}));
+ const upload=async(e:ChangeEvent<HTMLInputElement>)=>{
+  const files=Array.from(e.target.files||[]);e.target.value="";
+  if(!supabase||!files.length)return;
+  setBusy(true);
+  for(const file of files){
+   const safe=file.name.toLowerCase().replace(/[^a-z0-9.-]+/g,"-");
+   const path=`${Date.now()}-${Math.random().toString(36).slice(2,8)}-${safe}`;
+   const {error}=await supabase.storage.from("portfolio-media").upload(path,file,{upsert:false,contentType:file.type});
+   if(error){setMessage(error.message);continue;}
+   const {data}=supabase.storage.from("portfolio-media").getPublicUrl(path);
+   const item:Media={id:crypto.randomUUID(),type:file.type.startsWith("video/")?"video":"image",url:data.publicUrl,alt:file.name.replace(/\.[^.]+$/,""),caption:"",width:"normal"};
+   setMedia(current=>[...current,item]);
+  }
+  setBusy(false);setMessage("Upload complete. Remember to save the project.");
+ };
+ const move=(items:any[],index:number,delta:number,update:(v:any[])=>void)=>{
+  const next=[...items],target=index+delta;if(target<0||target>=next.length)return;
+  [next[index],next[target]]=[next[target],next[index]];update(next);
+ };
+ const save=async(e:FormEvent)=>{
+  e.preventDefault();if(!supabase)return;
+  setBusy(true);
+  const payload={...form,tags:asList(Array.isArray(form.tags)?form.tags.join(","):form.tags||""),deliverables:asList(Array.isArray(form.deliverables)?form.deliverables.join(","):form.deliverables||""),content:{media,sections},updated_at:new Date().toISOString()};
+  const q=editing?supabase.from("projects").update(payload).eq("id",editing):supabase.from("projects").insert(payload);
+  const {error}=await q;
+  setBusy(false);
+  if(error){setMessage(error.message);return;}
+  setMessage(editing?"Project updated.":"Project created.");start();await load();
+ };
+ const saveProfile=async(e:FormEvent)=>{
+  e.preventDefault();if(!supabase)return;setBusy(true);
+  const q=profileId?supabase.from("site_profile").update({...profile,updated_at:new Date().toISOString()}).eq("id",profileId):supabase.from("site_profile").insert(profile);
+  const {error}=await q;setBusy(false);setMessage(error?error.message:"Profile saved.");if(!error)await load();
+ };
+ const remove=async(id:string)=>{
+  if(!supabase||!window.confirm("Delete this project? This cannot be undone."))return;
+  const {error}=await supabase.from("projects").delete().eq("id",id);setMessage(error?error.message:"Project deleted.");if(!error)await load();
+ };
+ const addSection=()=>setSections(v=>[...v,{id:crypto.randomUUID(),heading:"New section",body:"",mediaId:""}]);
+ const patchSection=(id:string,key:string,value:string)=>setSections(v=>v.map(s=>s.id===id?{...s,[key]:value}:s));
+ const patchMedia=(id:string,key:string,value:string)=>setMedia(v=>v.map(m=>m.id===id?{...m,[key]:value}:m));
+ return <main className="project-cms">
+  <header className="project-cms-header"><Link to="/admin/cms">← CONTENT CMS</Link><span>PROJECT STUDIO / CMS</span><Link to="/admin">DASHBOARD ↗</Link></header>
+  <div className="project-cms-wrap">
+   <div className="project-cms-title"><div><small>PORTFOLIO / CONTENT MANAGEMENT</small><h1>Project studio<span>.</span></h1></div><p>{message}</p></div>
+   <section className="profile-editor"><div className="cms-subhead"><h2>About / Biography</h2><span>GLOBAL PROFILE CONTENT</span></div><form onSubmit={saveProfile} className="profile-form">
+    <label>Short introduction<textarea rows={2} value={profile.intro} onChange={e=>setProfile(v=>({...v,intro:e.target.value}))}/></label>
+    <label>Biography<textarea rows={4} value={profile.bio} onChange={e=>setProfile(v=>({...v,bio:e.target.value}))}/></label>
+    <label>Additional profile text<textarea rows={3} value={profile.profile_text} onChange={e=>setProfile(v=>({...v,profile_text:e.target.value}))}/></label>
+    <button disabled={busy}>SAVE BIO ↗</button>
+   </form></section>
+   <div className="project-cms-columns">
+    <aside className="project-cms-list"><div className="cms-subhead"><h2>Projects</h2><button type="button" onClick={()=>start()}>+ NEW PROJECT</button></div>
+     {projects.map(p=><article key={p.id} className={editing===p.id?"selected":""}><div><strong>{p.title}</strong><small>{p.year} · {p.category}</small><small>{p.is_published?"PUBLISHED":"DRAFT"}</small></div><button type="button" onClick={()=>start(p)}>EDIT</button><button type="button" onClick={()=>void remove(p.id)}>×</button></article>)}
+    </aside>
+    <form className="project-edit-form" onSubmit={save}>
+     <div className="cms-subhead"><h2>{editing?"Edit project":"Create project"}</h2><span>{editing?"UPDATE RECORD":"NEW RECORD"}</span></div>
+     <div className="project-fields">
+      <label>Project title<input required value={form.title} onChange={e=>{set("title",e.target.value);if(!editing)set("slug",slugify(e.target.value));}}/></label>
+      <label>URL slug<input required value={form.slug} onChange={e=>set("slug",slugify(e.target.value))}/></label>
+      <label>Year<input value={form.year} onChange={e=>set("year",e.target.value)}/></label>
+      <label>Category<input value={form.category} onChange={e=>set("category",e.target.value)} placeholder="Identity / Art Direction"/></label>
+      <label className="full">Tags <span className="field-hint">Comma-separated</span><input value={(form.tags||[]).join(", ")} onChange={e=>set("tags",e.target.value)} placeholder="Branding, Editorial, Motion"/></label>
+      <label className="full">Short description<textarea rows={3} value={form.description} onChange={e=>set("description",e.target.value)}/></label>
+      <label className="full">Challenge<textarea rows={4} value={form.challenge} onChange={e=>set("challenge",e.target.value)}/></label>
+      <label className="full">Deliverables <span className="field-hint">Comma-separated list</span><input value={(form.deliverables||[]).join(", ")} onChange={e=>set("deliverables",e.target.value)} placeholder="Visual identity, Campaign, Website"/></label>
+      <label className="full">Cover image URL<input value={form.cover_image} onChange={e=>set("cover_image",e.target.value)}/></label>
+      <label className="full">Cover image alt text<input value={form.image_alt} onChange={e=>set("image_alt",e.target.value)}/></label>
+      <label className="full">Project overview<textarea rows={5} value={form.description} onChange={e=>set("description",e.target.value)}/></label>
+      <label>Display order<input type="number" value={form.sort_order} onChange={e=>set("sort_order",Number(e.target.value))}/></label>
+      <label className="toggle"><input type="checkbox" checked={!!form.is_featured} onChange={e=>set("is_featured",e.target.checked)}/> Featured</label>
+      <label className="toggle"><input type="checkbox" checked={!!form.is_published} onChange={e=>set("is_published",e.target.checked)}/> Published</label>
+     </div>
+     <section className="media-editor"><div className="cms-subhead"><h3>Media library</h3><label className="upload-button">UPLOAD IMAGES / VIDEO<input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple onChange={e=>void upload(e)}/></label></div>
+      <p>Upload images and video directly to the portfolio media bucket. Reorder items to control their sequence on the project page.</p>
+      {media.map((m,i)=><article className="media-row" key={m.id}><span className="media-order">{String(i+1).padStart(2,"0")}</span>{m.type==="video"?<video src={m.url} muted/>:<img src={m.url} alt={m.alt}/>}<div className="media-fields"><strong>{m.type.toUpperCase()}</strong><input aria-label="Alt text" placeholder="Alt text" value={m.alt} onChange={e=>patchMedia(m.id,"alt",e.target.value)}/><input aria-label="Caption" placeholder="Caption" value={m.caption} onChange={e=>patchMedia(m.id,"caption",e.target.value)}/><select aria-label="Media width" value={m.width} onChange={e=>patchMedia(m.id,"width",e.target.value as any)}><option value="normal">Half width</option><option value="wide">Full width</option></select></div><div className="media-actions"><button type="button" onClick={()=>move(media,i,-1,setMedia)}>↑</button><button type="button" onClick={()=>move(media,i,1,setMedia)}>↓</button><button type="button" onClick={()=>setMedia(v=>v.filter(x=>x.id!==m.id))}>REMOVE</button></div></article>)}
+      {!media.length&&<p className="media-empty">No media added yet.</p>}
+     </section>
+     <section className="section-editor"><div className="cms-subhead"><h3>Page sections</h3><button type="button" onClick={addSection}>+ ADD SECTION</button></div>
+      <p>Build a narrative for each project. Add as many text-led sections as needed and optionally connect a media item.</p>
+      {sections.map((s,i)=><article key={s.id} className="content-section-row"><div className="section-row-head"><strong>SECTION {String(i+1).padStart(2,"0")}</strong><div><button type="button" onClick={()=>move(sections,i,-1,setSections)}>↑</button><button type="button" onClick={()=>move(sections,i,1,setSections)}>↓</button><button type="button" onClick={()=>setSections(v=>v.filter(x=>x.id!==s.id))}>REMOVE</button></div></div><label>Heading<input value={s.heading} onChange={e=>patchSection(s.id,"heading",e.target.value)}/></label><label>Body<textarea rows={4} value={s.body} onChange={e=>patchSection(s.id,"body",e.target.value)}/></label><label>Associated media<select value={s.mediaId} onChange={e=>patchSection(s.id,"mediaId",e.target.value)}><option value="">No media</option>{media.map(m=><option key={m.id} value={m.id}>{m.type} · {m.alt||m.caption||m.id}</option>)}</select></label></article>)}
+     </section>
+     <div className="project-save-row"><button disabled={busy}>{busy?"SAVING…":"SAVE PROJECT ↗"}</button><button type="button" onClick={()=>start()}>RESET</button></div>
+    </form>
+   </div>
+  </div>
+ </main>;
+}
