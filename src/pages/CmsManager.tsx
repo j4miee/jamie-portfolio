@@ -49,7 +49,7 @@ export default function CmsManager(){
   setMessage(error?error.message:"Item deleted");if(!error)await load();
  };
  return <main className="cms-manager">
-  <header className="cms-header"><Link to="/admin">← DASHBOARD</Link><span>JAMIE GOUGH / CONTENT MANAGEMENT</span><Link to="/admin/editor">OPEN PAGE BUILDER ↗</Link></header>
+  <header className="cms-header"><Link to="/admin">← DASHBOARD</Link><span>JAMIE GOUGH / CONTENT MANAGEMENT</span><nav><Link to="/admin/cms/projects">PROJECT STUDIO / MEDIA CMS ↗</Link>　<Link to="/admin/editor">OPEN PAGE BUILDER ↗</Link></nav></header>
   <section className="cms-content">
    <div className="cms-title-row"><div><span className="cms-kicker">SITE CONTENT / CMS</span><h1>Collections<span>.</span></h1></div><span className="cms-status">{message}</span></div>
    <div className="cms-tabs">{collections.map(item=><button key={item.id} className={active===item.id?"active":""} onClick={()=>setActive(item.id)}>{item.label}<span>{item.id===active?rows.length:""}</span></button>)}</div>
