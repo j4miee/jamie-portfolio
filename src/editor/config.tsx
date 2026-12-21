@@ -322,26 +322,7 @@ export const portfolioConfig = {
           "--cms-mobile-margin-left": `${Number(spacingMobile?.margin?.left)||0}px`,
           "--cms-mobile-gap": `${Math.max(0,Number(spacingMobile?.gap)||0)}px`,
         } as React.CSSProperties;
-        return <div className={classes} style={cmsStyle}>
-          "--cms-pad-top": `${Math.max(0,Number(spacing?.padding?.top)||0)}px`,
-          "--cms-pad-right": `${Math.max(0,Number(spacing?.padding?.right)||0)}px`,
-          "--cms-pad-bottom": `${Math.max(0,Number(spacing?.padding?.bottom)||0)}px`,
-          "--cms-pad-left": `${Math.max(0,Number(spacing?.padding?.left)||0)}px`,
-          "--cms-margin-top": `${Number(spacing?.margin?.top)||0}px`,
-          "--cms-margin-right": `${Number(spacing?.margin?.right)||0}px`,
-          "--cms-margin-bottom": `${Number(spacing?.margin?.bottom)||0}px`,
-          "--cms-margin-left": `${Number(spacing?.margin?.left)||0}px`,
-          "--cms-gap": `${Math.max(0,Number(spacing?.gap)||0)}px`,
-          "--cms-mobile-pad-top": `${Math.max(0,Number(spacingMobile?.padding?.top)||0)}px`,
-          "--cms-mobile-pad-right": `${Math.max(0,Number(spacingMobile?.padding?.right)||0)}px`,
-          "--cms-mobile-pad-bottom": `${Math.max(0,Number(spacingMobile?.padding?.bottom)||0)}px`,
-          "--cms-mobile-pad-left": `${Math.max(0,Number(spacingMobile?.padding?.left)||0)}px`,
-          "--cms-mobile-margin-top": `${Number(spacingMobile?.margin?.top)||0}px`,
-          "--cms-mobile-margin-right": `${Number(spacingMobile?.margin?.right)||0}px`,
-          "--cms-mobile-margin-bottom": `${Number(spacingMobile?.margin?.bottom)||0}px`,
-          "--cms-mobile-margin-left": `${Number(spacingMobile?.margin?.left)||0}px`,
-          "--cms-mobile-gap": `${Math.max(0,Number(spacingMobile?.gap)||0)}px`,
-        }}>{originalRender(contentProps)}</div>;
+        return <div className={classes} style={cmsStyle}>{originalRender(contentProps)}</div>;
       },
     }];
   })),
