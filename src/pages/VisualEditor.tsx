@@ -97,7 +97,7 @@ export default function VisualEditor(){
  const pageLabel=useMemo(()=>pages.find(item=>item.slug===page)?.label||"Page", [page,pages]);
  return <div className="visual-editor">
   <div className="editor-topbar">
-   <a className="editor-brand" href="/">JG<span>/</span> EDITOR</a><nav className="admin-global-nav"><a href="/admin/editor">PAGES</a><a href="/admin/cms/projects">PROJECTS</a><a href="/admin/cms">COLLECTIONS</a><a href="/admin">ADMIN</a></nav>
+   <a className="editor-brand" href="/">JG<span>/</span> EDITOR</a><nav className="admin-global-nav"><a href="/admin/editor">PAGES</a><a href="/admin/styles">STYLES</a><a href="/admin/cms/projects">PROJECTS</a><a href="/admin/cms">COLLECTIONS</a><a href="/admin">ADMIN</a></nav>
    <div className="editor-page-select"><label htmlFor="editor-page">EDIT PAGE</label><select id="editor-page" value={page} onChange={event=>setPage(event.target.value)}>{pages.map(item=><option value={item.slug} key={item.slug}>{item.label}</option>)}</select></div>
    <div className="editor-status"><span className={status.startsWith("Unsaved")?"status-dot unsaved":"status-dot"}/>{status}</div>
    <button className="editor-save" onClick={()=>void saveDraft(data)} disabled={loading}>SAVE DRAFT</button>
