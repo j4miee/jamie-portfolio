@@ -51,16 +51,28 @@ export default function ProjectCms({embedded=false}:{embedded?:boolean}){
  const uploadHero=async(e:ChangeEvent<HTMLInputElement>)=>{
   const file=e.target.files?.[0];e.target.value="";
   if(!supabase||!file)return;
-  setBusy(true);
-  const safe=file.name.toLowerCase().replace(/[^a-z0-9.-]+/g,"-");
-  const path=`hero-${Date.now()}-${Math.random().toString(36).slice(2,8)}-${safe}`;
-  const {error}=await supabase.storage.from("portfolio-media").upload(path,file,{upsert:false,contentType:file.type});
-  if(error){setMessage(error.message);setBusy(false);return;}
-  const {data}=supabase.storage.from("portfolio-media").getPublicUrl(path);
-  set("cover_image",data.publicUrl);
-  set("image_alt",file.name.replace(/\\.[^.]+$/,""));
-  setMessage("Hero image uploaded. Remember to save the project.");
-  setBusy(false);
+  if(!file.type.startsWith("image/")){setMessage("Please choose an image file.");return;}
+  setBusy(true);setMessage("Uploading project hero image…");
+  try{
+   const safe=file.name.toLowerCase().replace(/[^a-z0-9.-]+/g,"-");
+   const path=`projects/hero-${Date.now()}-${crypto.randomUUID().slice(0,8)}-${safe}`;
+   const {error:uploadError}=await supabase.storage.from("portfolio-media").upload(path,file,{upsert:false,contentType:file.type,cacheControl:"3600"});
+   if(uploadError)throw uploadError;
+   const {data}=supabase.storage.from("portfolio-media").getPublicUrl(path);
+   if(!data.publicUrl)throw new Error("The uploaded image URL could not be generated.");
+   const alt=file.name.replace(/\.[^.]+$/,"");
+   setForm((current:any)=>({...current,cover_image:data.publicUrl,image_alt:alt}));
+   if(editing){
+    const {error:saveError}=await supabase.from("projects").update({cover_image:data.publicUrl,image_alt:alt,updated_at:new Date().toISOString()}).eq("id",editing);
+    if(saveError)throw saveError;
+    setProjects(current=>current.map(project=>project.id===editing?{...project,cover_image:data.publicUrl,image_alt:alt}:project));
+    setMessage("Hero image uploaded and saved to this project.");
+   }else{
+    setMessage("Hero image uploaded. Save the new project to attach the image.");
+   }
+  }catch(error){
+   setMessage(error instanceof Error?error.message:"Hero image upload failed.");
+  }finally{setBusy(false);}
  };
  const move=(items:any[],index:number,delta:number,update:(v:any[])=>void)=>{
   const next=[...items],target=index+delta;if(target<0||target>=next.length)return;
@@ -69,12 +81,15 @@ export default function ProjectCms({embedded=false}:{embedded?:boolean}){
  const save=async(e:FormEvent)=>{
   e.preventDefault();if(!supabase)return;
   setBusy(true);
-  if(form.is_featured){const {error:clearError}=await supabase.from("projects").update({is_featured:false}).neq("id",editing||"00000000-0000-0000-0000-000000000000");if(clearError){setBusy(false);setMessage(clearError.message);return;}}
   const payload={...form,tags:asList(Array.isArray(form.tags)?form.tags.join(","):form.tags||""),deliverables:asList(Array.isArray(form.deliverables)?form.deliverables.join(","):form.deliverables||""),content:{media,sections},updated_at:new Date().toISOString()};
   const q=editing?supabase.from("projects").update(payload).eq("id",editing):supabase.from("projects").insert(payload);
   const {error}=await q;
+  if(error){setBusy(false);setMessage(error.message);return;}
+  if(form.is_featured){
+   const {error:clearError}=await supabase.from("projects").update({is_featured:false}).neq("id",editing||"00000000-0000-0000-0000-000000000000");
+   if(clearError){setBusy(false);setMessage("Project saved, but the previous homepage hero could not be cleared: "+clearError.message);await load();return;}
+  }
   setBusy(false);
-  if(error){setMessage(error.message);return;}
   setMessage(editing?"Project updated.":"Project created.");start();await load();
  };
  const remove=async(id:string)=>{
