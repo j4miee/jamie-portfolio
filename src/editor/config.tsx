@@ -150,11 +150,13 @@ const basePortfolioConfig = {
         style: { type: "select", label: "Appearance", options: [{ label: "Solid", value: "solid" }, { label: "Outline", value: "outline" }, { label: "Text link", value: "text" }] },
         alignment: { type: "select", label: "Alignment", options: [{ label: "Left", value: "left" }, { label: "Centre", value: "center" }, { label: "Right", value: "right" }] },
         newTab: { type: "select", label: "Open in new tab", options: [{ label: "No", value: "no" }, { label: "Yes", value: "yes" }] },
+        shape: { type: "select", label: "Button shape", options: [{label:"Square",value:"square"},{label:"Rounded",value:"rounded"},{label:"Pill",value:"pill"}] },
+        icon: { type: "select", label: "Icon", options: [{label:"North east",value:"↗"},{label:"Right",value:"→"},{label:"Long right",value:"⟶"},{label:"Plus",value:"+"},{label:"External",value:"⤴"},{label:"None",value:""}] },
       },
-      defaultProps: { label: "Explore more", href: "/works", style: "outline", alignment: "left", newTab: "no" },
-      render: ({ label, href, style, alignment, newTab }) => (
+      defaultProps: { label: "Explore more", href: "/works", style: "outline", alignment: "left", newTab: "no", shape: "square", icon: "↗" },
+      render: ({ label, href, style, alignment, newTab, shape, icon }) => (
         <div className={`editor-button-wrap align-${alignment || "left"}`}>
-          <a className={`editor-button editor-button-${style || "outline"}`} href={href || "#"} target={newTab === "yes" ? "_blank" : undefined} rel={newTab === "yes" ? "noreferrer" : undefined}>{label || "Button"} <span>↗</span></a>
+          <a className={`editor-button editor-button-${style || "outline"} editor-button-shape-${shape || "square"}`} href={href || "#"} target={newTab === "yes" ? "_blank" : undefined} rel={newTab === "yes" ? "noreferrer" : undefined}>{label || "Button"} {icon&&<span>{icon}</span>}</a>
         </div>
       ),
     },
