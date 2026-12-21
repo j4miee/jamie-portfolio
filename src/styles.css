@@ -2186,3 +2186,9 @@ main .section-heading>*{min-width:0}
 .header-back:hover .header-back-arrow.arrow-down,.header-back:focus-visible .header-back-arrow.arrow-down{transform:rotate(-45deg)}
 .header-back:hover .header-back-arrow.arrow-left,.header-back:focus-visible .header-back-arrow.arrow-left{transform:rotate(-135deg)}
 @media(prefers-reduced-motion:reduce){.header-back-arrow{transition:none}}
+
+
+/* Preserve the hero's original flex composition now that its internals are nested Puck layers. */
+.editor-hero > .responsive-editor-block:has(.home-hero-grid){width:100%;flex:1;min-height:0;display:flex}
+.editor-hero .intro-bottom > .responsive-editor-block{width:auto!important;margin:0!important}
+.editor-hero .intro-bottom > .responsive-editor-block:first-child{flex:1}
