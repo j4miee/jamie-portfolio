@@ -11,7 +11,7 @@ type Layer={type:string;props:Record<string,unknown>};
 const defaultPages:PageOption[]=[{slug:"home",label:"Homepage"},{slug:"about",label:"About"},{slug:"works",label:"Works"}];
 const blankLayout:Data={content:[{type:"Hero",props:{id:"page-hero"}},{type:"Statement",props:{id:"page-intro"}},{type:"Contact",props:{id:"page-contact"}}],root:{props:{}}};
 const layoutFor=(slug:string)=>(starterLayouts as Record<string,Data>)[slug]||blankLayout;
-const hydrateLayout=(layout:Data):Data=>{
+const hydrateLayout=(layout:Data,slug:string):Data=>{
  const components=portfolioConfig.components as Record<string,{defaultProps?:Record<string,unknown>}>;
  const content=(layout.content||[]).map((item:any)=>{
   const defaults=components[item.type]?.defaultProps||{};
@@ -29,7 +29,7 @@ const presets=[
  {label:"Contact set",items:["Contact"]},
 ];
 const quickAdd=["Container","Stack","Columns","GridLayout","Heading","Paragraph","Link","Media","Hero","Statement","TextBlock","ImageBlock","ProjectGrid","ExperienceList","Spacer","Divider","CustomEmbed","Button","Contact"];
-const labels:Record<string,string>={Container:"Container",Stack:"Stack",Columns:"Columns",GridLayout:"Grid",Heading:"Heading",Paragraph:"Paragraph",Link:"Link",Media:"Media",Hero:"Hero",Statement:"Statement",TextBlock:"Text",ImageBlock:"Image",ProjectFeature:"Featured project",ProjectGrid:"Project collection",ExperienceList:"Experience",Spacer:"Spacing",Divider:"Divider",CustomEmbed:"Custom code",Button:"Button",Contact:"Contact"};
+const labels:Record<string,string>={Navigation:"Site navigation",Container:"Container",Stack:"Stack",Columns:"Columns",GridLayout:"Grid",Heading:"Heading",Paragraph:"Paragraph",Link:"Link",Media:"Media",Hero:"Hero",Statement:"Statement",TextBlock:"Text",ImageBlock:"Image",ProjectFeature:"Featured project",ProjectGrid:"Project collection",ExperienceList:"Experience",Spacer:"Spacing",Divider:"Divider",CustomEmbed:"Custom code",Button:"Button",Contact:"Contact"};
 
 export default function VisualEditor(){
  const [page,setPage]=useState<PageSlug>("home");
@@ -48,11 +48,11 @@ export default function VisualEditor(){
   return()=>{alive=false;};
  },[]);
  const loadPage=useCallback(async(slug:PageSlug)=>{
-  if(!supabase){setStatus("Supabase is not configured. Add the VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.");setData(hydrateLayout(layoutFor(slug)));setLoading(false);return;}
+  if(!supabase){setStatus("Supabase is not configured. Add the VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.");setData(hydrateLayout(layoutFor(slug),slug));setLoading(false);return;}
   setLoading(true);setStatus("Loading page layout…");
   const {data:row,error}=await supabase.from("page_layouts").select("slug,draft_data,published_data,published_at").eq("slug",slug).maybeSingle();
   if(error){setStatus(error.message);setData(hydrateLayout(layoutFor(slug)));}
-  else if(row){const layout=row as LayoutRow;setData(hydrateLayout((layout.draft_data||layoutFor(slug)) as Data));setLastSaved(layout.published_at);setStatus("Draft loaded");}
+  else if(row){const layout=row as LayoutRow;setData(hydrateLayout((layout.draft_data||layoutFor(slug)) as Data,slug));setLastSaved(layout.published_at);setStatus("Draft loaded");}
   else{setData(hydrateLayout(layoutFor(slug)));setLastSaved(null);setStatus("New layout · starter content loaded");}
   setLoading(false);
  },[]);
