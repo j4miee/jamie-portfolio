@@ -1972,3 +1972,33 @@ main{position:relative;z-index:1}
  .media-fields{grid-template-columns:1fr}.media-fields strong{grid-column:auto}.media-actions{grid-column:2/-1}
  .project-cms-list{margin-bottom:28px}
 }
+
+
+/* Unified admin, editor controls and cross-page layout corrections */
+.admin-global-nav{display:flex;align-items:center;gap:14px;margin-left:18px;font:9px var(--mono,SpaceMono,monospace);white-space:nowrap}
+.admin-global-nav a{text-decoration:none;color:inherit;opacity:.72}
+.admin-global-nav a:hover{opacity:1}
+.project-cms-header nav{display:flex;align-items:center;font:9px var(--mono,SpaceMono,monospace)}
+.project-hero-preview{display:block;width:100%;max-width:520px;max-height:320px;object-fit:cover;margin-top:12px;border:1px solid #d5d8ff}
+.editor-button-wrap{display:flex;padding:18px 3.2vw}
+.editor-button-wrap.align-left{justify-content:flex-start}
+.editor-button-wrap.align-center{justify-content:center}
+.editor-button-wrap.align-right{justify-content:flex-end}
+.editor-button{display:inline-flex;align-items:center;gap:24px;padding:13px 17px;font:10px var(--mono,SpaceMono,monospace);text-decoration:none;border:1px solid var(--blue,#101df5);color:var(--blue,#101df5);transition:background .2s,color .2s}
+.editor-button-solid{background:var(--blue,#101df5);color:#fff}
+.editor-button-text{border-color:transparent;border-bottom-color:var(--blue,#101df5);padding-left:0;padding-right:0}
+.editor-button:hover{background:var(--blue,#101df5);color:#fff}
+.editor-button-text:hover{background:transparent;color:var(--blue,#101df5);opacity:.65}
+.works-index{width:100%;max-width:100%;min-width:0;overflow:hidden;padding-left:clamp(14px,7.3%,112px);padding-right:clamp(14px,7.3%,112px)}
+.works-index .work-title-list,.works-index .work-row{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.works-index .work-title-list .work-row{overflow:hidden!important}
+.works-index .work-title-list .work-name{min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;word-break:normal}
+.works-index .work-title-list .work-row:hover .work-name,.works-index .work-title-list .work-row:focus-visible .work-name,.works-index .work-title-list .work-row.active .work-name{max-width:calc(100% - 8px)}
+/* The same section-heading rhythm is used on every public page. */
+main .section-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;width:100%;max-width:100%;min-width:0;margin:0 0 32px;padding-top:11px;border-top:1px solid var(--blue,#101df5);font:10px/1.4 var(--mono,SpaceMono,monospace);letter-spacing:.03em;text-transform:uppercase;box-sizing:border-box}
+main .section-heading>*{min-width:0}
+@media(max-width:700px){
+ .admin-global-nav{gap:8px;margin-left:0;font-size:8px}
+ .works-index{padding-left:14px;padding-right:14px}
+ main .section-heading{margin-bottom:24px;font-size:9px}
+}
