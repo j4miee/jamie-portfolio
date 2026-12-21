@@ -267,6 +267,10 @@ const spacingDefaults:Record<string,any> = {
   ImageBlock: { padding:{top:0,right:24,bottom:0,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
 };
 const defaultSpacing = { padding:{top:0,right:0,bottom:0,left:0}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 };
+spacingField.spacingMobile = { ...spacingField.spacing, label: "Spacing · mobile" };
+const mobileSpacingDefaults:Record<string,any> = {
+  Hero: { padding:{top:18,right:14,bottom:22,left:14}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
+};
 const responsiveFields = {
   desktopVisibility: { type: "select", label: "Desktop visibility", options: [{label:"Show",value:"show"},{label:"Hide",value:"hide"}] },
   tabletVisibility: { type: "select", label: "Tablet visibility", options: [{label:"Show",value:"show"},{label:"Hide",value:"hide"}] },
@@ -286,9 +290,9 @@ export const portfolioConfig = {
     return [name, {
       ...component,
       fields: { ...component.fields, ...spacingField, ...responsiveFields },
-      defaultProps: { ...component.defaultProps, spacing: spacingDefaults[name] || defaultSpacing, ...responsiveDefaults },
+      defaultProps: { ...component.defaultProps, spacing: spacingDefaults[name] || defaultSpacing, spacingMobile: mobileSpacingDefaults[name] || spacingDefaults[name] || defaultSpacing, ...responsiveDefaults },
       render: (props: any) => {
-        const { desktopVisibility, tabletVisibility, mobileVisibility, desktopWidth, tabletWidth, mobileWidth, spacing = defaultSpacing, ...contentProps } = props;
+        const { desktopVisibility, tabletVisibility, mobileVisibility, desktopWidth, tabletWidth, mobileWidth, spacing = defaultSpacing, spacingMobile = spacing, ...contentProps } = props;
         const classes = [
           "responsive-editor-block",
           `visibility-desktop-${desktopVisibility || "show"}`,
@@ -299,9 +303,24 @@ export const portfolioConfig = {
           `width-mobile-${mobileWidth || "full"}`,
         ].join(" ");
         return <div className={classes} style={{
-          padding: `${Math.max(0,Number(spacing?.padding?.top)||0)}px ${Math.max(0,Number(spacing?.padding?.right)||0)}px ${Math.max(0,Number(spacing?.padding?.bottom)||0)}px ${Math.max(0,Number(spacing?.padding?.left)||0)}px`,
-          margin: `${Number(spacing?.margin?.top)||0}px ${Number(spacing?.margin?.right)||0}px ${Number(spacing?.margin?.bottom)||0}px ${Number(spacing?.margin?.left)||0}px`,
-          gap: `${Math.max(0,Number(spacing?.gap)||0)}px`,
+          "--cms-pad-top": `${Math.max(0,Number(spacing?.padding?.top)||0)}px`,
+          "--cms-pad-right": `${Math.max(0,Number(spacing?.padding?.right)||0)}px`,
+          "--cms-pad-bottom": `${Math.max(0,Number(spacing?.padding?.bottom)||0)}px`,
+          "--cms-pad-left": `${Math.max(0,Number(spacing?.padding?.left)||0)}px`,
+          "--cms-margin-top": `${Number(spacing?.margin?.top)||0}px`,
+          "--cms-margin-right": `${Number(spacing?.margin?.right)||0}px`,
+          "--cms-margin-bottom": `${Number(spacing?.margin?.bottom)||0}px`,
+          "--cms-margin-left": `${Number(spacing?.margin?.left)||0}px`,
+          "--cms-gap": `${Math.max(0,Number(spacing?.gap)||0)}px`,
+          "--cms-mobile-pad-top": `${Math.max(0,Number(spacingMobile?.padding?.top)||0)}px`,
+          "--cms-mobile-pad-right": `${Math.max(0,Number(spacingMobile?.padding?.right)||0)}px`,
+          "--cms-mobile-pad-bottom": `${Math.max(0,Number(spacingMobile?.padding?.bottom)||0)}px`,
+          "--cms-mobile-pad-left": `${Math.max(0,Number(spacingMobile?.padding?.left)||0)}px`,
+          "--cms-mobile-margin-top": `${Number(spacingMobile?.margin?.top)||0}px`,
+          "--cms-mobile-margin-right": `${Number(spacingMobile?.margin?.right)||0}px`,
+          "--cms-mobile-margin-bottom": `${Number(spacingMobile?.margin?.bottom)||0}px`,
+          "--cms-mobile-margin-left": `${Number(spacingMobile?.margin?.left)||0}px`,
+          "--cms-mobile-gap": `${Math.max(0,Number(spacingMobile?.gap)||0)}px`,
         }}>{originalRender(contentProps)}</div>;
       },
     }];
