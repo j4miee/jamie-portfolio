@@ -267,7 +267,7 @@ const spacingDefaults:Record<string,any> = {
   ImageBlock: { padding:{top:0,right:24,bottom:0,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
 };
 const defaultSpacing = { padding:{top:0,right:0,bottom:0,left:0}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 };
-spacingField.spacingMobile = { ...spacingField.spacing, label: "Spacing · mobile" };
+const allSpacingFields = { ...spacingField, spacingMobile: { ...spacingField.spacing, label: "Spacing · mobile" } };
 const mobileSpacingDefaults:Record<string,any> = {
   Hero: { padding:{top:18,right:14,bottom:22,left:14}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
 };
@@ -289,7 +289,7 @@ export const portfolioConfig = {
     const originalRender = component.render;
     return [name, {
       ...component,
-      fields: { ...component.fields, ...spacingField, ...responsiveFields },
+      fields: { ...component.fields, ...allSpacingFields, ...responsiveFields },
       defaultProps: { ...component.defaultProps, spacing: spacingDefaults[name] || defaultSpacing, spacingMobile: mobileSpacingDefaults[name] || spacingDefaults[name] || defaultSpacing, ...responsiveDefaults },
       render: (props: any) => {
         const { desktopVisibility, tabletVisibility, mobileVisibility, desktopWidth, tabletWidth, mobileWidth, spacing = defaultSpacing, spacingMobile = spacing, ...contentProps } = props;
