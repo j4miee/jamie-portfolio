@@ -6,6 +6,7 @@ import { CmsProjectGrid, CmsExperienceList, CmsFeaturedProject } from "./CmsBloc
 const basePortfolioConfig = {
   categories: {
     layout: { title: "Structure", components: ["Navigation", "Container", "Stack", "Columns", "GridLayout", "Heading", "Paragraph", "Link", "Media", "Hero", "Statement", "TextBlock", "ImageBlock", "ProjectFeature", "ProjectGrid", "ExperienceList", "Spacer", "Divider", "CustomEmbed", "Button", "Contact"] },
+    heroLayers: { title: "Hero layers", components: ["HeroKicker", "HeroDisplay", "HeroDescription", "HeroScrollCue"] },
   },
   components: {
     Navigation: {
