@@ -212,6 +212,20 @@ const basePortfolioConfig = {
   },
 } satisfies Config;
 
+const spacingFields = {
+  paddingTop: { type: "number", label: "Padding · top (px)" },
+  paddingRight: { type: "number", label: "Padding · right (px)" },
+  paddingBottom: { type: "number", label: "Padding · bottom (px)" },
+  paddingLeft: { type: "number", label: "Padding · left (px)" },
+  marginTop: { type: "number", label: "Margin · top (px)" },
+  marginRight: { type: "number", label: "Margin · right (px)" },
+  marginBottom: { type: "number", label: "Margin · bottom (px)" },
+  marginLeft: { type: "number", label: "Margin · left (px)" },
+};
+const spacingDefaults = {
+  paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0,
+  marginTop: 0, marginRight: 0, marginBottom: 0, marginLeft: 0,
+};
 const responsiveFields = {
   desktopVisibility: { type: "select", label: "Desktop visibility", options: [{label:"Show",value:"show"},{label:"Hide",value:"hide"}] },
   tabletVisibility: { type: "select", label: "Tablet visibility", options: [{label:"Show",value:"show"},{label:"Hide",value:"hide"}] },
@@ -230,10 +244,10 @@ export const portfolioConfig = {
     const originalRender = component.render;
     return [name, {
       ...component,
-      fields: { ...component.fields, ...responsiveFields },
-      defaultProps: { ...component.defaultProps, ...responsiveDefaults },
+      fields: { ...component.fields, ...spacingFields, ...responsiveFields },
+      defaultProps: { ...component.defaultProps, ...spacingDefaults, ...responsiveDefaults },
       render: (props: any) => {
-        const { desktopVisibility, tabletVisibility, mobileVisibility, desktopWidth, tabletWidth, mobileWidth, ...contentProps } = props;
+        const { desktopVisibility, tabletVisibility, mobileVisibility, desktopWidth, tabletWidth, mobileWidth, paddingTop, paddingRight, paddingBottom, paddingLeft, marginTop, marginRight, marginBottom, marginLeft, ...contentProps } = props;
         const classes = [
           "responsive-editor-block",
           `visibility-desktop-${desktopVisibility || "show"}`,
@@ -243,7 +257,10 @@ export const portfolioConfig = {
           `width-tablet-${tabletWidth || "full"}`,
           `width-mobile-${mobileWidth || "full"}`,
         ].join(" ");
-        return <div className={classes}>{originalRender(contentProps)}</div>;
+        return <div className={classes} style={{
+          padding: `${Math.max(0,Number(paddingTop)||0)}px ${Math.max(0,Number(paddingRight)||0)}px ${Math.max(0,Number(paddingBottom)||0)}px ${Math.max(0,Number(paddingLeft)||0)}px`,
+          margin: `${Number(marginTop)||0}px ${Number(marginRight)||0}px ${Number(marginBottom)||0}px ${Number(marginLeft)||0}px`,
+        }}>{originalRender(contentProps)}</div>;
       },
     }];
   })),
