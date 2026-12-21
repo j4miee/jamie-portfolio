@@ -1,7 +1,7 @@
 import type { Config } from "@puckeditor/core";
 import { CmsProjectGrid, CmsExperienceList, CmsFeaturedProject } from "./CmsBlocks";
 
-export const portfolioConfig = {
+const basePortfolioConfig = {
   categories: {
     layout: { title: "Structure", components: ["Hero", "Statement", "TextBlock", "ImageBlock", "ProjectFeature", "ProjectGrid", "ExperienceList", "Spacer", "Divider", "CustomEmbed", "Button", "Contact"] },
   },
@@ -166,6 +166,43 @@ export const portfolioConfig = {
     },
   },
 } satisfies Config;
+
+const responsiveFields = {
+  desktopVisibility: { type: "select", label: "Desktop visibility", options: [{label:"Show",value:"show"},{label:"Hide",value:"hide"}] },
+  tabletVisibility: { type: "select", label: "Tablet visibility", options: [{label:"Show",value:"show"},{label:"Hide",value:"hide"}] },
+  mobileVisibility: { type: "select", label: "Mobile visibility", options: [{label:"Show",value:"show"},{label:"Hide",value:"hide"}] },
+  desktopWidth: { type: "select", label: "Desktop width", options: [{label:"Full",value:"full"},{label:"Inset",value:"inset"},{label:"Narrow",value:"narrow"}] },
+  tabletWidth: { type: "select", label: "Tablet width", options: [{label:"Full",value:"full"},{label:"Inset",value:"inset"},{label:"Narrow",value:"narrow"}] },
+  mobileWidth: { type: "select", label: "Mobile width", options: [{label:"Full",value:"full"},{label:"Inset",value:"inset"},{label:"Narrow",value:"narrow"}] },
+};
+const responsiveDefaults = {
+  desktopVisibility: "show", tabletVisibility: "show", mobileVisibility: "show",
+  desktopWidth: "full", tabletWidth: "full", mobileWidth: "full",
+};
+export const portfolioConfig = {
+  ...basePortfolioConfig,
+  components: Object.fromEntries(Object.entries(basePortfolioConfig.components).map(([name, component]: [string, any]) => {
+    const originalRender = component.render;
+    return [name, {
+      ...component,
+      fields: { ...component.fields, ...responsiveFields },
+      defaultProps: { ...component.defaultProps, ...responsiveDefaults },
+      render: (props: any) => {
+        const { desktopVisibility, tabletVisibility, mobileVisibility, desktopWidth, tabletWidth, mobileWidth, ...contentProps } = props;
+        const classes = [
+          "responsive-editor-block",
+          `visibility-desktop-${desktopVisibility || "show"}`,
+          `visibility-tablet-${tabletVisibility || "show"}`,
+          `visibility-mobile-${mobileVisibility || "show"}`,
+          `width-desktop-${desktopWidth || "full"}`,
+          `width-tablet-${tabletWidth || "full"}`,
+          `width-mobile-${mobileWidth || "full"}`,
+        ].join(" ");
+        return <div className={classes}>{originalRender(contentProps)}</div>;
+      },
+    }];
+  })),
+} as Config;
 
 export const starterLayouts = {
   home: {
