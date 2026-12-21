@@ -8,10 +8,11 @@ const defaults:NavItem[]=[
   {id:"about",label:"about",href:"/about",sort_order:2,opens_new_tab:false},
 ];
 
-export default function SiteNavigation({onBack}:{onBack:()=>void}){
+export default function SiteNavigation({onBack,previewPath}:{onBack:()=>void;previewPath?:string}){
   const [items,setItems]=useState<NavItem[]>(defaults);
   const [menuOpen,setMenuOpen]=useState(false);
   const location=useLocation();
+  const currentPath=previewPath||location.pathname;
   useEffect(()=>{
     let alive=true;
     if(supabase){
@@ -21,15 +22,15 @@ export default function SiteNavigation({onBack}:{onBack:()=>void}){
     }
     return()=>{alive=false;};
   },[]);
-  useEffect(()=>setMenuOpen(false),[location.pathname]);
+  useEffect(()=>setMenuOpen(false),[currentPath]);
   return <header className="site-header">
-    <button className="header-back" onClick={onBack} aria-label={location.pathname==="/"?"Scroll to selected work":"Go back"}>{location.pathname==="/"?"↓":"←"}</button>
+    <button className="header-back" onClick={onBack} aria-label={location.pathname==="/"?"Scroll to selected work":"Go back"}>{currentPath==="/"?"↓":"←"}</button>
     <div className="header-main">
       <Link className="wordmark" to="/">JAMIE GOUGH</Link>
       <nav className={menuOpen?"site-nav is-open":"site-nav"} aria-label="Main navigation">
         {items.map(item=>item.opens_new_tab
           ? <a key={item.id} href={item.href} target="_blank" rel="noreferrer">{item.label}</a>
-          : <Link key={item.id} to={item.href} className={location.pathname===item.href||location.pathname.startsWith(item.href+"/")?"is-active":""}>{item.label}</Link>)}
+          : <Link key={item.id} to={item.href} className={currentPath===item.href||currentPath.startsWith(item.href+"/")?"is-active":""}>{item.label}</Link>)}
       </nav>
     </div>
     <button className="nav-toggle" onClick={()=>setMenuOpen(value=>!value)} aria-expanded={menuOpen} aria-label={menuOpen?"Close navigation":"Open navigation"}><span/><span/></button>
