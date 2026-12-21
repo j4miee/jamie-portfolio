@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import Footer from "../components/Footer";
 import { supabase } from "../lib/supabase";
 
-type Media={id:string;type:"image"|"video";url:string;alt?:string;caption?:string;width?:string};
+type Media={id:string;type:"image"|"video";url:string;alt?:string;caption?:string;width?:"normal"|"wide"};
 type Section={id:string;heading:string;body:string;mediaId?:string};
 type Project={id:string;title:string;slug:string;subtitle:string|null;summary:string|null;category:string;categories:string[]|null;tags?:string[];year:string;year_label:string|null;cover_image:string;image_alt:string;description:string;project_url:string;challenge?:string;deliverables?:string[];content:any};
 const fallback:Project[]=[
