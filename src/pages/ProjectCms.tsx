@@ -17,14 +17,11 @@ export default function ProjectCms(){
  const [editing,setEditing]=useState<string|null>(null);
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState("Manage project content, media and page structure.");
- const [profile,setProfile]=useState({bio:"",intro:"",profile_text:""});
- const [profileId,setProfileId]=useState<string|null>(null);
  const load=useCallback(async()=>{
   if(!supabase)return;
   setBusy(true);
-  const [p,b]=await Promise.all([supabase.from("projects").select("*").order("sort_order"),supabase.from("site_profile").select("*").limit(1).maybeSingle()]);
-  if(p.error)setMessage(p.error.message);else setProjects((p.data||[]) as Project[]);
-  if(b.data){setProfileId(b.data.id);setProfile({bio:b.data.bio||"",intro:b.data.intro||"",profile_text:b.data.profile_text||""});}
+  const {data,error}=await supabase.from("projects").select("*").order("sort_order");
+  if(error)setMessage(error.message);else setProjects((data||[]) as Project[]);
   setBusy(false);
  },[]);
  useEffect(()=>{void load();},[load]);
@@ -65,11 +62,6 @@ export default function ProjectCms(){
   if(error){setMessage(error.message);return;}
   setMessage(editing?"Project updated.":"Project created.");start();await load();
  };
- const saveProfile=async(e:FormEvent)=>{
-  e.preventDefault();if(!supabase)return;setBusy(true);
-  const q=profileId?supabase.from("site_profile").update({...profile,updated_at:new Date().toISOString()}).eq("id",profileId):supabase.from("site_profile").insert(profile);
-  const {error}=await q;setBusy(false);setMessage(error?error.message:"Profile saved.");if(!error)await load();
- };
  const remove=async(id:string)=>{
   if(!supabase||!window.confirm("Delete this project? This cannot be undone."))return;
   const {error}=await supabase.from("projects").delete().eq("id",id);setMessage(error?error.message:"Project deleted.");if(!error)await load();
@@ -78,15 +70,9 @@ export default function ProjectCms(){
  const patchSection=(id:string,key:string,value:string)=>setSections(v=>v.map(s=>s.id===id?{...s,[key]:value}:s));
  const patchMedia=(id:string,key:string,value:string)=>setMedia(v=>v.map(m=>m.id===id?{...m,[key]:value}:m));
  return <main className="project-cms">
-  <header className="project-cms-header"><Link to="/admin/cms">← CONTENT CMS</Link><span>PROJECT STUDIO / CMS</span><Link to="/admin">DASHBOARD ↗</Link></header>
+  <header className="project-cms-header"><Link to="/admin/editor">VISUAL EDITOR</Link><span>JAMIE GOUGH / ADMIN</span><nav><Link to="/admin/cms">COLLECTIONS</Link>　<Link to="/admin/cms/projects">PROJECTS</Link>　<Link to="/admin">DASHBOARD</Link></nav></header>
   <div className="project-cms-wrap">
    <div className="project-cms-title"><div><small>PORTFOLIO / CONTENT MANAGEMENT</small><h1>Project studio<span>.</span></h1></div><p>{message}</p></div>
-   <section className="profile-editor"><div className="cms-subhead"><h2>About / Biography</h2><span>GLOBAL PROFILE CONTENT</span></div><form onSubmit={saveProfile} className="profile-form">
-    <label>Short introduction<textarea rows={2} value={profile.intro} onChange={e=>setProfile(v=>({...v,intro:e.target.value}))}/></label>
-    <label>Biography<textarea rows={4} value={profile.bio} onChange={e=>setProfile(v=>({...v,bio:e.target.value}))}/></label>
-    <label>Additional profile text<textarea rows={3} value={profile.profile_text} onChange={e=>setProfile(v=>({...v,profile_text:e.target.value}))}/></label>
-    <button disabled={busy}>SAVE BIO ↗</button>
-   </form></section>
    <div className="project-cms-columns">
     <aside className="project-cms-list"><div className="cms-subhead"><h2>Projects</h2><button type="button" onClick={()=>start()}>+ NEW PROJECT</button></div>
      {projects.map(p=><article key={p.id} className={editing===p.id?"selected":""}><div><strong>{p.title}</strong><small>{p.year} · {p.category}</small><small>{p.is_published?"PUBLISHED":"DRAFT"}</small></div><button type="button" onClick={()=>start(p)}>EDIT</button><button type="button" onClick={()=>void remove(p.id)}>×</button></article>)}
@@ -102,7 +88,7 @@ export default function ProjectCms(){
       <label className="full">Short description<textarea rows={3} value={form.description} onChange={e=>set("description",e.target.value)}/></label>
       <label className="full">Challenge<textarea rows={4} value={form.challenge} onChange={e=>set("challenge",e.target.value)}/></label>
       <label className="full">Deliverables <span className="field-hint">Comma-separated list</span><input value={(form.deliverables||[]).join(", ")} onChange={e=>set("deliverables",e.target.value)} placeholder="Visual identity, Campaign, Website"/></label>
-      <label className="full">Cover image URL<input value={form.cover_image} onChange={e=>set("cover_image",e.target.value)}/></label>
+      <label className="full">Project hero image <span className="field-hint">Upload an image directly to your media library</span><input type="file" accept="image/*" onChange={e=>void uploadHero(e)}/>{form.cover_image&&<img className="project-hero-preview" src={form.cover_image} alt={form.image_alt||"Project hero preview"}/>}</label>
       <label className="full">Cover image alt text<input value={form.image_alt} onChange={e=>set("image_alt",e.target.value)}/></label>
       <label className="full">Project overview<textarea rows={5} value={form.description} onChange={e=>set("description",e.target.value)}/></label>
       <label>Display order<input type="number" value={form.sort_order} onChange={e=>set("sort_order",Number(e.target.value))}/></label>
