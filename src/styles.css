@@ -2002,3 +2002,9 @@ main .section-heading>*{min-width:0}
  .works-index{padding-left:14px;padding-right:14px}
  main .section-heading{margin-bottom:24px;font-size:9px}
 }
+
+
+/* Mobile: remove the fixed three-column grid guides so small screens have a clean, unobstructed canvas. */
+@media(max-width:700px){
+  .site-grid-lines{display:none!important;}
+}
