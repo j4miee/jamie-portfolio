@@ -212,20 +212,60 @@ const basePortfolioConfig = {
   },
 } satisfies Config;
 
-const spacingFields = {
-  paddingTop: { type: "number", label: "Padding · top (px)" },
-  paddingRight: { type: "number", label: "Padding · right (px)" },
-  paddingBottom: { type: "number", label: "Padding · bottom (px)" },
-  paddingLeft: { type: "number", label: "Padding · left (px)" },
-  marginTop: { type: "number", label: "Margin · top (px)" },
-  marginRight: { type: "number", label: "Margin · right (px)" },
-  marginBottom: { type: "number", label: "Margin · bottom (px)" },
-  marginLeft: { type: "number", label: "Margin · left (px)" },
+const spacingField = {
+  spacing: {
+    type: "custom",
+    label: "Spacing",
+    render: ({ value, onChange }: { value?: any; onChange: (value:any)=>void }) => {
+      const current = value || { padding:{top:0,right:0,bottom:0,left:0}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 };
+      const update = (group:string, side:string, next:number) => onChange({
+        ...current,
+        [group]: { ...(current[group]||{}), [side]: Number.isFinite(next)?next:0 }
+      });
+      const number = (group:string, side:string) => Number(current[group]?.[side] ?? 0);
+      const control = (group:string, side:string, label:string) => (
+        <label className="spacing-diagram-control">
+          <span>{label}</span>
+          <input type="number" min={group==="padding"?0:undefined} step="1" value={number(group,side)} onChange={event=>update(group,side,Number(event.currentTarget.value))}/>
+        </label>
+      );
+      return (
+        <div className="spacing-diagram">
+          <div className="spacing-diagram-heading"><span>MARGIN</span><small>OUTER SPACE · PX</small></div>
+          <div className="spacing-diagram-margin">
+            {control("margin","top","Top")}
+            <div className="spacing-diagram-middle">
+              {control("margin","left","Left")}
+              <div className="spacing-diagram-padding">
+                <div className="spacing-diagram-heading"><span>PADDING</span><small>INNER SPACE · PX</small></div>
+                {control("padding","top","Top")}
+                <div className="spacing-diagram-inner">
+                  {control("padding","left","Left")}
+                  <div className="spacing-diagram-content">CONTENT</div>
+                  {control("padding","right","Right")}
+                </div>
+                {control("padding","bottom","Bottom")}
+              </div>
+              {control("margin","right","Right")}
+            </div>
+            {control("margin","bottom","Bottom")}
+          </div>
+          <label className="spacing-diagram-gap"><span>CHILD GAP · PX</span><input type="number" min="0" step="1" value={Number(current.gap??0)} onChange={event=>onChange({...current,gap:Math.max(0,Number(event.currentTarget.value)||0)})}/></label>
+        </div>
+      );
+    }
+  }
 };
-const spacingDefaults = {
-  paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0,
-  marginTop: 0, marginRight: 0, marginBottom: 0, marginLeft: 0,
+const spacingDefaults:Record<string,any> = {
+  Hero: { padding:{top:22,right:24,bottom:26,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
+  Statement: { padding:{top:28,right:24,bottom:90,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
+  ProjectGrid: { padding:{top:45,right:24,bottom:100,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:48 },
+  ExperienceList: { padding:{top:28,right:24,bottom:90,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
+  Contact: { padding:{top:30,right:24,bottom:32,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
+  TextBlock: { padding:{top:0,right:24,bottom:0,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
+  ImageBlock: { padding:{top:0,right:24,bottom:0,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
 };
+const defaultSpacing = { padding:{top:0,right:0,bottom:0,left:0}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 };
 const responsiveFields = {
   desktopVisibility: { type: "select", label: "Desktop visibility", options: [{label:"Show",value:"show"},{label:"Hide",value:"hide"}] },
   tabletVisibility: { type: "select", label: "Tablet visibility", options: [{label:"Show",value:"show"},{label:"Hide",value:"hide"}] },
@@ -244,10 +284,10 @@ export const portfolioConfig = {
     const originalRender = component.render;
     return [name, {
       ...component,
-      fields: { ...component.fields, ...spacingFields, ...responsiveFields },
-      defaultProps: { ...component.defaultProps, ...spacingDefaults, ...responsiveDefaults },
+      fields: { ...component.fields, ...spacingField, ...responsiveFields },
+      defaultProps: { ...component.defaultProps, spacing: spacingDefaults[name] || defaultSpacing, ...responsiveDefaults },
       render: (props: any) => {
-        const { desktopVisibility, tabletVisibility, mobileVisibility, desktopWidth, tabletWidth, mobileWidth, paddingTop, paddingRight, paddingBottom, paddingLeft, marginTop, marginRight, marginBottom, marginLeft, ...contentProps } = props;
+        const { desktopVisibility, tabletVisibility, mobileVisibility, desktopWidth, tabletWidth, mobileWidth, spacing = defaultSpacing, ...contentProps } = props;
         const classes = [
           "responsive-editor-block",
           `visibility-desktop-${desktopVisibility || "show"}`,
@@ -258,8 +298,9 @@ export const portfolioConfig = {
           `width-mobile-${mobileWidth || "full"}`,
         ].join(" ");
         return <div className={classes} style={{
-          padding: `${Math.max(0,Number(paddingTop)||0)}px ${Math.max(0,Number(paddingRight)||0)}px ${Math.max(0,Number(paddingBottom)||0)}px ${Math.max(0,Number(paddingLeft)||0)}px`,
-          margin: `${Number(marginTop)||0}px ${Number(marginRight)||0}px ${Number(marginBottom)||0}px ${Number(marginLeft)||0}px`,
+          padding: `${Math.max(0,Number(spacing?.padding?.top)||0)}px ${Math.max(0,Number(spacing?.padding?.right)||0)}px ${Math.max(0,Number(spacing?.padding?.bottom)||0)}px ${Math.max(0,Number(spacing?.padding?.left)||0)}px`,
+          margin: `${Number(spacing?.margin?.top)||0}px ${Number(spacing?.margin?.right)||0}px ${Number(spacing?.margin?.bottom)||0}px ${Number(spacing?.margin?.left)||0}px`,
+          gap: `${Math.max(0,Number(spacing?.gap)||0)}px`,
         }}>{originalRender(contentProps)}</div>;
       },
     }];
