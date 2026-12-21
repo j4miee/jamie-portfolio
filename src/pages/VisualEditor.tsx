@@ -13,10 +13,14 @@ const blankLayout:Data={content:[{type:"Hero",props:{id:"page-hero"}},{type:"Sta
 const layoutFor=(slug:string)=>(starterLayouts as Record<string,Data>)[slug]||blankLayout;
 const hydrateLayout=(layout:Data):Data=>{
  const components=portfolioConfig.components as Record<string,{defaultProps?:Record<string,unknown>}>;
- return {...layout,content:(layout.content||[]).map((item:any)=>{
+ const content=(layout.content||[]).map((item:any)=>{
   const defaults=components[item.type]?.defaultProps||{};
   return {...item,props:{...defaults,...(item.props||{})}};
- })} as Data;
+ });
+ const navigation={type:"Navigation",props:{id:"site-navigation",editorPreview:true,previewPath:slug==="home"?"/":"/"+slug}};
+ if(!content.some((item:any)=>item.type==="Navigation"))content.unshift(navigation);
+ else content[0]={...content[0],props:{...content[0].props,editorPreview:true,previewPath:slug==="home"?"/":"/"+slug}};
+ return {...layout,content} as Data;
 };
 const presets=[
  {label:"Intro set",items:["Hero","Statement"]},
