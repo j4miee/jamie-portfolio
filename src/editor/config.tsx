@@ -257,6 +257,7 @@ const spacingField = {
   }
 };
 const spacingDefaults:Record<string,any> = {
+  Container: { padding:{top:24,right:24,bottom:24,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
   Hero: { padding:{top:22,right:24,bottom:26,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
   Statement: { padding:{top:28,right:24,bottom:90,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
   ProjectGrid: { padding:{top:45,right:24,bottom:100,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:48 },
