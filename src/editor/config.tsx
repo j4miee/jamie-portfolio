@@ -15,27 +15,50 @@ const basePortfolioConfig = {
       render: (props: any) => <SiteNavigation onBack={() => {}} previewPath={props.previewPath || "/"} />,
     },
     ...nestedComponents,
+    HeroKicker: {
+      label: "Hero · Eyebrow row",
+      fields: { eyebrow: { type: "text", label: "Left label" }, location: { type: "text", label: "Right label" } },
+      defaultProps: { eyebrow: "INDEPENDENT DESIGNER", location: "MANCHESTER, UK" },
+      render: ({ eyebrow, location }) => <div className="intro-kicker"><span>{eyebrow}</span><span>{location}</span></div>,
+    },
+    HeroDisplay: {
+      label: "Hero · Display title",
+      fields: { firstLine: { type: "text", label: "First line" }, secondLine: { type: "text", label: "Second line" } },
+      defaultProps: { firstLine: "JAMIE", secondLine: "GOUGH" },
+      render: ({ firstLine, secondLine }) => <div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true" /><h1><span>{firstLine}</span><span>{secondLine}</span></h1></div>,
+    },
+    HeroDescription: {
+      label: "Hero · Introduction",
+      fields: { text: { type: "textarea", label: "Introduction" } },
+      defaultProps: { text: "Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design." },
+      render: ({ text }) => <p>{text}</p>,
+    },
+    HeroScrollCue: {
+      label: "Hero · Scroll cue",
+      fields: { label: { type: "text", label: "Label" } },
+      defaultProps: { label: "SCROLL TO EXPLORE ↓" },
+      render: ({ label }) => <span className="mono-link">{label}</span>,
+    },
     Hero: {
       label: "Portfolio hero",
       fields: {
-        eyebrow: { type: "text", label: "Eyebrow" },
-        firstLine: { type: "text", label: "First line" },
-        secondLine: { type: "text", label: "Second line" },
-        description: { type: "textarea", label: "Introduction" },
-        location: { type: "text", label: "Location" },
+        kicker: { type: "slot", allow: ["HeroKicker"] },
+        display: { type: "slot", allow: ["HeroDisplay"] },
+        introduction: { type: "slot", allow: ["HeroDescription", "HeroScrollCue"] },
       },
-      defaultProps: { eyebrow: "INDEPENDENT DESIGNER", firstLine: "JAMIE", secondLine: "GOUGH", description: "Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design.", location: "MANCHESTER, UK" },
-      render: ({ eyebrow = "INDEPENDENT DESIGNER", firstLine = "JAMIE", secondLine = "GOUGH", description = "Focussed on brand systems, motion, web and experience design.", location = "MANCHESTER, UK" }) => (
+      defaultProps: {
+        kicker: [{ type: "HeroKicker", props: { eyebrow: "INDEPENDENT DESIGNER", location: "MANCHESTER, UK" } }],
+        display: [{ type: "HeroDisplay", props: { firstLine: "JAMIE", secondLine: "GOUGH" } }],
+        introduction: [
+          { type: "HeroDescription", props: { text: "Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design." } },
+          { type: "HeroScrollCue", props: { label: "SCROLL TO EXPLORE ↓" } },
+        ],
+      },
+      render: ({ kicker: Kicker, display: Display, introduction: Introduction }) => (
         <section className="home-intro editor-hero">
-          <div className="intro-kicker"><span>{eyebrow}</span><span>{location}</span></div>
-          <div className="home-hero-grid">
-            <div className="hero-pattern" aria-hidden="true" />
-            <h1><span>{firstLine}</span><span>{secondLine}</span></h1>
-          </div>
-          <div className="intro-bottom">
-            <p>{description}</p>
-            <span className="mono-link">SCROLL TO EXPLORE ↓</span>
-          </div>
+          <Kicker />
+          <Display />
+          <div className="intro-bottom"><Introduction /></div>
         </section>
       ),
     },
