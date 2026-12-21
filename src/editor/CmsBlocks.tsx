@@ -3,6 +3,12 @@ import { supabase } from "../lib/supabase";
 
 type Project={id:string;title:string;slug:string;category:string;year:string;cover_image:string;project_url:string;image_alt?:string;is_featured?:boolean};
 type Role={id:string;role:string;organisation:string;date_label:string};
+export function CmsFeaturedProject({note=""}:{note?:string}){
+ const [project,setProject]=useState<Project|null>(null);
+ useEffect(()=>{if(!supabase)return;let alive=true;void supabase.from("projects").select("id,title,slug,category,year,cover_image,project_url,image_alt,is_featured").eq("is_published",true).eq("is_featured",true).maybeSingle().then(({data})=>{if(alive)setProject(data as Project|null);});return()=>{alive=false;};},[]);
+ if(!project)return <section className="kirb-feature"><div className="editor-image-placeholder">SELECT A HOMEPAGE HERO PROJECT IN CMS / PROJECTS</div></section>;
+ return <section className="kirb-feature cms-featured-project"><a className="kirb-image" href={project.project_url||`/works/${project.slug}`}><img src={project.cover_image} alt={project.image_alt||project.title}/><span className="kirb-shade"/><span className="kirb-project-title">{project.title}</span><span className="kirb-project-action"><span>VIEW PROJECT</span><span>↗</span></span></a><div className="feature-caption"><span>{note||project.category}</span><span>{project.year}</span></div></section>;
+}
 export function CmsProjectGrid({heading="/ SELECTED WORKS",subheading="2023 — 26",intro=""}:{heading?:string;subheading?:string;intro?:string}){
  const [items,setItems]=useState<Project[]>([]);
  useEffect(()=>{if(!supabase)return;let alive=true;void supabase.from("projects").select("id,title,slug,category,year,cover_image,project_url,image_alt,is_featured").eq("is_published",true).order("sort_order").then(({data})=>{if(alive&&data)setItems(data as Project[]);});return()=>{alive=false;};},[]);
