@@ -24,8 +24,8 @@ const presets=[
  {label:"Experience set",items:["Statement","ExperienceList"]},
  {label:"Contact set",items:["Contact"]},
 ];
-const quickAdd=["Hero","Statement","TextBlock","ImageBlock","ProjectGrid","ExperienceList","Spacer","Divider","CustomEmbed","Contact"];
-const labels:Record<string,string>={Hero:"Hero",Statement:"Statement",TextBlock:"Text",ImageBlock:"Image",ProjectFeature:"Featured project",ProjectGrid:"Project collection",ExperienceList:"Experience",Spacer:"Spacing",Divider:"Divider",CustomEmbed:"Custom code",Contact:"Contact"};
+const quickAdd=["Hero","Statement","TextBlock","ImageBlock","ProjectGrid","ExperienceList","Spacer","Divider","CustomEmbed","Button","Contact"];
+const labels:Record<string,string>={Hero:"Hero",Statement:"Statement",TextBlock:"Text",ImageBlock:"Image",ProjectFeature:"Featured project",ProjectGrid:"Project collection",ExperienceList:"Experience",Spacer:"Spacing",Divider:"Divider",CustomEmbed:"Custom code",Button:"Button",Contact:"Contact"};
 
 export default function VisualEditor(){
  const [page,setPage]=useState<PageSlug>("home");
@@ -97,7 +97,7 @@ export default function VisualEditor(){
  const pageLabel=useMemo(()=>pages.find(item=>item.slug===page)?.label||"Page", [page,pages]);
  return <div className="visual-editor">
   <div className="editor-topbar">
-   <a className="editor-brand" href="/">JG<span>/</span> EDITOR</a>
+   <a className="editor-brand" href="/">JG<span>/</span> EDITOR</a><nav className="admin-global-nav"><a href="/admin/editor">PAGES</a><a href="/admin/cms/projects">PROJECTS</a><a href="/admin/cms">COLLECTIONS</a><a href="/admin">ADMIN</a></nav>
    <div className="editor-page-select"><label htmlFor="editor-page">EDIT PAGE</label><select id="editor-page" value={page} onChange={event=>setPage(event.target.value)}>{pages.map(item=><option value={item.slug} key={item.slug}>{item.label}</option>)}</select></div>
    <div className="editor-status"><span className={status.startsWith("Unsaved")?"status-dot unsaved":"status-dot"}/>{status}</div>
    <button className="editor-save" onClick={()=>void saveDraft(data)} disabled={loading}>SAVE DRAFT</button>
