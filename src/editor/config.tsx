@@ -1,5 +1,5 @@
 import type { Config } from "@puckeditor/core";
-import { CmsProjectGrid, CmsExperienceList } from "./CmsBlocks";
+import { CmsProjectGrid, CmsExperienceList, CmsFeaturedProject } from "./CmsBlocks";
 
 export const portfolioConfig = {
   categories: {
@@ -47,26 +47,12 @@ export const portfolioConfig = {
       ),
     },
     ProjectFeature: {
-      label: "Featured project",
+      label: "Homepage hero project",
       fields: {
-        title: { type: "text", label: "Project title" },
-        category: { type: "text", label: "Category" },
-        year: { type: "text", label: "Year" },
-        image: { type: "text", label: "Image URL" },
-        alt: { type: "text", label: "Image description" },
-        href: { type: "text", label: "Project link" },
+        note: { type: "text", label: "Optional eyebrow" },
       },
-      defaultProps: { title: "The Kirb", category: "IDENTITY · WEB", year: "2026", image: "https://framerusercontent.com/images/pfLv3yNyqFDdctyuftSNS62Q90.png", alt: "The Kirb brand identity", href: "/works/thekirb" },
-      render: ({ title, category, year, image, alt, href }) => (
-        <section className="kirb-feature">
-          <a href={href} className="kirb-image">
-            {image ? <img src={image} alt={alt || title} /> : <div className="editor-image-placeholder">ADD AN IMAGE URL IN THE INSPECTOR</div>}
-            <span className="kirb-shade" /><span className="kirb-project-title">{title}</span>
-            <span className="kirb-project-action"><span>VIEW PROJECT</span><span>↗</span></span>
-          </a>
-          <div className="feature-caption"><span>{category}</span><span>{year}</span></div>
-        </section>
-      ),
+      defaultProps: { note: "" },
+      render: ({ note }) => <CmsFeaturedProject note={note} />,
     },
     ProjectGrid: {
       label: "Project collection",
