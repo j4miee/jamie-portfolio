@@ -2232,3 +2232,18 @@ main .section-heading>*{min-width:0}
  .spacing-diagram-control{flex-direction:column;gap:3px}
  .spacing-diagram-control input{width:100%;max-width:58px}
 }
+
+
+/* CMS spacing tokens are the source of truth for component box-model values. */
+.responsive-editor-block{
+ padding:var(--cms-pad-top,0px) var(--cms-pad-right,0px) var(--cms-pad-bottom,0px) var(--cms-pad-left,0px);
+ margin:var(--cms-margin-top,0px) var(--cms-margin-right,0px) var(--cms-margin-bottom,0px) var(--cms-margin-left,0px);
+}
+.responsive-editor-block:has(> .home-intro)>.home-intro{padding:0!important}
+@media(max-width:700px){
+ .responsive-editor-block{
+  padding:var(--cms-mobile-pad-top,var(--cms-pad-top,0px)) var(--cms-mobile-pad-right,var(--cms-pad-right,0px)) var(--cms-mobile-pad-bottom,var(--cms-pad-bottom,0px)) var(--cms-mobile-pad-left,var(--cms-pad-left,0px));
+  margin:var(--cms-mobile-margin-top,var(--cms-margin-top,0px)) var(--cms-mobile-margin-right,var(--cms-margin-right,0px)) var(--cms-mobile-margin-bottom,var(--cms-margin-bottom,0px)) var(--cms-mobile-margin-left,var(--cms-margin-left,0px));
+ }
+ .responsive-editor-block:has(> .home-intro)>.home-intro{padding:0!important}
+}
