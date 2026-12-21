@@ -8,6 +8,7 @@ import DynamicPage from "./pages/DynamicPage";
 import ProjectDetail from "./pages/ProjectDetail";
 import SiteNavigation from "./components/SiteNavigation";
 import PublishedPage from "./components/PublishedPage";
+import GlobalStyles from "./components/GlobalStyles";
 
 function SiteShell(){
   const location=useLocation();
@@ -60,6 +61,7 @@ function SiteShell(){
   if(location.pathname.startsWith("/admin"))return <Admin/>;
   const home=location.pathname==="/";
   return <>
+    <GlobalStyles/>
     <SiteNavigation onBack={()=>home?document.getElementById("selected-work")?.scrollIntoView({behavior:"smooth"}):navigate(-1)}/>
     <main>
       <Routes>
