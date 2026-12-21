@@ -15,7 +15,7 @@ const fallback:Project[]=[
 {id:"being",title:"Being",slug:"being",subtitle:null,summary:null,category:"Brand Identity",categories:["Brand Identity"],year:"2024",year_label:"2024",cover_image:"https://framerusercontent.com/images/KEYEJOcJr9h6uSjbgIqE84iqFI.jpg",image_alt:"Being brand identity project",description:"",project_url:"",content:{media:[],sections:[]}}
 ];
 const intro=(p:Project)=>p.summary||p.description||`${p.title} is a ${(p.category||"design").toLowerCase()} project from ${p.year_label||p.year}.`;
-const mediaOf=(p:Project):Media[]=>Array.isArray(p.content)?p.content.map((m:any,i)=>({id:String(i),type:"image",url:typeof m==="string"?m:m.image||m.src||m.url,alt:m.alt,caption:m.caption,width:m.size==="wide"?"wide":m.width})).filter(m=>m.url):Array.isArray(p.content?.media)?p.content.media:[];
+const mediaOf=(p:Project):Media[]=>Array.isArray(p.content)?p.content.map((m:any,i):Media=>({id:String(i),type:"image",url:typeof m==="string"?m:m.image||m.src||m.url,alt:m.alt,caption:m.caption,width:m.size==="wide"?"wide":m.width})).filter(m=>m.url):Array.isArray(p.content?.media)?p.content.media:[];
 const sectionsOf=(p:Project):Section[]=>Array.isArray(p.content?.sections)?p.content.sections:[];
 function MediaView({item,title}:{item:Media;title:string}){return <figure className={item.width==="wide"?"gallery-item wide":"gallery-item"}>{item.type==="video"?<video src={item.url} controls playsInline preload="metadata" aria-label={item.alt||title}/>:<img src={item.url} alt={item.alt||title} loading="lazy"/>}{item.caption&&<figcaption>{item.caption}</figcaption>}</figure>}
 export default function ProjectDetail(){
