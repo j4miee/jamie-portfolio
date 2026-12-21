@@ -8,7 +8,7 @@ export default function GlobalStyles(){
  useEffect(()=>{
   let alive=true;
   if(supabase)void supabase.from("page_layouts").select("published_data").eq("slug","global-styles").maybeSingle().then(({data})=>{
-   if(alive&&data?.published_data?.tokens)setTokens({...defaultTokens,...data.published_data.tokens});
+   if(alive){const tokens=data?.published_data?.tokens||data?.draft_data?.tokens;if(tokens)setTokens({...defaultTokens,...tokens});}
   });
   return()=>{alive=false;};
  },[]);
