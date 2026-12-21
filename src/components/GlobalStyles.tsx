@@ -7,7 +7,7 @@ export default function GlobalStyles(){
  const [tokens,setTokens]=useState<Tokens>(defaultTokens);
  useEffect(()=>{
   let alive=true;
-  if(supabase)void supabase.from("page_layouts").select("published_data").eq("slug","global-styles").maybeSingle().then(({data})=>{
+  if(supabase)void supabase.from("page_layouts").select("draft_data,published_data").eq("slug","global-styles").maybeSingle().then(({data})=>{
    if(alive){const tokens=data?.published_data?.tokens||data?.draft_data?.tokens;if(tokens)setTokens({...defaultTokens,...tokens});}
   });
   return()=>{alive=false;};
