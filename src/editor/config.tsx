@@ -1,4 +1,5 @@
 import type { Config } from "@puckeditor/core";
+import { nestedComponents } from "./NestedComponents";
 import { CmsProjectGrid, CmsExperienceList, CmsFeaturedProject } from "./CmsBlocks";
 
 const basePortfolioConfig = {
@@ -6,6 +7,7 @@ const basePortfolioConfig = {
     layout: { title: "Structure", components: ["Hero", "Statement", "TextBlock", "ImageBlock", "ProjectFeature", "ProjectGrid", "ExperienceList", "Spacer", "Divider", "CustomEmbed", "Button", "Contact"] },
   },
   components: {
+    ...nestedComponents,
     Hero: {
       label: "Portfolio hero",
       fields: {
