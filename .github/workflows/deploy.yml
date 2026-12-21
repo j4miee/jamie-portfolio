@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: portfolio-production-deploy
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     name: Build and deploy
@@ -42,3 +46,4 @@ jobs:
           port: 21
           server-dir: /jamie/
           local-dir: ./dist/
+          state-name: .ftp-deploy-sync-state-recovery.json
