@@ -24,7 +24,7 @@ export default function SiteNavigation({onBack,previewPath}:{onBack:()=>void;pre
   },[]);
   useEffect(()=>setMenuOpen(false),[currentPath]);
   return <header className="site-header">
-    <button className="header-back" onClick={onBack} aria-label={location.pathname==="/"?"Scroll to selected work":"Go back"}>{currentPath==="/"?"↓":"←"}</button>
+    <button className="header-back" onClick={onBack} aria-label={location.pathname==="/"?"Scroll to selected work":"Go back"}><span className={"header-back-arrow "+(currentPath==="/"?"arrow-down":"arrow-left")} aria-hidden="true">{currentPath==="/"?"↓":"←"}</span></button>
     <div className="header-main">
       <Link className="wordmark" to="/">JAMIE GOUGH</Link>
       <nav className={menuOpen?"site-nav is-open":"site-nav"} aria-label="Main navigation">
