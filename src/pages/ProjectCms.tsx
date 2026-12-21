@@ -69,6 +69,7 @@ export default function ProjectCms({embedded=false}:{embedded?:boolean}){
  const save=async(e:FormEvent)=>{
   e.preventDefault();if(!supabase)return;
   setBusy(true);
+  if(form.is_featured){const {error:clearError}=await supabase.from("projects").update({is_featured:false}).neq("id",editing||"00000000-0000-0000-0000-000000000000");if(clearError){setBusy(false);setMessage(clearError.message);return;}}
   const payload={...form,tags:asList(Array.isArray(form.tags)?form.tags.join(","):form.tags||""),deliverables:asList(Array.isArray(form.deliverables)?form.deliverables.join(","):form.deliverables||""),content:{media,sections},updated_at:new Date().toISOString()};
   const q=editing?supabase.from("projects").update(payload).eq("id",editing):supabase.from("projects").insert(payload);
   const {error}=await q;
@@ -106,7 +107,7 @@ export default function ProjectCms({embedded=false}:{embedded?:boolean}){
       <label className="full">Cover image alt text<input value={form.image_alt} onChange={e=>set("image_alt",e.target.value)}/></label>
       <label className="full">Project overview<textarea rows={5} value={form.description} onChange={e=>set("description",e.target.value)}/></label>
       <label>Display order<input type="number" value={form.sort_order} onChange={e=>set("sort_order",Number(e.target.value))}/></label>
-      <label className="toggle"><input type="checkbox" checked={!!form.is_featured} onChange={e=>set("is_featured",e.target.checked)}/> Featured</label>
+      <label className="toggle"><input type="checkbox" checked={!!form.is_featured} onChange={e=>set("is_featured",e.target.checked)}/> Homepage hero project <span className="field-hint">Displays as the full-width first project and is removed from the tiles below.</span></label>
       <label className="toggle"><input type="checkbox" checked={!!form.is_published} onChange={e=>set("is_published",e.target.checked)}/> Published</label>
      </div>
      <section className="media-editor"><div className="cms-subhead"><h3>Media library</h3><label className="upload-button">UPLOAD IMAGES / VIDEO<input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple onChange={e=>void upload(e)}/></label></div>
