@@ -2192,3 +2192,18 @@ main .section-heading>*{min-width:0}
 .editor-hero > .responsive-editor-block:has(.home-hero-grid){width:100%;flex:1;min-height:0;display:flex}
 .editor-hero .intro-bottom > .responsive-editor-block{width:auto!important;margin:0!important}
 .editor-hero .intro-bottom > .responsive-editor-block:first-child{flex:1}
+
+
+/* Hero display must never be hidden while entrance animation or fonts initialise. */
+.home-intro .home-hero-grid h1,
+.home-intro .home-hero-grid h1 span,
+.editor-hero .home-hero-grid h1,
+.editor-hero .home-hero-grid h1 span{
+  animation:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  clip-path:none!important;
+  color:var(--blue)!important;
+  -webkit-text-fill-color:var(--blue)!important;
+}
+.home-intro .home-hero-grid h1{transform:none!important}
