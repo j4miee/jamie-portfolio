@@ -6,16 +6,15 @@ export const nestedComponents = {
     fields: {
       content: { type: "slot" },
       width: { type: "select", label: "Width", options: [{label:"Full",value:"100%"},{label:"Wide",value:"92%"},{label:"Narrow",value:"min(100%, 820px)"}] },
-      padding: { type: "number", label: "Padding (px)" },
       gap: { type: "number", label: "Child gap (px)" },
       direction: { type: "select", label: "Child direction", options: [{label:"Vertical",value:"column"},{label:"Horizontal",value:"row"}] },
       background: { type: "text", label: "Background colour" },
       tag: { type: "select", label: "Element", options: [{label:"Section",value:"section"},{label:"Div",value:"div"},{label:"Article",value:"article"}] }
     },
-    defaultProps: { width:"100%", padding:24, gap:0, direction:"column", background:"transparent", tag:"section" },
-    render: ({ content: Content, width, padding, gap, direction, background, tag }) => {
+    defaultProps: { width:"100%", gap:0, direction:"column", background:"transparent", tag:"section" },
+    render: ({ content: Content, width, gap, direction, background, tag }) => {
       const Tag = (["section","div","article"].includes(tag) ? tag : "section") as any;
-      return <Tag style={{width:width||"100%",maxWidth:"100%",margin:"0 auto",padding:Number(padding)||0,background:background||"transparent",boxSizing:"border-box",display:"flex",flexDirection:direction||"column",gap:Math.max(0,Number(gap)||0)}}><Content /></Tag>;
+      return <Tag style={{width:width||"100%",maxWidth:"100%",margin:"0 auto",background:background||"transparent",boxSizing:"border-box",display:"flex",flexDirection:direction||"column",gap:Math.max(0,Number(gap)||0)}}><Content /></Tag>;
     }
   },
   Stack: {
