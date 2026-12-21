@@ -2176,3 +2176,13 @@ main .section-heading>*{min-width:0}
 .editor-v2 .editor-workspace{position:relative;isolation:isolate}
 .editor-v2 .editor-workspace:before{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:linear-gradient(to right,transparent calc(7.3% - .5px),rgba(16,29,245,.78) calc(7.3% - .5px),rgba(16,29,245,.78) calc(7.3% + .5px),transparent calc(7.3% + .5px)),linear-gradient(to right,transparent calc(92.7% - .5px),rgba(16,29,245,.78) calc(92.7% - .5px),rgba(16,29,245,.78) calc(92.7% + .5px),transparent calc(92.7% + .5px))}
 @media(max-width:700px){.editor-v2 .editor-workspace:before{display:none}}
+
+
+/* Back-button arrow: tilt towards the lower-right on hover and keyboard focus. */
+.header-back{overflow:hidden}
+.header-back-arrow{display:inline-block;line-height:1;transform-origin:50% 50%;transition:transform .28s cubic-bezier(.2,.75,.25,1)}
+.header-back-arrow.arrow-down{transform:rotate(0deg)}
+.header-back-arrow.arrow-left{transform:rotate(0deg)}
+.header-back:hover .header-back-arrow.arrow-down,.header-back:focus-visible .header-back-arrow.arrow-down{transform:rotate(-45deg)}
+.header-back:hover .header-back-arrow.arrow-left,.header-back:focus-visible .header-back-arrow.arrow-left{transform:rotate(-135deg)}
+@media(prefers-reduced-motion:reduce){.header-back-arrow{transition:none}}
