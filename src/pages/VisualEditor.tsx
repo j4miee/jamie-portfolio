@@ -51,7 +51,7 @@ export default function VisualEditor(){
   if(!supabase){setStatus("Supabase is not configured. Add the VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.");setData(hydrateLayout(layoutFor(slug),slug));setLoading(false);return;}
   setLoading(true);setStatus("Loading page layout…");
   const {data:row,error}=await supabase.from("page_layouts").select("slug,draft_data,published_data,published_at").eq("slug",slug).maybeSingle();
-  if(error){setStatus(error.message);setData(hydrateLayout(layoutFor(slug)));}
+  if(error){setStatus(error.message);setData(hydrateLayout(layoutFor(slug),slug));}
   else if(row){const layout=row as LayoutRow;setData(hydrateLayout((layout.draft_data||layoutFor(slug)) as Data,slug));setLastSaved(layout.published_at);setStatus("Draft loaded");}
   else{setData(hydrateLayout(layoutFor(slug)));setLastSaved(null);setStatus("New layout · starter content loaded");}
   setLoading(false);
