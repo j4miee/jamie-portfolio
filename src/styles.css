@@ -2041,3 +2041,14 @@ main .section-heading>*{min-width:0}
   }
   .site-grid-lines{display:none!important;}
 }
+
+
+/* Project pages: keep the editorial content comfortably inside the fixed blue grid rails. */
+.project-editorial{padding-left:calc(var(--grid-gutter,3.2vw) + 24px)!important;padding-right:calc(var(--grid-gutter,3.2vw) + 24px)!important}
+.project-editorial-head,.project-deck-row,.project-editorial-hero,.project-editorial-overview,.project-gallery,.project-next-prev,.project-back-row{min-width:0;max-width:100%}
+.project-editorial-head h1{max-width:100%;overflow-wrap:break-word}
+@media(max-width:700px){.project-editorial{padding-left:14px!important;padding-right:14px!important}}
+/* The homepage hero project is a single full-width feature above the regular project tiles. */
+.selected-work .project-hero-card{display:block;width:100%;margin:0 0 clamp(34px,5vw,64px)}
+.selected-work .project-hero-card .project-image{width:100%;aspect-ratio:2.05/1!important}
+@media(max-width:700px){.selected-work .project-hero-card .project-image{aspect-ratio:1.4/1!important}}
