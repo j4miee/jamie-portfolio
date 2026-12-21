@@ -34,7 +34,8 @@ export default function VisualEditor(){
  const [loading,setLoading]=useState(true);
  const [status,setStatus]=useState("Loading page layout…");
  const [lastSaved,setLastSaved]=useState<string|null>(null);
- const [showLayers,setShowLayers]=useState(true);
+ const [activePanel,setActivePanel]=useState<"pages"|"layers"|"add">("layers");
+ const [addSearch,setAddSearch]=useState("");
  useEffect(()=>{
   if(!supabase)return;let alive=true;
   void supabase.from("site_pages").select("slug,title").order("sort_order").then(({data:rows})=>{
@@ -95,32 +96,43 @@ export default function VisualEditor(){
   const next=[...layers];next.splice(index+1,0,copy);updateLayers(next);
  };
  const pageLabel=useMemo(()=>pages.find(item=>item.slug===page)?.label||"Page", [page,pages]);
- return <div className="visual-editor">
-  <div className="editor-topbar">
-   <a className="editor-brand" href="/">JG<span>/</span> EDITOR</a><nav className="admin-global-nav"><a href="/admin/editor">PAGES</a><a href="/admin/styles" className="editor-global-styles-link">GLOBAL STYLES ↗</a><a href="/admin/cms/projects">PROJECTS</a><a href="/admin/cms">COLLECTIONS</a><a href="/admin">ADMIN</a></nav>
-   <div className="editor-page-select"><label htmlFor="editor-page">EDIT PAGE</label><select id="editor-page" value={page} onChange={event=>setPage(event.target.value)}>{pages.map(item=><option value={item.slug} key={item.slug}>{item.label}</option>)}</select></div>
+ return <div className="visual-editor editor-v2">
+  <header className="editor-topbar">
+   <a className="editor-brand" href="/" aria-label="Return to website">JG<span>/</span><small>STUDIO</small></a>
+   <div className="editor-breadcrumb"><span>WEBSITE</span><i>/</i><strong>{pageLabel}</strong></div>
    <div className="editor-status"><span className={status.startsWith("Unsaved")?"status-dot unsaved":"status-dot"}/>{status}</div>
-   <button className="editor-save" onClick={()=>void saveDraft(data)} disabled={loading}>SAVE DRAFT</button>
-   <button className="editor-publish" onClick={()=>void savePublished(data)} disabled={loading}>PUBLISH ↗</button>
+   <div className="editor-actions"><a className="editor-exit" href="/admin">EXIT</a><button className="editor-save" onClick={()=>void saveDraft(data)} disabled={loading}>Save draft</button><button className="editor-publish" onClick={()=>void savePublished(data)} disabled={loading}>Publish ↗</button></div>
+  </header>
+  <div className="editor-shell">
+   <aside className="editor-sidebar">
+    <div className="editor-sidebar-tabs" role="tablist" aria-label="Editor panels">
+     <button className={activePanel==="pages"?"active":""} onClick={()=>setActivePanel("pages")}><span>01</span> Pages</button>
+     <button className={activePanel==="layers"?"active":""} onClick={()=>setActivePanel("layers")}><span>02</span> Layers <em>{layers.length}</em></button>
+     <button className={activePanel==="add"?"active":""} onClick={()=>setActivePanel("add")}><span>03</span> Add</button>
+    </div>
+    <div className="editor-sidebar-content">
+     {activePanel==="pages"&&<section className="editor-panel"><div className="editor-panel-heading"><span>WEBSITE</span><small>{pages.length} PAGES</small></div><p className="editor-panel-intro">Choose a page to edit.</p>
+      {pages.map(item=><button key={item.slug} className={"editor-page-row "+(page===item.slug?"selected":"")} onClick={()=>setPage(item.slug)}><span>{item.label}</span><small>/{item.slug==="home"?"":item.slug}</small><b>↗</b></button>)}
+      <div className="editor-panel-note">Page structure and content are edited independently. Global styles apply across the site.</div><a className="editor-panel-link" href="/admin/styles">Open global styles ↗</a>
+     </section>}
+     {activePanel==="layers"&&<section className="editor-panel"><div className="editor-panel-heading"><span>PAGE STRUCTURE</span><small>{layers.length} ITEMS</small></div><p className="editor-panel-intro">Reorder, duplicate or remove sections on this page.</p>
+      <div className="editor-layer-list">{layers.map((layer,index)=><div className="editor-layer-row" key={String(layer.props.id||index)}><span className="editor-layer-number">{String(index+1).padStart(2,"0")}</span><strong>{labels[layer.type]||layer.type}</strong><div className="editor-layer-actions"><button title="Move up" aria-label="Move up" disabled={index===0} onClick={()=>moveLayer(index,-1)}>↑</button><button title="Move down" aria-label="Move down" disabled={index===layers.length-1} onClick={()=>moveLayer(index,1)}>↓</button><button title="Duplicate" aria-label="Duplicate" onClick={()=>duplicateLayer(index)}>＋</button><button title="Delete" aria-label="Delete" onClick={()=>removeLayer(index)}>×</button></div></div>)}</div>
+      {!layers.length&&<p className="editor-empty">No sections yet. Add an element to start building.</p>}
+     </section>}
+     {activePanel==="add"&&<section className="editor-panel"><div className="editor-panel-heading"><span>INSERT ELEMENT</span><small>BUILD</small></div><input className="editor-add-search" value={addSearch} onChange={event=>setAddSearch(event.target.value)} placeholder="Search elements…" aria-label="Search elements"/>
+      <div className="editor-add-group"><span>LAYOUT</span>{quickAdd.filter(type=>["Container","Stack","Columns","GridLayout","Spacer","Divider"].includes(type)).filter(type=>(labels[type]||type).toLowerCase().includes(addSearch.toLowerCase())).map(type=><button key={type} onClick={()=>addLayer(type)}><b>＋</b>{labels[type]||type}<small>Layout</small></button>)}</div>
+      <div className="editor-add-group"><span>CONTENT</span>{quickAdd.filter(type=>["Heading","Paragraph","Link","Media","TextBlock","ImageBlock","Button","CustomEmbed"].includes(type)).filter(type=>(labels[type]||type).toLowerCase().includes(addSearch.toLowerCase())).map(type=><button key={type} onClick={()=>addLayer(type)}><b>＋</b>{labels[type]||type}<small>Content</small></button>)}</div>
+      <div className="editor-add-group"><span>PORTFOLIO</span>{quickAdd.filter(type=>["Hero","Statement","ProjectFeature","ProjectGrid","ExperienceList","Contact"].includes(type)).filter(type=>(labels[type]||type).toLowerCase().includes(addSearch.toLowerCase())).map(type=><button key={type} onClick={()=>addLayer(type)}><b>＋</b>{labels[type]||type}<small>Portfolio</small></button>)}</div>
+      <div className="editor-presets"><span>START WITH A PRESET</span>{presets.map(preset=><button key={preset.label} onClick={()=>addPreset(preset.items)}>＋ {preset.label}</button>)}</div>
+     </section>}
+    </div>
+    <footer className="editor-sidebar-footer"><span>JG / PORTFOLIO BUILDER</span><small>V 02.01</small></footer>
+   </aside>
+   <main className="editor-canvas-area">
+    <div className="editor-canvas-toolbar"><div><span className="canvas-live-dot"/><strong>{pageLabel}</strong><small>/{page==="home"?"":page}</small></div><span>CANVAS PREVIEW</span><div className="canvas-toolbar-right"><span>{lastSaved?"PUBLISHED "+new Date(lastSaved).toLocaleDateString():"NOT PUBLISHED"}</span></div></div>
+    <div className="editor-workspace">{loading?<div className="editor-loading">Preparing {pageLabel.toLowerCase()}…</div>:<Puck key={page} height="100%" config={portfolioConfig} data={data} onChange={onChange} onPublish={savePublished} headerTitle={pageLabel} headerPath={page==="home"?"/":"/"+page} viewports={[{width:1440,label:"Desktop",icon:"Monitor"},{width:1024,label:"Tablet",icon:"Tablet"},{width:390,label:"Mobile",icon:"Smartphone"}]}/>}</div>
+   </main>
   </div>
-  <div className="editor-insertbar">
-   <span>ADD SECTION</span>
-   {quickAdd.map(type=><button key={type} onClick={()=>addLayer(type)}>+ {labels[type]||type}</button>)}
-   <i/>
-   <span>PRESETS</span>
-   {presets.map(preset=><button className="preset-button" key={preset.label} onClick={()=>addPreset(preset.items)}>+ {preset.label}</button>)}
-  </div>
-  <div className="editor-layers">
-   <button className="layers-toggle" onClick={()=>setShowLayers(value=>!value)}>{showLayers?"HIDE":"SHOW"} LAYERS <span>{layers.length}</span></button>
-   {showLayers&&<div className="layers-list">{layers.map((layer,index)=><div className="layer-item" key={String(layer.props.id||index)}>
-    <span className="layer-index">{String(index+1).padStart(2,"0")}</span><strong>{labels[layer.type]||layer.type}</strong>
-    <button title="Move up" aria-label="Move up" disabled={index===0} onClick={()=>moveLayer(index,-1)}>↑</button>
-    <button title="Move down" aria-label="Move down" disabled={index===layers.length-1} onClick={()=>moveLayer(index,1)}>↓</button>
-    <button title="Duplicate section" aria-label="Duplicate section" onClick={()=>duplicateLayer(index)}>＋</button>
-    <button title="Remove section" aria-label="Remove section" onClick={()=>removeLayer(index)}>×</button>
-   </div>)}</div>}
-  </div>
-  <div className="editor-workspace">{loading?<div className="editor-loading">Preparing {pageLabel.toLowerCase()}…</div>:<Puck key={page} height="100%" config={portfolioConfig} data={data} onChange={onChange} onPublish={savePublished} headerTitle={pageLabel} headerPath={page==="home"?"/":`/${page}`} viewports={[{width:1440,label:"Desktop",icon:"Monitor"},{width:1024,label:"Tablet",icon:"Tablet"},{width:390,label:"Mobile",icon:"Smartphone"}]}/>}</div>
-  <div className="editor-footnote">SAVE DRAFT BEFORE LEAVING · {lastSaved? `LAST PUBLISHED ${new Date(lastSaved).toLocaleDateString()}`:"NOT YET PUBLISHED"}</div>
+  <div className="editor-footnote">SAVE DRAFT BEFORE LEAVING · {lastSaved?"LAST PUBLISHED "+new Date(lastSaved).toLocaleDateString():"NOT YET PUBLISHED"}</div>
  </div>;
 }
