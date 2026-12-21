@@ -2170,3 +2170,9 @@ main .section-heading>*{min-width:0}
 .editor-v2 .editor-footnote{height:25px;min-height:25px;padding:6px 14px;background:#fbfbf9;border-top:1px solid #deded9;color:#aaa;font:8px var(--mono);letter-spacing:.04em}
 @media(max-width:850px){.editor-v2 .editor-topbar{padding:0 12px;gap:12px}.editor-breadcrumb{display:none}.editor-v2 .editor-status{font-size:8px}.editor-v2 .editor-shell{grid-template-columns:225px minmax(0,1fr)}}
 @media(max-width:620px){.editor-v2{height:100dvh}.editor-v2 .editor-topbar{height:56px;min-height:56px}.editor-v2 .editor-brand small,.editor-v2 .editor-exit,.editor-v2 .editor-status{display:none}.editor-actions{margin-left:auto}.editor-v2 .editor-save,.editor-v2 .editor-publish{padding:0 9px;font-size:8px}.editor-v2 .editor-shell{grid-template-columns:1fr;grid-template-rows:210px minmax(0,1fr)}.editor-v2 .editor-sidebar{border-right:0;border-bottom:1px solid #deded9}.editor-sidebar-tabs{height:43px}.editor-sidebar-tabs button{height:43px}.editor-sidebar-content{overflow:auto}.editor-panel{padding:12px 14px}.editor-panel-intro{margin:7px 0 10px}.editor-layer-row{padding:7px 0}.editor-sidebar-footer{display:none}.editor-canvas-toolbar{height:35px;min-height:35px}.editor-v2 .editor-footnote{font-size:7px}}
+
+
+/* Editor canvas guides: mirror the published site's continuous blue vertical rails. */
+.editor-v2 .editor-workspace{position:relative;isolation:isolate}
+.editor-v2 .editor-workspace:before{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:linear-gradient(to right,transparent calc(7.3% - .5px),rgba(16,29,245,.78) calc(7.3% - .5px),rgba(16,29,245,.78) calc(7.3% + .5px),transparent calc(7.3% + .5px)),linear-gradient(to right,transparent calc(92.7% - .5px),rgba(16,29,245,.78) calc(92.7% - .5px),rgba(16,29,245,.78) calc(92.7% + .5px),transparent calc(92.7% + .5px))}
+@media(max-width:700px){.editor-v2 .editor-workspace:before{display:none}}
