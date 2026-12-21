@@ -50,9 +50,16 @@ const basePortfolioConfig = {
       label: "Homepage hero project",
       fields: {
         note: { type: "text", label: "Optional eyebrow" },
+        titleSize: { type: "select", label: "Project title scale", options: [{label:"Display",value:"display"},{label:"Large",value:"large"},{label:"Medium",value:"medium"},{label:"Small",value:"small"}] },
+        actionLabel: { type: "text", label: "Action label" },
+        actionUrl: { type: "text", label: "Action URL override" },
+        actionSize: { type: "select", label: "Action size", options: [{label:"Compact",value:"compact"},{label:"Regular",value:"regular"},{label:"Large",value:"large"}] },
+        buttonStyle: { type: "select", label: "Action style", options: [{label:"Text",value:"text"},{label:"Outline",value:"outline"},{label:"Solid",value:"solid"}] },
+        buttonShape: { type: "select", label: "Action shape", options: [{label:"Square",value:"square"},{label:"Rounded",value:"rounded"},{label:"Pill",value:"pill"}] },
+        arrow: { type: "select", label: "Arrow icon", options: [{label:"North east",value:"↗"},{label:"Right",value:"→"},{label:"Long right",value:"⟶"},{label:"Plus",value:"+"},{label:"External link",value:"⤴"},{label:"None",value:""}] },
       },
-      defaultProps: { note: "" },
-      render: ({ note }) => <CmsFeaturedProject note={note} />,
+      defaultProps: { note: "", titleSize: "large", actionLabel: "VIEW PROJECT", actionUrl: "", actionSize: "large", buttonStyle: "outline", buttonShape: "square", arrow: "↗" },
+      render: (props) => <CmsFeaturedProject {...props} />,
     },
     ProjectGrid: {
       label: "Project collection",
@@ -79,18 +86,21 @@ const basePortfolioConfig = {
       fields: {
         eyebrow: { type: "text", label: "Small label" },
         heading: { type: "text", label: "Heading" },
+        headingTag: { type: "select", label: "Heading level", options: [{label:"H1",value:"h1"},{label:"H2",value:"h2"},{label:"H3",value:"h3"},{label:"H4",value:"h4"},{label:"Paragraph",value:"p"}] },
+        headingStyle: { type: "select", label: "Global text style", options: [{label:"Display",value:"type-display"},{label:"Heading 1",value:"type-h1"},{label:"Heading 2",value:"type-h2"},{label:"Heading 3",value:"type-h3"},{label:"Heading 4",value:"type-h4"},{label:"Body large",value:"type-body-large"},{label:"Body",value:"type-body"},{label:"Mono label",value:"type-label"}] },
         body: { type: "textarea", label: "Body copy" },
+        bodyStyle: { type: "select", label: "Body text style", options: [{label:"Body",value:"type-body"},{label:"Body large",value:"type-body-large"},{label:"Mono label",value:"type-label"}] },
         width: { type: "select", label: "Text width", options: [{label:"Wide",value:"wide"},{label:"Narrow",value:"narrow"}] },
         size: { type: "select", label: "Text size", options: [{label:"Large",value:"large"},{label:"Medium",value:"medium"},{label:"Small",value:"small"}] },
         motion: { type: "select", label: "Entrance animation", options: [{label:"None",value:"none"},{label:"Fade up",value:"fade-up"},{label:"Fade in",value:"fade-in"},{label:"Slide left",value:"slide-left"}] },
         customClass: { type: "text", label: "Additional CSS class" },
       },
-      defaultProps: { eyebrow: "/ SECTION", heading: "A considered approach.", body: "Add your own copy here. Every line can be edited in the page builder.", width: "wide", size: "large", motion: "fade-up", customClass: "" },
-      render: ({ eyebrow, heading, body, width, size, motion, customClass }) => (
+      defaultProps: { eyebrow: "/ SECTION", heading: "A considered approach.", body: "Add your own copy here. Every line can be edited in the page builder.", width: "wide", size: "large", motion: "fade-up", customClass: "", headingTag: "h2", headingStyle: "type-h2", bodyStyle: "type-body" },
+      render: ({ eyebrow, heading, body, width, size, motion, customClass, headingTag, headingStyle, bodyStyle }) => (
         <section className={"editable-text-block section-pad text-" + size + " text-" + width + (motion && motion !== "none" ? " reveal motion-" + motion : "") + (customClass ? " " + customClass : "")}>
           {eyebrow && <div className="section-heading"><span>{eyebrow}</span></div>}
-          {heading && <h2>{heading}</h2>}
-          <p>{body}</p>
+          {heading && (() => { const Tag = (["h1","h2","h3","h4","p"].includes(headingTag) ? headingTag : "h2") as any; return <Tag className={headingStyle || "type-h2"}>{heading}</Tag>; })()}
+          <p className={bodyStyle || "type-body"}>{body}</p>
         </section>
       ),
     },
