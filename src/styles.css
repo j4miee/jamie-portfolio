@@ -2207,3 +2207,28 @@ main .section-heading>*{min-width:0}
   -webkit-text-fill-color:var(--blue)!important;
 }
 .home-intro .home-hero-grid h1{transform:none!important}
+
+
+/* Visual box-model control used by the CMS spacing field. */
+.spacing-diagram{display:grid;gap:10px;padding:12px;border:1px solid var(--line,#d7d7d2);background:#f7f7f5;color:#171717;font:10px SpaceMono,monospace}
+.spacing-diagram-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9px;letter-spacing:.06em}
+.spacing-diagram-heading small{opacity:.55;font-size:8px}
+.spacing-diagram-margin{display:grid;gap:7px;padding:9px;background:#e9e9e5;border:1px dashed #9b9b94}
+.spacing-diagram-control{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0}
+.spacing-diagram-control span{font-size:8px;opacity:.65;text-transform:uppercase}
+.spacing-diagram-control input,.spacing-diagram-gap input{width:58px;min-width:0;padding:5px 4px;border:1px solid #c7c7c0;border-radius:2px;background:#fff;color:#171717;font:10px SpaceMono,monospace;text-align:center}
+.spacing-diagram-middle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);align-items:stretch;gap:7px}
+.spacing-diagram-padding{display:grid;gap:6px;padding:8px;background:#d6e0ff;border:1px solid #8da5ff}
+.spacing-diagram-padding>.spacing-diagram-heading{color:#243fae}
+.spacing-diagram-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(45px,1.3fr) minmax(0,1fr);align-items:center;gap:4px}
+.spacing-diagram-content{display:grid;place-items:center;min-height:42px;padding:4px;background:#fff;border:1px solid #aeb8d5;color:#555;font-size:8px;letter-spacing:.04em}
+.spacing-diagram-gap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid #ddd}
+.spacing-diagram-gap span{font-size:9px}
+.responsive-editor-block:has(> .home-intro){height:calc(100svh - 70px);display:flex;min-height:0}
+.responsive-editor-block:has(> .home-intro) > .home-intro{flex:1;min-height:0}
+@media(max-width:700px){
+ .responsive-editor-block:has(> .home-intro){height:calc(82svh - 58px)}
+ .spacing-diagram-middle{grid-template-columns:minmax(0,.8fr) minmax(0,2.4fr) minmax(0,.8fr)}
+ .spacing-diagram-control{flex-direction:column;gap:3px}
+ .spacing-diagram-control input{width:100%;max-width:58px}
+}
