@@ -120,7 +120,7 @@ export default function VisualEditor(){
     <button title="Remove section" aria-label="Remove section" onClick={()=>removeLayer(index)}>×</button>
    </div>)}</div>}
   </div>
-  <div className="editor-workspace">{loading?<div className="editor-loading">Preparing {pageLabel.toLowerCase()}…</div>:<Puck key={page} height="100%" config={portfolioConfig} data={data} onChange={onChange} onPublish={savePublished} headerTitle={pageLabel} headerPath={page==="home"?"/":`/${page}`} viewports={[{width:1440,label:"Desktop",icon:"Monitor"},{width:768,label:"Tablet",icon:"Tablet"},{width:390,label:"Mobile",icon:"Smartphone"}]}/>}</div>
+  <div className="editor-workspace">{loading?<div className="editor-loading">Preparing {pageLabel.toLowerCase()}…</div>:<Puck key={page} height="100%" config={portfolioConfig} data={data} onChange={onChange} onPublish={savePublished} headerTitle={pageLabel} headerPath={page==="home"?"/":`/${page}`} viewports={[{width:1440,label:"Desktop",icon:"Monitor"},{width:1024,label:"Tablet",icon:"Tablet"},{width:390,label:"Mobile",icon:"Smartphone"}]}/>}</div>
   <div className="editor-footnote">SAVE DRAFT BEFORE LEAVING · {lastSaved? `LAST PUBLISHED ${new Date(lastSaved).toLocaleDateString()}`:"NOT YET PUBLISHED"}</div>
  </div>;
 }
