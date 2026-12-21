@@ -59,7 +59,7 @@ const basePortfolioConfig = {
         arrow: { type: "select", label: "Arrow icon", options: [{label:"North east",value:"↗"},{label:"Right",value:"→"},{label:"Long right",value:"⟶"},{label:"Plus",value:"+"},{label:"External link",value:"⤴"},{label:"None",value:""}] },
       },
       defaultProps: { note: "", titleSize: "large", actionLabel: "VIEW PROJECT", actionUrl: "", actionSize: "large", buttonStyle: "outline", buttonShape: "square", arrow: "↗" },
-      render: (props) => <CmsFeaturedProject {...props} />,
+      render: ({ note, titleSize, actionSize, actionLabel, actionUrl, arrow, buttonShape, buttonStyle }) => <CmsFeaturedProject note={note} titleSize={titleSize} actionSize={actionSize} actionLabel={actionLabel} actionUrl={actionUrl} arrow={arrow} buttonShape={buttonShape} buttonStyle={buttonStyle} />,
     },
     ProjectGrid: {
       label: "Project collection",
