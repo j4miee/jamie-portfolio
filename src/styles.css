@@ -2008,3 +2008,36 @@ main .section-heading>*{min-width:0}
 @media(max-width:700px){
   .site-grid-lines{display:none!important;}
 }
+
+
+/* Mobile content width: remove desktop grid-column offsets while retaining a small readable edge gutter. */
+@media(max-width:700px){
+  :root{
+    --grid-gutter:14px;
+    --content-left:14px;
+    --content-right:14px;
+  }
+  .section-pad,
+  .home-intro,
+  .works-index,
+  .site-footer,
+  .about-intro,
+  .about-portrait{
+    padding-left:14px!important;
+    padding-right:14px!important;
+  }
+  .approach-section,
+  .kirb-feature{
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+  .approach-section{
+    padding-left:14px!important;
+    padding-right:14px!important;
+  }
+  .home-skills{
+    padding-left:14px!important;
+    padding-right:14px!important;
+  }
+  .site-grid-lines{display:none!important;}
+}
