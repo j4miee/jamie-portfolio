@@ -2074,3 +2074,33 @@ main .section-heading>*{min-width:0}
  .responsive-editor-block.width-mobile-inset{width:calc(100% - 28px);margin-left:auto;margin-right:auto}
  .responsive-editor-block.width-mobile-narrow{width: min(calc(100% - 28px), 520px);margin-left:auto;margin-right:auto}
 }
+
+
+/* Global typography classes: choose these on any editable text element. */
+.type-display{font-size:clamp(76px,13vw,190px);line-height:.78;letter-spacing:-.085em;font-weight:500}
+.type-h1{font-size:clamp(58px,9vw,132px);line-height:.84;letter-spacing:-.075em;font-weight:500}
+.type-h2{font-size:clamp(38px,5.5vw,76px);line-height:.92;letter-spacing:-.065em;font-weight:500}
+.type-h3{font-size:clamp(28px,3.6vw,48px);line-height:1;letter-spacing:-.055em;font-weight:500}
+.type-h4{font-size:clamp(20px,2.4vw,30px);line-height:1.08;letter-spacing:-.04em;font-weight:500}
+.type-body-large{font-size:clamp(20px,2.4vw,32px);line-height:1.25;letter-spacing:-.035em}
+.type-body{font-size:clamp(15px,1.25vw,18px);line-height:1.55}
+.type-label{font:10px var(--mono,SpaceMono,monospace);letter-spacing:.02em;text-transform:uppercase}
+.project-editorial-head h1.type-display,.project-editorial-head h1.type-h1,.project-editorial-head h1.type-h2,.project-editorial-head h1.type-h3,.project-editorial-head h1.type-h4{margin:0}
+.cms-featured-project .kirb-project-title{max-width:70%;font-size:clamp(38px,6.2vw,88px);line-height:.9;letter-spacing:-.065em}
+.cms-featured-project .hero-title-display{font-size:clamp(54px,8vw,112px)}
+.cms-featured-project .hero-title-large{font-size:clamp(42px,6.2vw,86px)}
+.cms-featured-project .hero-title-medium{font-size:clamp(32px,4.2vw,58px)}
+.cms-featured-project .hero-title-small{font-size:clamp(24px,3vw,42px)}
+.cms-featured-project .kirb-project-action{font-size:12px;gap:14px;padding:14px 18px;min-height:44px;box-sizing:border-box}
+.cms-featured-project .hero-action-compact{font-size:10px;gap:10px;padding:9px 12px;min-height:34px}
+.cms-featured-project .hero-action-large{font-size:14px;gap:18px;padding:17px 22px;min-height:52px}
+.cms-featured-project .hero-button-text{border:0;padding:0;background:transparent}
+.cms-featured-project .hero-button-outline{border:1px solid currentColor}
+.cms-featured-project .hero-button-solid{background:#101df5;color:#fff;border:1px solid #101df5}
+.cms-featured-project .hero-feature-rounded .kirb-project-action{border-radius:8px}
+.cms-featured-project .hero-feature-pill .kirb-project-action{border-radius:999px}
+.cms-featured-project .hero-feature-square .kirb-project-action{border-radius:0}
+@media(max-width:700px){
+ .cms-featured-project .kirb-project-title{left:16px;bottom:18px;max-width:65%}
+ .cms-featured-project .kirb-project-action{right:14px;bottom:14px;font-size:10px;padding:10px 12px}
+}
