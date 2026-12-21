@@ -6,7 +6,7 @@ import { supabase } from "../lib/supabase";
 type Media = { id:string; type:"image"|"video"; url:string; alt:string; caption:string; width:"normal"|"wide" };
 type Section = { id:string; heading:string; body:string; mediaId:string };
 type Project = { id:string; title:string; slug:string; category:string; year:string; cover_image:string; image_alt:string; description:string; challenge:string; deliverables:string[]; tags:string[]; content:any; sort_order:number; is_featured:boolean; is_published:boolean };
-const blank:Omit<Project,"id">={title:"",slug:"",category:"",year:new Date().getFullYear().toString(),cover_image:"",image_alt:"",description:"",challenge:"",deliverables:[],tags:[],content:{media:[],sections:[]},sort_order:0,is_featured:false,is_published:false};
+const blank:Omit<Project,"id">={title:"",slug:"",category:"",year:new Date().getFullYear().toString(),cover_image:"",image_alt:"",description:"",challenge:"",deliverables:[],tags:[],content:{media:[],sections:[],titleTag:"h1",titleStyle:"type-h1"},sort_order:0,is_featured:false,is_published:false};
 const asList=(v:string)=>v.split(",").map(x=>x.trim()).filter(Boolean);
 const slugify=(v:string)=>v.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 export default function ProjectCms({embedded=false}:{embedded?:boolean}){
@@ -28,6 +28,7 @@ export default function ProjectCms({embedded=false}:{embedded?:boolean}){
  const start=(p?:Project)=>{
   if(!p){setEditing(null);setForm({...blank,sort_order:projects.length+1});setMedia([]);setSections([]);return;}
   setEditing(p.id);setForm({...p,tags:p.tags||[],deliverables:p.deliverables||[]});
+  set("titleTag",p.content?.titleTag||"h1");set("titleStyle",p.content?.titleStyle||"type-h1");
   setMedia(Array.isArray(p.content?.media)?p.content.media:[]);
   setSections(Array.isArray(p.content?.sections)?p.content.sections:[]);
   window.scrollTo({top:0,behavior:"smooth"});
@@ -81,7 +82,7 @@ export default function ProjectCms({embedded=false}:{embedded?:boolean}){
  const save=async(e:FormEvent)=>{
   e.preventDefault();if(!supabase)return;
   setBusy(true);
-  const payload={...form,tags:asList(Array.isArray(form.tags)?form.tags.join(","):form.tags||""),deliverables:asList(Array.isArray(form.deliverables)?form.deliverables.join(","):form.deliverables||""),content:{media,sections},updated_at:new Date().toISOString()};
+  const payload={...form,tags:asList(Array.isArray(form.tags)?form.tags.join(","):form.tags||""),deliverables:asList(Array.isArray(form.deliverables)?form.deliverables.join(","):form.deliverables||""),content:{...(form.content||{}),media,sections,titleTag:form.titleTag||"h1",titleStyle:form.titleStyle||"type-h1"},updated_at:new Date().toISOString()};
   const q=editing?supabase.from("projects").update(payload).eq("id",editing):supabase.from("projects").insert(payload);
   const {error}=await q;
   if(error){setBusy(false);setMessage(error.message);return;}
@@ -118,6 +119,8 @@ export default function ProjectCms({embedded=false}:{embedded?:boolean}){
       <label className="full">Short description<textarea rows={3} value={form.description} onChange={e=>set("description",e.target.value)}/></label>
       <label className="full">Challenge<textarea rows={4} value={form.challenge} onChange={e=>set("challenge",e.target.value)}/></label>
       <label className="full">Deliverables <span className="field-hint">Comma-separated list</span><input value={(form.deliverables||[]).join(", ")} onChange={e=>set("deliverables",e.target.value)} placeholder="Visual identity, Campaign, Website"/></label>
+      <label>Project title HTML level<select value={form.titleTag||"h1"} onChange={e=>set("titleTag",e.target.value)}><option value="h1">H1</option><option value="h2">H2</option><option value="h3">H3</option><option value="h4">H4</option></select></label>
+      <label>Project title global style<select value={form.titleStyle||"type-h1"} onChange={e=>set("titleStyle",e.target.value)}><option value="type-display">Display</option><option value="type-h1">Heading 1</option><option value="type-h2">Heading 2</option><option value="type-h3">Heading 3</option><option value="type-h4">Heading 4</option></select></label>
       <label className="full">Project hero image <span className="field-hint">Upload an image directly to your media library</span><input type="file" accept="image/*" onChange={e=>void uploadHero(e)}/>{form.cover_image&&<img className="project-hero-preview" src={form.cover_image} alt={form.image_alt||"Project hero preview"}/>}</label>
       <label className="full">Cover image alt text<input value={form.image_alt} onChange={e=>set("image_alt",e.target.value)}/></label>
       <label className="full">Project overview<textarea rows={5} value={form.description} onChange={e=>set("description",e.target.value)}/></label>
