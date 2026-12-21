@@ -1,12 +1,19 @@
 import type { Config } from "@puckeditor/core";
 import { nestedComponents } from "./NestedComponents";
+import SiteNavigation from "../components/SiteNavigation";
 import { CmsProjectGrid, CmsExperienceList, CmsFeaturedProject } from "./CmsBlocks";
 
 const basePortfolioConfig = {
   categories: {
-    layout: { title: "Structure", components: ["Container", "Stack", "Columns", "GridLayout", "Heading", "Paragraph", "Link", "Media", "Hero", "Statement", "TextBlock", "ImageBlock", "ProjectFeature", "ProjectGrid", "ExperienceList", "Spacer", "Divider", "CustomEmbed", "Button", "Contact"] },
+    layout: { title: "Structure", components: ["Navigation", "Container", "Stack", "Columns", "GridLayout", "Heading", "Paragraph", "Link", "Media", "Hero", "Statement", "TextBlock", "ImageBlock", "ProjectFeature", "ProjectGrid", "ExperienceList", "Spacer", "Divider", "CustomEmbed", "Button", "Contact"] },
   },
   components: {
+    Navigation: {
+      label: "Site navigation",
+      fields: {},
+      defaultProps: { editorPreview: true },
+      render: ({ editorPreview = true }: { editorPreview?: boolean }) => editorPreview ? <SiteNavigation onBack={() => {}} previewPath={typeof window !== "undefined" && window.location.pathname.startsWith("/admin") ? "/" : undefined} /> : null,
+    },
     ...nestedComponents,
     Hero: {
       label: "Portfolio hero",
