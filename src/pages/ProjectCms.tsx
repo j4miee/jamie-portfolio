@@ -9,7 +9,7 @@ type Project = { id:string; title:string; slug:string; category:string; year:str
 const blank:Omit<Project,"id">={title:"",slug:"",category:"",year:new Date().getFullYear().toString(),cover_image:"",image_alt:"",description:"",challenge:"",deliverables:[],tags:[],content:{media:[],sections:[]},sort_order:0,is_featured:false,is_published:false};
 const asList=(v:string)=>v.split(",").map(x=>x.trim()).filter(Boolean);
 const slugify=(v:string)=>v.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-export default function ProjectCms(){
+export default function ProjectCms({embedded=false}:{embedded?:boolean}){
  const [projects,setProjects]=useState<Project[]>([]);
  const [form,setForm]=useState<any>(blank);
  const [media,setMedia]=useState<Media[]>([]);
@@ -84,9 +84,9 @@ export default function ProjectCms(){
  const patchSection=(id:string,key:string,value:string)=>setSections(v=>v.map(s=>s.id===id?{...s,[key]:value}:s));
  const patchMedia=(id:string,key:string,value:string)=>setMedia(v=>v.map(m=>m.id===id?{...m,[key]:value}:m));
  return <main className="project-cms">
-  <header className="project-cms-header"><Link to="/admin/editor">VISUAL EDITOR</Link><span>JAMIE GOUGH / ADMIN</span><nav><Link to="/admin/cms">COLLECTIONS</Link>　<Link to="/admin/cms/projects">PROJECTS</Link>　<Link to="/admin">DASHBOARD</Link></nav></header>
+  {!embedded&&<header className="project-cms-header"><Link to="/admin/editor">VISUAL EDITOR</Link><span>JAMIE GOUGH / ADMIN</span><nav><Link to="/admin/cms">COLLECTIONS</Link>　<Link to="/admin/cms/projects">PROJECTS</Link>　<Link to="/admin">DASHBOARD</Link></nav></header>}
   <div className="project-cms-wrap">
-   <div className="project-cms-title"><div><small>PORTFOLIO / CONTENT MANAGEMENT</small><h1>Project studio<span>.</span></h1></div><p>{message}</p></div>
+   <div className="project-cms-title"><div><small>PORTFOLIO / CONTENT MANAGEMENT</small><h1>{embedded?"Projects":"Project studio"}<span>.</span></h1></div><p>{message}</p></div>
    <div className="project-cms-columns">
     <aside className="project-cms-list"><div className="cms-subhead"><h2>Projects</h2><button type="button" onClick={()=>start()}>+ NEW PROJECT</button></div>
      {projects.map(p=><article key={p.id} className={editing===p.id?"selected":""}><div><strong>{p.title}</strong><small>{p.year} · {p.category}</small><small>{p.is_published?"PUBLISHED":"DRAFT"}</small></div><button type="button" onClick={()=>start(p)}>EDIT</button><button type="button" onClick={()=>void remove(p.id)}>×</button></article>)}
