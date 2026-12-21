@@ -24,8 +24,8 @@ const presets=[
  {label:"Experience set",items:["Statement","ExperienceList"]},
  {label:"Contact set",items:["Contact"]},
 ];
-const quickAdd=["Hero","Statement","TextBlock","ImageBlock","ProjectGrid","ExperienceList","Spacer","Divider","CustomEmbed","Button","Contact"];
-const labels:Record<string,string>={Hero:"Hero",Statement:"Statement",TextBlock:"Text",ImageBlock:"Image",ProjectFeature:"Featured project",ProjectGrid:"Project collection",ExperienceList:"Experience",Spacer:"Spacing",Divider:"Divider",CustomEmbed:"Custom code",Button:"Button",Contact:"Contact"};
+const quickAdd=["Container","Stack","Columns","GridLayout","Heading","Paragraph","Link","Media","Hero","Statement","TextBlock","ImageBlock","ProjectGrid","ExperienceList","Spacer","Divider","CustomEmbed","Button","Contact"];
+const labels:Record<string,string>={Container:"Container",Stack:"Stack",Columns:"Columns",GridLayout:"Grid",Heading:"Heading",Paragraph:"Paragraph",Link:"Link",Media:"Media",Hero:"Hero",Statement:"Statement",TextBlock:"Text",ImageBlock:"Image",ProjectFeature:"Featured project",ProjectGrid:"Project collection",ExperienceList:"Experience",Spacer:"Spacing",Divider:"Divider",CustomEmbed:"Custom code",Button:"Button",Contact:"Contact"};
 
 export default function VisualEditor(){
  const [page,setPage]=useState<PageSlug>("home");
