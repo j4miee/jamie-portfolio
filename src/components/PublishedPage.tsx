@@ -12,7 +12,10 @@ export default function PublishedPage({slug,fallback}:{slug:string;fallback:Reac
     setData(null);
     if(!supabase)return;
     void supabase.from("page_layouts").select("published_data").eq("slug",slug).maybeSingle().then(({data:row})=>{
-      if(alive&&row?.published_data)setData(row.published_data as Data);
+      if(alive&&row?.published_data){
+        const published=row.published_data as Data;
+        setData({...published,content:(published.content||[]).map((item:any)=>item.type==="Navigation"?{...item,props:{...item.props,editorPreview:false}}:item)} as Data);
+      }
     });
     return()=>{alive=false;};
   },[slug]);
