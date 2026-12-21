@@ -2113,3 +2113,9 @@ main .section-heading>*{min-width:0}
 
 .editor-global-styles-link{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid var(--blue,#101df5);color:var(--blue,#101df5)!important;opacity:1!important}
 .editor-global-styles-link:hover{background:var(--blue,#101df5);color:#fff!important}
+
+
+/* Nested layout primitives used by the visual page builder */
+.builder-columns>div{min-width:0}
+@media(max-width:700px){.builder-columns.builder-mobile-stack{grid-template-columns:minmax(0,1fr)!important}.builder-columns.builder-mobile-stack>div{min-width:0}}
+.builder-media img{max-width:100%}
