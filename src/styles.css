@@ -2104,3 +2104,7 @@ main .section-heading>*{min-width:0}
  .cms-featured-project .kirb-project-title{left:16px;bottom:18px;max-width:65%}
  .cms-featured-project .kirb-project-action{right:14px;bottom:14px;font-size:10px;padding:10px 12px}
 }
+
+.editor-button-shape-rounded{border-radius:8px}
+.editor-button-shape-pill{border-radius:999px}
+.editor-button-shape-square{border-radius:0}
