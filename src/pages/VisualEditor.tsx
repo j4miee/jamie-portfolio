@@ -14,8 +14,20 @@ const layoutFor=(slug:string)=>(starterLayouts as Record<string,Data>)[slug]||bl
 const hydrateLayout=(layout:Data,slug:string):Data=>{
  const components=portfolioConfig.components as Record<string,{defaultProps?:Record<string,unknown>}>;
  const content=(layout.content||[]).map((item:any)=>{
+  const stored=item.props||{};
   const defaults=components[item.type]?.defaultProps||{};
-  return {...item,props:{...defaults,...(item.props||{})}};
+  const props={...defaults,...stored};
+  if(item.type==="Hero"){
+   const id=String(stored.id||"hero");
+   props.kicker=Array.isArray(stored.kicker)?stored.kicker:[{type:"HeroKicker",props:{id:id+"-kicker",eyebrow:stored.eyebrow??"INDEPENDENT DESIGNER",location:stored.location??"MANCHESTER, UK"}}];
+   props.display=Array.isArray(stored.display)?stored.display:[{type:"HeroDisplay",props:{id:id+"-display",firstLine:stored.firstLine??"JAMIE",secondLine:stored.secondLine??"GOUGH"}}];
+   props.introduction=Array.isArray(stored.introduction)?stored.introduction:[
+    {type:"HeroDescription",props:{id:id+"-description",text:stored.description??"Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design."}},
+    {type:"HeroScrollCue",props:{id:id+"-scroll-cue",label:"SCROLL TO EXPLORE ↓"}}
+   ];
+   delete props.eyebrow;delete props.location;delete props.firstLine;delete props.secondLine;delete props.description;
+  }
+  return {...item,props};
  });
  const navigation={type:"Navigation",props:{id:"site-navigation",editorPreview:true,previewPath:slug==="home"?"/":"/"+slug}};
  if(!content.some((item:any)=>item.type==="Navigation"))content.unshift(navigation);
