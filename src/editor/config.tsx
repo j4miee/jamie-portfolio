@@ -12,7 +12,7 @@ const basePortfolioConfig = {
       label: "Site navigation",
       fields: {},
       defaultProps: { editorPreview: true },
-      render: ({ editorPreview = true }: { editorPreview?: boolean }) => editorPreview ? <SiteNavigation onBack={() => {}} previewPath={typeof window !== "undefined" && window.location.pathname.startsWith("/admin") ? "/" : undefined} /> : null,
+      render: ({ editorPreview = true, previewPath = "/" }: { editorPreview?: boolean; previewPath?: string }) => editorPreview ? <SiteNavigation onBack={() => {}} previewPath={previewPath} /> : null,
     },
     ...nestedComponents,
     Hero: {
