@@ -48,6 +48,20 @@ export default function ProjectCms(){
   }
   setBusy(false);setMessage("Upload complete. Remember to save the project.");
  };
+ const uploadHero=async(e:ChangeEvent<HTMLInputElement>)=>{
+  const file=e.target.files?.[0];e.target.value="";
+  if(!supabase||!file)return;
+  setBusy(true);
+  const safe=file.name.toLowerCase().replace(/[^a-z0-9.-]+/g,"-");
+  const path=`hero-${Date.now()}-${Math.random().toString(36).slice(2,8)}-${safe}`;
+  const {error}=await supabase.storage.from("portfolio-media").upload(path,file,{upsert:false,contentType:file.type});
+  if(error){setMessage(error.message);setBusy(false);return;}
+  const {data}=supabase.storage.from("portfolio-media").getPublicUrl(path);
+  set("cover_image",data.publicUrl);
+  set("image_alt",file.name.replace(/\\.[^.]+$/,""));
+  setMessage("Hero image uploaded. Remember to save the project.");
+  setBusy(false);
+ };
  const move=(items:any[],index:number,delta:number,update:(v:any[])=>void)=>{
   const next=[...items],target=index+delta;if(target<0||target>=next.length)return;
   [next[index],next[target]]=[next[target],next[index]];update(next);
