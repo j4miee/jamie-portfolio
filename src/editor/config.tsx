@@ -43,11 +43,17 @@ const basePortfolioConfig = {
     Hero: {
       label: "Portfolio hero",
       fields: {
+        heroMinHeight: { type: "number", label: "Hero minimum height · desktop (vh)" },
+        heroMinHeightMobile: { type: "number", label: "Hero minimum height · mobile (vh)" },
+        heroTitleAlignment: { type: "select", label: "Title vertical alignment", options: [{label:"Top",value:"flex-start"},{label:"Centre",value:"center"},{label:"Bottom",value:"flex-end"}] },
         kicker: { type: "slot", allow: ["HeroKicker"] },
         display: { type: "slot", allow: ["HeroDisplay"] },
         introduction: { type: "slot", allow: ["HeroDescription", "HeroScrollCue"] },
       },
       defaultProps: {
+        heroMinHeight: 92,
+        heroMinHeightMobile: 82,
+        heroTitleAlignment: "center",
         kicker: [{ type: "HeroKicker", props: { eyebrow: "INDEPENDENT DESIGNER", location: "MANCHESTER, UK" } }],
         display: [{ type: "HeroDisplay", props: { firstLine: "JAMIE", secondLine: "GOUGH" } }],
         introduction: [
@@ -292,7 +298,7 @@ export const portfolioConfig = {
       fields: { ...component.fields, ...allSpacingFields, ...responsiveFields },
       defaultProps: { ...component.defaultProps, spacing: spacingDefaults[name] || defaultSpacing, spacingMobile: mobileSpacingDefaults[name] || spacingDefaults[name] || defaultSpacing, ...responsiveDefaults },
       render: (props: any) => {
-        const { desktopVisibility, tabletVisibility, mobileVisibility, desktopWidth, tabletWidth, mobileWidth, spacing = defaultSpacing, spacingMobile = spacing, ...contentProps } = props;
+        const { desktopVisibility, tabletVisibility, mobileVisibility, desktopWidth, tabletWidth, mobileWidth, spacing = defaultSpacing, spacingMobile = spacing, heroMinHeight, heroMinHeightMobile, heroTitleAlignment, ...contentProps } = props;
         const classes = [
           "responsive-editor-block",
           `visibility-desktop-${desktopVisibility || "show"}`,
@@ -321,6 +327,9 @@ export const portfolioConfig = {
           "--cms-mobile-margin-bottom": `${Number(spacingMobile?.margin?.bottom)||0}px`,
           "--cms-mobile-margin-left": `${Number(spacingMobile?.margin?.left)||0}px`,
           "--cms-mobile-gap": `${Math.max(0,Number(spacingMobile?.gap)||0)}px`,
+          "--cms-hero-min-height": `${Math.max(0,Number(heroMinHeight)||92)}vh`,
+          "--cms-hero-min-height-mobile": `${Math.max(0,Number(heroMinHeightMobile)||82)}vh`,
+          "--cms-hero-title-align": heroTitleAlignment || "center",
         } as React.CSSProperties;
         return <div className={classes} style={cmsStyle}>{originalRender(contentProps)}</div>;
       },
