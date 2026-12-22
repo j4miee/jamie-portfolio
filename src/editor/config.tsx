@@ -237,29 +237,33 @@ const spacingField = {
       );
       return (
         <div className="spacing-diagram">
-          <div className="spacing-diagram-heading"><span>MARGIN</span><small>OUTER SPACE · PX</small></div>
-          <div className="spacing-diagram-margin">
-            {control("margin","top","Top")}
-            <div className="spacing-diagram-middle">
-              {control("margin","left","Left")}
-              <div className="spacing-diagram-padding">
-                <div className="spacing-diagram-heading"><span>PADDING</span><small>INNER SPACE · PX</small></div>
-                {control("padding","top","Top")}
-                <div className="spacing-diagram-inner">
-                  {control("padding","left","Left")}
-                  <div className="spacing-diagram-content">CONTENT</div>
-                  {control("padding","right","Right")}
-                </div>
-                {control("padding","bottom","Bottom")}
+          <details className="spacing-diagram-section" open>
+            <summary><span>MARGIN</span><small>OUTER SPACE · PX</small></summary>
+            <div className="spacing-diagram-margin">
+              {control("margin","top","Top")}
+              <div className="spacing-diagram-middle">
+                {control("margin","left","Left")}
+                <div className="spacing-diagram-content">CONTENT</div>
+                {control("margin","right","Right")}
               </div>
-              {control("margin","right","Right")}
+              {control("margin","bottom","Bottom")}
             </div>
-            {control("margin","bottom","Bottom")}
-          </div>
+          </details>
+          <details className="spacing-diagram-section" open>
+            <summary><span>PADDING</span><small>INNER SPACE · PX</small></summary>
+            <div className="spacing-diagram-padding">
+              {control("padding","top","Top")}
+              <div className="spacing-diagram-inner">
+                {control("padding","left","Left")}
+                <div className="spacing-diagram-content">CONTENT</div>
+                {control("padding","right","Right")}
+              </div>
+              {control("padding","bottom","Bottom")}
+            </div>
+          </details>
           <label className="spacing-diagram-gap"><span>CHILD GAP · PX</span><input type="number" min="0" step="1" value={Number(current.gap??0)} onChange={event=>onChange({...current,gap:Math.max(0,Number(event.currentTarget.value)||0)})}/></label>
         </div>
-      );
-    }
+      );    }
   }
 };
 const spacingDefaults:Record<string,any> = {
