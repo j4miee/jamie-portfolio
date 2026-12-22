@@ -2247,3 +2247,21 @@ main .section-heading>*{min-width:0}
  }
  .responsive-editor-block:has(> .home-intro)>.home-intro{padding:0!important}
 }
+
+
+/* Hero layout controls are stored on the Hero block in the page CMS. */
+.responsive-editor-block:has(> .home-intro){
+  height:auto!important;
+  min-height:var(--cms-hero-min-height,92vh)!important;
+}
+.responsive-editor-block:has(> .home-intro) > .home-intro{
+  min-height:0!important;
+}
+.editor-hero .home-hero-grid{
+  align-items:var(--cms-hero-title-align,center)!important;
+}
+@media(max-width:700px){
+  .responsive-editor-block:has(> .home-intro){
+    min-height:var(--cms-hero-min-height-mobile,82vh)!important;
+  }
+}
