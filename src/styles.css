@@ -2265,3 +2265,13 @@ main .section-heading>*{min-width:0}
     min-height:var(--cms-hero-min-height-mobile,82vh)!important;
   }
 }
+
+
+/* Collapsible margin and padding groups in the spacing inspector. */
+.spacing-diagram-section{border:1px solid #d8d8d2;background:#f1f1ee}
+.spacing-diagram-section>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;cursor:pointer;list-style:none;font:9px SpaceMono,monospace;letter-spacing:.06em}
+.spacing-diagram-section>summary::-webkit-details-marker{display:none}
+.spacing-diagram-section>summary:after{content:"+";font:14px SpaceGrotesk,sans-serif;color:#555}
+.spacing-diagram-section[open]>summary:after{content:"−"}
+.spacing-diagram-section>summary small{margin-left:auto;font-size:8px;opacity:.55}
+.spacing-diagram-section>.spacing-diagram-margin,.spacing-diagram-section>.spacing-diagram-padding{margin:0 8px 8px}
