@@ -122,6 +122,19 @@ export default function VisualEditor(){
  },[page]);
  const onChange=useCallback((nextData:Data)=>{setData(nextData);setStatus("Unsaved changes");},[]);
  const layers=(data.content||[]) as Layer[];
+ useEffect(()=>{
+  if(loading)return;
+  const expanded=new Set<string>();
+  const visit=(items:Layer[],depth=0)=>{
+   items.forEach((layer,index)=>{
+    const id=String(layer.props?.id||`${depth}-${index}-${layer.type}`);
+    const children=childLayers(layer);
+    if(children.length){expanded.add(id);visit(children,depth+1);}
+   });
+  };
+  visit(layers);
+  setExpandedLayers(expanded);
+ },[page,loading]);
  const toggleLayer=(id:string)=>setExpandedLayers(current=>{const next=new Set(current);if(next.has(id))next.delete(id);else next.add(id);return next;});
  const renderLayerTree=(items:Layer[],depth=0):any=>items.map((layer,index)=>{const id=String(layer.props?.id||`${depth}-${index}-${layer.type}`);const children=childLayers(layer);const expanded=expandedLayers.has(id);return <div className="editor-tree-node" key={id}><div className={`editor-tree-row ${depth===0?"root":""}`} style={{"--tree-depth":depth} as React.CSSProperties}><button className="editor-tree-disclosure" aria-label={expanded?"Collapse layer":"Expand layer"} disabled={!children.length} onClick={()=>toggleLayer(id)}>{children.length?(expanded?"⌄":"›"):""}</button><span className="editor-tree-type">{layer.type==="Container"||layer.type==="Stack"||layer.type==="Columns"||layer.type==="GridLayout"?"▱":layer.type==="HeroText"||layer.type==="HeroMeta"||layer.type==="Paragraph"||layer.type==="Heading"||layer.type==="HeroDescription"?"T":layer.type==="Media"||layer.type==="ImageBlock"?"▧":"◇"}</span><span className="editor-tree-name">{layerNames[layer.type]||layer.type}</span><small>{children.length?`${children.length}`:""}</small>{depth===0&&<span className="editor-tree-actions"><button title="Move up" disabled={index===0} onClick={()=>moveLayer(index,-1)}>↑</button><button title="Move down" disabled={index===layers.length-1} onClick={()=>moveLayer(index,1)}>↓</button><button title="Duplicate" onClick={()=>duplicateLayer(index)}>＋</button><button title="Delete" onClick={()=>removeLayer(index)}>×</button></span>}</div>{expanded&&children.length>0&&<div className="editor-tree-children">{renderLayerTree(children,depth+1)}</div>}</div>;});
  const updateLayers=(next:Layer[])=>{const nextData={...data,content:next} as Data;setData(nextData);setStatus("Unsaved changes");};
