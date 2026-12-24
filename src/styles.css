@@ -2275,3 +2275,18 @@ main .section-heading>*{min-width:0}
 .spacing-diagram-section[open]>summary:after{content:"−"}
 .spacing-diagram-section>summary small{margin-left:auto;font-size:8px;opacity:.55}
 .spacing-diagram-section>.spacing-diagram-margin,.spacing-diagram-section>.spacing-diagram-padding{margin:0 8px 8px}
+
+
+/* Project master editor and project-specific page controls */
+.editor-project-pages{margin-top:26px;padding-top:18px;border-top:1px solid var(--line,#d8d8d2)}
+.editor-project-select{display:grid;gap:8px;margin:14px 0;font:9px SpaceMono,monospace;letter-spacing:.06em}
+.editor-project-select select{width:100%;min-width:0;padding:11px 10px;border:1px solid var(--line,#d8d8d2);background:#fff;color:#111;font:12px SpaceGrotesk,sans-serif}
+.project-template-hero h1{font-size:clamp(4rem,12vw,13rem);line-height:.82;letter-spacing:-.075em;margin:30px 0}
+.project-template-hero.title-large h1{font-size:clamp(3.5rem,9vw,10rem)}
+.project-template-hero.title-medium h1{font-size:clamp(2.75rem,6vw,7rem)}
+.project-template-cover img{display:block;width:100%;height:auto;max-height:85vh;object-fit:cover}
+.project-story-media{display:block;width:100%;margin:28px 0}
+.project-story-media img,.project-story-media video{display:block;width:100%;height:auto}
+.project-story-media figcaption{padding-top:8px;font:10px SpaceMono,monospace}
+.project-template-placeholder{min-height:180px;display:grid;place-items:center;border:1px dashed var(--blue);color:var(--blue);font:10px SpaceMono,monospace}
+.project-visual-layout>.responsive-editor-block{width:100%}
