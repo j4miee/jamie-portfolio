@@ -32,6 +32,25 @@ const basePortfolioConfig = {
       defaultProps: { text:"JAMIE",weight:"light",align:"left" },
       render: ({text,weight,align}:any) => <div className={"hero-text-item "+(weight==="bold"?"hero-text-surname":"hero-text-name")+" hero-text-align-"+(align||"left")}>{text}</div>,
     },
+    // Backwards compatibility for layouts saved before hero text was split into layers.
+    HeroDisplay: {
+      label: "Legacy hero display",
+      fields: {
+        firstLine:{type:"text",label:"First line"},
+        secondLine:{type:"text",label:"Second line"},
+      },
+      defaultProps:{firstLine:"JAMIE",secondLine:"GOUGH"},
+      render:({firstLine,secondLine}:any)=><><div className="hero-text-item hero-text-name">{firstLine}</div><div className="hero-text-item hero-text-surname">{secondLine}</div></>,
+    },
+    HeroKicker: {
+      label: "Legacy hero metadata",
+      fields: {
+        eyebrow:{type:"text",label:"Left label"},
+        location:{type:"text",label:"Right label"},
+      },
+      defaultProps:{eyebrow:"INDEPENDENT DESIGNER",location:"MANCHESTER, UK"},
+      render:({eyebrow,location}:any)=><><span className="intro-meta-item">{eyebrow}</span><span className="intro-meta-item intro-meta-right">{location}</span></>,
+    },
     HeroDescription: {
       label: "Hero · Introduction",
       fields: { text: { type: "textarea", label: "Introduction" } },
