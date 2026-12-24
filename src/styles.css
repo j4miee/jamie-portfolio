@@ -2290,3 +2290,5 @@ main .section-heading>*{min-width:0}
 .project-story-media figcaption{padding-top:8px;font:10px SpaceMono,monospace}
 .project-template-placeholder{min-height:180px;display:grid;place-items:center;border:1px dashed var(--blue);color:var(--blue);font:10px SpaceMono,monospace}
 .project-visual-layout>.responsive-editor-block{width:100%}
+
+.spacing-diagram-mode-label{font:8px SpaceMono,monospace;letter-spacing:.07em;color:#4b4b46;padding-bottom:8px;border-bottom:1px solid #d8d8d2}
