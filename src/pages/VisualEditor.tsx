@@ -60,11 +60,25 @@ export default function VisualEditor(){
   void supabase.from("site_pages").select("slug,title").order("sort_order").then(({data:rows})=>{
    if(alive&&rows?.length){const options=rows.map(row=>({slug:row.slug,label:row.title}));setPages(options);if(!options.some(option=>option.slug===page))setPage("home");}
   });
+  void supabase.from("projects").select("id,title,slug,year,year_label,category,tags,categories,cover_image,image_alt,description,summary,challenge,deliverables,content").order("sort_order").then(({data:rows})=>{if(alive)setProjectRecords((rows||[]) as ProjectPageData[]);});
   return()=>{alive=false;};
  },[]);
  const loadPage=useCallback(async(slug:PageSlug)=>{
   if(!supabase){setStatus("Supabase is not configured. Add the VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.");setData(hydrateLayout(layoutFor(slug),slug));setLoading(false);return;}
   setLoading(true);setStatus("Loading page layout…");
+  if(slug==="project-master"||slug.startsWith("project:")){
+   const masterResult=await supabase.from("page_layouts").select("draft_data,published_at").eq("slug","project-master").maybeSingle();
+   const master=(masterResult.data?.draft_data||starterProjectLayout) as Data;
+   if(slug==="project-master"){setData(master);setLastSaved(masterResult.data?.published_at||null);setStatus("Project master loaded");}
+   else{
+    const projectSlug=slug.slice(8);
+    const overrideResult=await supabase.from("page_layouts").select("draft_data,published_at").eq("slug","project:"+projectSlug).maybeSingle();
+    setData(mergeProjectLayout(master,(overrideResult.data?.draft_data||null) as Data|null));
+    setLastSaved(overrideResult.data?.published_at||masterResult.data?.published_at||null);
+    setStatus(overrideResult.data?"Project-specific overrides loaded":"Using project master · no local overrides");
+   }
+   setLoading(false);return;
+  }
   const {data:row,error}=await supabase.from("page_layouts").select("slug,draft_data,published_data,published_at").eq("slug",slug).maybeSingle();
   if(error){setStatus(error.message);setData(hydrateLayout(layoutFor(slug),slug));}
   else if(row){const layout=row as LayoutRow;setData(hydrateLayout((layout.draft_data||layoutFor(slug)) as Data,slug));setLastSaved(layout.published_at);setStatus("Draft loaded");}
@@ -74,16 +88,24 @@ export default function VisualEditor(){
  useEffect(()=>{void loadPage(page);},[page,loadPage]);
  const saveDraft=useCallback(async(nextData:Data)=>{
   if(!supabase)return;
-  const {error}=await supabase.from("page_layouts").upsert({slug:page,draft_data:nextData,updated_at:new Date().toISOString()},{onConflict:"slug"});
+  let storedData=nextData;
+  if(page.startsWith("project:")){
+   const masterResult=await supabase.from("page_layouts").select("draft_data").eq("slug","project-master").maybeSingle();
+   storedData=projectLayoutOverrides((masterResult.data?.draft_data||starterProjectLayout) as Data,nextData);
+  }
+  const {error}=await supabase.from("page_layouts").upsert({slug:page,draft_data:storedData,updated_at:new Date().toISOString()},{onConflict:"slug"});
   if(error)setStatus(`Draft not saved: ${error.message}`);else setStatus("Draft saved");
  },[page]);
  const savePublished=useCallback(async(nextData:Data)=>{
   if(!supabase){setStatus("Supabase is not configured.");return;}
   const now=new Date().toISOString();
-  const [layoutResult,pageResult]=await Promise.all([
-   supabase.from("page_layouts").upsert({slug:page,draft_data:nextData,published_data:nextData,published_at:now,updated_at:now},{onConflict:"slug"}),
-   supabase.from("site_pages").update({is_published:true,updated_at:now}).eq("slug",page)
-  ]);
+  let storedData=nextData;
+  if(page.startsWith("project:")){
+   const masterResult=await supabase.from("page_layouts").select("draft_data").eq("slug","project-master").maybeSingle();
+   storedData=projectLayoutOverrides((masterResult.data?.draft_data||starterProjectLayout) as Data,nextData);
+  }
+  const layoutResult=await supabase.from("page_layouts").upsert({slug:page,draft_data:storedData,published_data:storedData,published_at:now,updated_at:now},{onConflict:"slug"});
+  const pageResult=page.startsWith("project:")||page==="project-master"?{error:null}:await supabase.from("site_pages").update({is_published:true,updated_at:now}).eq("slug",page);
   if(layoutResult.error)setStatus(`Publish failed: ${layoutResult.error.message}`);
   else if(pageResult.error)setStatus(`Layout saved, but page status could not be updated: ${pageResult.error.message}`);
   else{setLastSaved(now);setStatus("Published · live page updated");}
