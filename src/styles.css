@@ -2346,3 +2346,38 @@ main .section-heading>*{min-width:0}
  .editor-hero .hero-text-surname{font-size:24vw;line-height:.8}
  .editor-hero .intro-bottom p{font-size:10px}
 }
+
+
+/* Framer-style nested layer tree */
+.editor-layer-tree{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.editor-tree-node{min-width:0}
+.editor-tree-row{display:grid;grid-template-columns:18px 16px minmax(0,1fr) 18px;align-items:center;gap:5px;min-height:34px;padding:3px 7px 3px calc(7px + var(--tree-depth,0)*13px);border-top:1px solid #ededea;color:#3d3d39}
+.editor-tree-row.root{background:#f5f5f2}
+.editor-tree-row:hover{background:#eff0ff;color:#1829f5}
+.editor-tree-disclosure{width:18px;height:22px;padding:0;border:0;background:transparent;color:#777;font:16px/1 "Space Grotesk",sans-serif;cursor:pointer}
+.editor-tree-disclosure:disabled{cursor:default;opacity:.12}
+.editor-tree-type{font:10px "Space Mono",monospace;color:#969690;text-align:center}
+.editor-tree-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:11px "Space Grotesk",sans-serif}
+.editor-tree-row small{font:8px "Space Mono",monospace;color:#aaa;text-align:right}
+.editor-tree-children{margin-left:8px;border-left:1px solid #dcdcd6}
+.editor-layer-footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:10px;border-top:1px solid #deded9;font:8px "Space Mono",monospace;color:#aaa}
+.editor-layer-footer>div{display:flex;gap:5px}
+.editor-layer-footer .editor-layer-actions{display:none}
+.editor-layer-footer .editor-layer-actions:first-child{display:flex}
+.editor-layer-footer .editor-layer-actions button{width:24px;height:24px;border:1px solid #e2e2dd;background:#fff}
+.editor-v2 .editor-layer-row{display:none}
+
+/* Slot wrappers preserve the hero's flex/grid composition while keeping each child selectable. */
+.editor-hero .intro-kicker>.puck-slot,.editor-hero .hero-display-lines>.puck-slot,.editor-hero .intro-bottom>.puck-slot{display:flex;width:100%;min-width:0}
+.editor-hero .intro-kicker>.puck-slot{justify-content:space-between;align-items:center}
+.editor-hero .hero-display-lines>.puck-slot{flex-direction:column;justify-content:center;gap:0}
+.editor-hero .intro-bottom>.puck-slot{justify-content:space-between;align-items:flex-end;gap:24px}
+.editor-hero .intro-kicker .responsive-editor-block{width:auto!important;min-width:0}
+.editor-hero .hero-display-lines .responsive-editor-block{width:100%;min-width:0}
+.editor-hero .intro-bottom .responsive-editor-block{width:auto!important;min-width:0}
+.editor-hero .intro-bottom .responsive-editor-block:has(.hero-description){flex:1}
+.editor-hero .intro-bottom .responsive-editor-block:has(.mono-link){flex:0 0 auto}
+@media(max-width:700px){
+ .editor-tree-row{min-height:31px}
+ .editor-hero .intro-bottom>.puck-slot{gap:12px;align-items:flex-start}
+}
