@@ -2311,3 +2311,38 @@ main .section-heading>*{min-width:0}
  .hero-text-eyebrow,.intro-meta-item{font-size:8px}
  .hero-text-supporting{font-size:20px}
 }
+
+
+/* Restore the intended hero composition after the single-block compatibility fallback. */
+.home-intro.editor-hero{
+  min-height:calc(100svh - 68px);
+  padding:22px 24px 26px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:stretch;
+  overflow:hidden;
+}
+.editor-hero .intro-kicker{flex:0 0 auto;width:100%;display:flex;justify-content:space-between;align-items:center}
+.editor-hero .home-hero-grid{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:stretch;
+  overflow:visible;
+}
+.editor-hero .hero-display-lines{width:100%;display:flex;flex-direction:column;justify-content:center;gap:0}
+.editor-hero .hero-text-item{display:block;width:100%;margin:0;padding:0;line-height:.78;white-space:nowrap}
+.editor-hero .hero-text-name{font:300 clamp(112px,28vw,364px)/.78 "Space Grotesk",sans-serif;letter-spacing:-.095em;text-align:left}
+.editor-hero .hero-text-surname{font:700 clamp(112px,24vw,310px)/.8 "Syne",sans-serif;letter-spacing:-.095em;text-align:right}
+.editor-hero .intro-bottom{flex:0 0 auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.editor-hero .intro-bottom p{max-width:330px;margin:0;font:12px var(--mono);line-height:1.55}
+@media(max-width:700px){
+ .home-intro.editor-hero{min-height:calc(82svh - 60px);padding:18px 14px 22px}
+ .editor-hero .hero-text-name{font-size:27vw;line-height:.78}
+ .editor-hero .hero-text-surname{font-size:24vw;line-height:.8}
+ .editor-hero .intro-bottom p{font-size:10px}
+}
