@@ -2381,3 +2381,9 @@ main .section-heading>*{min-width:0}
  .editor-tree-row{min-height:31px}
  .editor-hero .intro-bottom>div{gap:12px;align-items:flex-start}
 }
+
+.editor-hero .intro-kicker .responsive-editor-block{display:flex;align-items:center}
+.editor-hero .intro-bottom .responsive-editor-block:first-child{flex:1;min-width:0}
+.editor-hero .intro-bottom .hero-description{max-width:330px;margin:0;font:12px var(--mono);line-height:1.55}
+.editor-hero .intro-bottom .responsive-editor-block:last-child{flex:0 0 auto}
+@media(max-width:700px){.editor-hero .intro-bottom .hero-description{font-size:10px}}
