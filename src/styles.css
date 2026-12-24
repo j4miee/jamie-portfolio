@@ -2292,3 +2292,22 @@ main .section-heading>*{min-width:0}
 .project-visual-layout>.responsive-editor-block{width:100%}
 
 .spacing-diagram-mode-label{font:8px SpaceMono,monospace;letter-spacing:.07em;color:#4b4b46;padding-bottom:8px;border-bottom:1px solid #d8d8d2}
+
+
+/* Individually selectable hero text layers */
+.hero-display-lines{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;min-width:0;gap:0}
+.hero-text-item{min-width:0;line-height:.78;letter-spacing:-.095em;white-space:nowrap}
+.hero-text-name{font:300 clamp(112px,28vw,364px)/.78 "Space Grotesk",sans-serif;letter-spacing:-.095em}
+.hero-text-surname{font:700 clamp(112px,24vw,310px)/.8 "Syne",sans-serif;letter-spacing:-.095em}
+.hero-text-eyebrow{font:10px var(--mono);letter-spacing:.02em;line-height:1.2;white-space:normal}
+.hero-text-supporting{font:400 clamp(18px,3vw,38px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.045em;white-space:normal}
+.hero-text-align-left{text-align:left}.hero-text-align-center{text-align:center}.hero-text-align-right{text-align:right}
+.intro-kicker-side{display:flex;min-width:0}
+.intro-meta-item{font:10px var(--mono);letter-spacing:.015em;text-transform:uppercase}
+.intro-meta-right{margin-left:auto;text-align:right}
+@media(max-width:700px){
+ .hero-text-name{font-size:27vw!important;line-height:.78}
+ .hero-text-surname{font-size:24vw!important;line-height:.8}
+ .hero-text-eyebrow,.intro-meta-item{font-size:8px}
+ .hero-text-supporting{font-size:20px}
+}
