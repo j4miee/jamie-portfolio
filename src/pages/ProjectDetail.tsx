@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Footer from "../components/Footer";
+import { Render } from "@puckeditor/core";
+import type { Data } from "@puckeditor/core";
+import { portfolioConfig } from "../editor/config";
+import { ProjectPageContext } from "../editor/ProjectPageBlocks";
+import { mergeProjectLayout } from "../editor/projectLayout";
 import { supabase } from "../lib/supabase";
 
 type Media={id:string;type:"image"|"video";url:string;alt?:string;caption?:string;width?:"normal"|"wide"};
@@ -22,7 +27,8 @@ export default function ProjectDetail(){
  const {slug=""}=useParams();
  const [projects,setProjects]=useState<Project[]>(fallback);
  const [loading,setLoading]=useState(true);
- useEffect(()=>{let alive=true;if(!supabase){setLoading(false);return;}void supabase.from("projects").select("id,title,slug,subtitle,summary,category,categories,tags,year,year_label,cover_image,image_alt,description,project_url,challenge,deliverables,content").eq("is_published",true).order("sort_order").then(({data})=>{if(alive&&data?.length)setProjects(data as Project[]);setLoading(false);});return()=>{alive=false};},[]);
+ const [layout,setLayout]=useState<Data|null>(null);
+ useEffect(()=>{let alive=true;if(!supabase){setLoading(false);return;}void Promise.all([supabase.from("projects").select("id,title,slug,subtitle,summary,category,categories,tags,year,year_label,cover_image,image_alt,description,project_url,challenge,deliverables,content").eq("is_published",true).order("sort_order"),supabase.from("page_layouts").select("published_data").eq("slug","project-master").maybeSingle()]).then(async([projectResult,masterResult])=>{if(!alive)return;const rows=(projectResult.data||[]) as Project[];if(rows.length)setProjects(rows);const selected=rows.find(p=>p.slug===slug);if(selected&&masterResult.data?.published_data){const overrideResult=await supabase.from("page_layouts").select("published_data").eq("slug","project:"+slug).maybeSingle();if(alive)setLayout(mergeProjectLayout(masterResult.data.published_data as Data,(overrideResult.data?.published_data||null) as Data|null));}setLoading(false);});return()=>{alive=false};},[]);
  const index=projects.findIndex(p=>p.slug===slug),project=projects[index]||fallback.find(p=>p.slug===slug);
  const previous=projects[(index-1+projects.length)%projects.length],next=projects[(index+1)%projects.length];
  const media=useMemo(()=>project?mediaOf(project):[],[project]),sections=useMemo(()=>project?sectionsOf(project):[],[project]);
@@ -32,6 +38,7 @@ export default function ProjectDetail(){
  const titleStyle=project.content?.titleStyle||"type-h1";
  const tags=project.tags?.length?project.tags:(project.categories?.length?project.categories:project.category.split("/").map(x=>x.trim())).filter(Boolean);
  const mediaFor=(id?:string)=>media.find(m=>m.id===id);
+ if(layout)return <ProjectPageContext.Provider value={project}><article className="project-editorial project-visual-layout"><Render config={portfolioConfig} data={layout}/></article><Footer/></ProjectPageContext.Provider>;
  return <><article className="project-editorial">
   <header className="project-editorial-head"><div className="project-meta-line"><span>/ SELECTED WORKS</span><span>{String(index+1).padStart(2,"0")} / {String(projects.length).padStart(2,"0")}</span></div><TitleTag className={titleStyle}>{project.title}</TitleTag><div className="project-deck-row"><p>{intro(project)}</p><div className="project-taxonomy"><span>{project.year_label||project.year}</span><span>{tags.join(" / ")}</span></div></div>{tags.length>0&&<div className="project-tags">{tags.map(t=><span key={t}>{t}</span>)}</div>}</header>
   {project.cover_image&&<figure className="project-editorial-hero"><img src={project.cover_image} alt={project.image_alt||project.title} fetchPriority="high"/><figcaption><span>{project.title}</span><span>{project.year_label||project.year}</span></figcaption></figure>}
