@@ -43,7 +43,7 @@ const basePortfolioConfig = {
         left:[{type:"HeroMetaItem",props:{text:"INDEPENDENT DESIGNER",align:"left"}}],
         right:[{type:"HeroMetaItem",props:{text:"MANCHESTER, UK",align:"right"}}],
       },
-      render: ({left:Left,right:Right}:any) => <div className="intro-kicker"><div className="intro-kicker-side"><Left/></div><div className="intro-kicker-side"><Right/></div></div>,
+      render: ({left:Left,right:Right,eyebrow,location}:any) => <div className="intro-kicker"><div className="intro-kicker-side">{typeof Left==="function"?<Left/>:<span className="intro-meta-item">{eyebrow||"INDEPENDENT DESIGNER"}</span>}</div><div className="intro-kicker-side">{typeof Right==="function"?<Right/>:<span className="intro-meta-item intro-meta-right">{location||"MANCHESTER, UK"}</span>}</div></div>,
     },
     HeroDisplay: {
       label: "Hero · Display title",
@@ -52,7 +52,7 @@ const basePortfolioConfig = {
         firstLine:[{type:"HeroTextItem",props:{text:"JAMIE",variant:"name",align:"left"}}],
         secondLine:[{type:"HeroTextItem",props:{text:"GOUGH",variant:"surname",align:"right"}}],
       },
-      render: ({firstLine:FirstLine,secondLine:SecondLine}:any) => <div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true"/><div className="hero-display-lines"><FirstLine/><SecondLine/></div></div>,
+      render: ({firstLine:FirstLine,secondLine:SecondLine}:any) => <div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true"/><div className="hero-display-lines">{typeof FirstLine==="function"?<FirstLine/>:<div className="hero-text-item hero-text-name">{String(FirstLine??"JAMIE")}</div>}{typeof SecondLine==="function"?<SecondLine/>:<div className="hero-text-item hero-text-surname">{String(SecondLine??"GOUGH")}</div>}</div></div>,
     },
     HeroDescription: {
       label: "Hero · Introduction",
@@ -121,7 +121,7 @@ const basePortfolioConfig = {
           { type: "HeroScrollCue", props: { label: "SCROLL TO EXPLORE ↓" } },
         ],
       },
-      render: ({ kicker: Kicker, display: Display, introduction: Introduction }) => (
+      render: ({ kicker: Kicker, display: Display, introduction: Introduction, eyebrow, location, firstLine, secondLine, description }:any) => (
         <section className="home-intro editor-hero">
           <Kicker />
           <Display />
