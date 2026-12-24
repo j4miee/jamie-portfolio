@@ -75,7 +75,6 @@ const basePortfolioConfig = {
         secondLine: { type:"text",label:"Second line" },
         description: { type:"textarea",label:"Introduction" },
         heroTitleAlignment: { type:"select",label:"Title vertical alignment",options:[{label:"Top",value:"flex-start"},{label:"Centre",value:"center"},{label:"Bottom",value:"flex-end"}] },
-        ...spacingField,
       },
       defaultProps: { eyebrow:"INDEPENDENT DESIGNER",location:"MANCHESTER, UK",firstLine:"JAMIE",secondLine:"GOUGH",description:"Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design.",heroTitleAlignment:"center" },
       render: ({eyebrow,location,firstLine,secondLine,description}:any) => <section className="home-intro editor-hero"><div className="intro-kicker"><span className="intro-meta-item">{eyebrow}</span><span className="intro-meta-item intro-meta-right">{location}</span></div><div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true"/><div className="hero-display-lines"><div className="hero-text-item hero-text-name">{firstLine}</div><div className="hero-text-item hero-text-surname">{secondLine}</div></div></div><div className="intro-bottom"><p>{description}</p></div></section>,
