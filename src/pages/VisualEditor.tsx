@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Puck } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import { supabase } from "../lib/supabase";
-import { portfolioConfig, starterLayouts } from "../editor/config";
+import { portfolioConfig, starterLayouts, EditorViewportContext } from "../editor/config";
 import { ProjectPageContext, type ProjectPageData } from "../editor/ProjectPageBlocks";
 import { starterProjectLayout, mergeProjectLayout, projectLayoutOverrides } from "../editor/projectLayout";
 
@@ -49,6 +49,7 @@ export default function VisualEditor(){
  const [page,setPage]=useState<PageSlug>("home");
  const [pages,setPages]=useState<PageOption[]>(defaultPages);
  const [projectRecords,setProjectRecords]=useState<ProjectPageData[]>([]);
+ const [editorViewportWidth,setEditorViewportWidth]=useState(1440);
  const [data,setData]=useState<Data>(starterLayouts.home as Data);
  const [loading,setLoading]=useState(true);
  const [status,setStatus]=useState("Loading page layout…");
@@ -184,7 +185,7 @@ export default function VisualEditor(){
    </aside>
    <main className="editor-canvas-area">
     <div className="editor-canvas-toolbar"><div><span className="canvas-live-dot"/><strong>{pageLabel}</strong><small>/{page==="home"?"":page}</small></div><span>CANVAS PREVIEW</span><div className="canvas-toolbar-right"><span>{lastSaved?"PUBLISHED "+new Date(lastSaved).toLocaleDateString():"NOT PUBLISHED"}</span></div></div>
-    <div className="editor-workspace">{loading?<div className="editor-loading">Preparing {pageLabel.toLowerCase()}…</div>:<ProjectPageContext.Provider value={isProjectPage?previewProject:null}><Puck key={page} height="100%" config={portfolioConfig} data={data} onChange={onChange} onPublish={savePublished} headerTitle={pageLabel} headerPath={page==="home"?"/":isProjectPage?"/works/"+(previewProject?.slug||"project"): "/"+page} viewports={[{width:1440,label:"Desktop",icon:"Monitor"},{width:1024,label:"Tablet",icon:"Tablet"},{width:390,label:"Mobile",icon:"Smartphone"}]}/></ProjectPageContext.Provider>}</div>
+    <div className="editor-workspace">{loading?<div className="editor-loading">Preparing {pageLabel.toLowerCase()}…</div>:<EditorViewportContext.Provider value={editorViewportWidth}><ProjectPageContext.Provider value={isProjectPage?previewProject:null}><Puck key={page} height="100%" config={portfolioConfig} data={data} onChange={onChange} onPublish={savePublished} onAction={(_action:any,appState:any)=>setEditorViewportWidth(Number(appState?.ui?.viewports?.current?.width)||1440)} headerTitle={pageLabel} headerPath={page==="home"?"/":isProjectPage?"/works/"+(previewProject?.slug||"project"): "/"+page} viewports={[{width:1440,label:"Desktop",icon:"Monitor"},{width:1024,label:"Tablet",icon:"Tablet"},{width:390,label:"Mobile",icon:"Smartphone"}]}/></ProjectPageContext.Provider>}</div>
    </main>
   </div>
   <div className="editor-footnote">SAVE DRAFT BEFORE LEAVING · {lastSaved?"LAST PUBLISHED "+new Date(lastSaved).toLocaleDateString():"NOT YET PUBLISHED"}</div>
