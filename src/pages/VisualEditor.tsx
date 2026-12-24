@@ -183,7 +183,6 @@ export default function VisualEditor(){
      </section>}
      {activePanel==="layers"&&<section className="editor-panel"><div className="editor-panel-heading"><span>LAYERS</span><small>{layers.length} ROOT ITEMS</small></div><p className="editor-panel-intro">Expand containers and sections to inspect their individual elements. Select an element on the canvas to edit its properties.</p>
       <div className="editor-layer-tree">{renderLayerTree(layers)}</div>
-</div>
       {!layers.length&&<p className="editor-empty">No elements yet. Add an element to start building.</p>}
      </section>}
      {activePanel==="add"&&<section className="editor-panel"><div className="editor-panel-heading"><span>INSERT ELEMENT</span><small>BUILD</small></div><input className="editor-add-search" value={addSearch} onChange={event=>setAddSearch(event.target.value)} placeholder="Search elements…" aria-label="Search elements"/>
