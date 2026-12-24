@@ -1,4 +1,6 @@
 import type { Config } from "@puckeditor/core";
+import React, { createContext, useContext } from "react";
+export const EditorViewportContext = createContext(1440);
 import { nestedComponents } from "./NestedComponents";
 import SiteNavigation from "../components/SiteNavigation";
 import { CmsProjectGrid, CmsExperienceList, CmsFeaturedProject } from "./CmsBlocks";
@@ -254,53 +256,22 @@ const basePortfolioConfig = {
   },
 } satisfies Config;
 
+function SpacingDiagram({value,onChange,mobile=false}:{value?:any;onChange:(value:any)=>void;mobile?:boolean}){
+ const viewportWidth=useContext(EditorViewportContext);
+ if(mobile&&viewportWidth>700)return null;
+ const current=value||{padding:{top:0,right:0,bottom:0,left:0},margin:{top:0,right:0,bottom:0,left:0},gap:0};
+ const update=(group:string,side:string,next:number)=>onChange({...current,[group]:{...(current[group]||{}),[side]:Number.isFinite(next)?next:0}});
+ const number=(group:string,side:string)=>Number(current[group]?.[side]??0);
+ const control=(group:string,side:string,label:string)=><label className="spacing-diagram-control"><span>{label}</span><input type="number" min={group==="padding"?0:undefined} step="1" value={number(group,side)} onChange={event=>update(group,side,Number(event.currentTarget.value))}/></label>;
+ return <div className="spacing-diagram">
+  <div className="spacing-diagram-mode-label">{mobile?"MOBILE SPACING · UP TO 700PX":"DESKTOP / TABLET SPACING · ABOVE 700PX"}</div>
+  <details className="spacing-diagram-section" open><summary><span>MARGIN</span><small>OUTER SPACE · PX</small></summary><div className="spacing-diagram-margin">{control("margin","top","Top")}<div className="spacing-diagram-middle">{control("margin","left","Left")}<div className="spacing-diagram-content">CONTENT</div>{control("margin","right","Right")}</div>{control("margin","bottom","Bottom")}</div></details>
+  <details className="spacing-diagram-section" open><summary><span>PADDING</span><small>INNER SPACE · PX</small></summary><div className="spacing-diagram-padding">{control("padding","top","Top")}<div className="spacing-diagram-inner">{control("padding","left","Left")}<div className="spacing-diagram-content">CONTENT</div>{control("padding","right","Right")}</div>{control("padding","bottom","Bottom")}</div></details>
+  <label className="spacing-diagram-gap"><span>CHILD GAP · PX</span><input type="number" min="0" step="1" value={Number(current.gap??0)} onChange={event=>onChange({...current,gap:Math.max(0,Number(event.currentTarget.value)||0)})}/></label>
+ </div>;
+}
 const spacingField = {
-  spacing: {
-    type: "custom",
-    label: "Spacing",
-    render: ({ value, onChange }: { value?: any; onChange: (value:any)=>void }) => {
-      const current = value || { padding:{top:0,right:0,bottom:0,left:0}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 };
-      const update = (group:string, side:string, next:number) => onChange({
-        ...current,
-        [group]: { ...(current[group]||{}), [side]: Number.isFinite(next)?next:0 }
-      });
-      const number = (group:string, side:string) => Number(current[group]?.[side] ?? 0);
-      const control = (group:string, side:string, label:string) => (
-        <label className="spacing-diagram-control">
-          <span>{label}</span>
-          <input type="number" min={group==="padding"?0:undefined} step="1" value={number(group,side)} onChange={event=>update(group,side,Number(event.currentTarget.value))}/>
-        </label>
-      );
-      return (
-        <div className="spacing-diagram">
-          <details className="spacing-diagram-section" open>
-            <summary><span>MARGIN</span><small>OUTER SPACE · PX</small></summary>
-            <div className="spacing-diagram-margin">
-              {control("margin","top","Top")}
-              <div className="spacing-diagram-middle">
-                {control("margin","left","Left")}
-                <div className="spacing-diagram-content">CONTENT</div>
-                {control("margin","right","Right")}
-              </div>
-              {control("margin","bottom","Bottom")}
-            </div>
-          </details>
-          <details className="spacing-diagram-section" open>
-            <summary><span>PADDING</span><small>INNER SPACE · PX</small></summary>
-            <div className="spacing-diagram-padding">
-              {control("padding","top","Top")}
-              <div className="spacing-diagram-inner">
-                {control("padding","left","Left")}
-                <div className="spacing-diagram-content">CONTENT</div>
-                {control("padding","right","Right")}
-              </div>
-              {control("padding","bottom","Bottom")}
-            </div>
-          </details>
-          <label className="spacing-diagram-gap"><span>CHILD GAP · PX</span><input type="number" min="0" step="1" value={Number(current.gap??0)} onChange={event=>onChange({...current,gap:Math.max(0,Number(event.currentTarget.value)||0)})}/></label>
-        </div>
-      );    }
-  }
+ spacing:{type:"custom",label:"Desktop / tablet spacing",render:({value,onChange}:{value?:any;onChange:(value:any)=>void})=><SpacingDiagram value={value} onChange={onChange}/>},
 };
 const spacingDefaults:Record<string,any> = {
   Container: { padding:{top:24,right:24,bottom:24,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
@@ -313,7 +284,7 @@ const spacingDefaults:Record<string,any> = {
   ImageBlock: { padding:{top:0,right:24,bottom:0,left:24}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
 };
 const defaultSpacing = { padding:{top:0,right:0,bottom:0,left:0}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 };
-const allSpacingFields = { ...spacingField, spacingMobile: { ...spacingField.spacing, label: "Spacing · mobile" } };
+const allSpacingFields = { ...spacingField, spacingMobile: { type:"custom", label:"Mobile spacing", render:({value,onChange}:{value?:any;onChange:(value:any)=>void})=><SpacingDiagram value={value} onChange={onChange} mobile/> } };
 const mobileSpacingDefaults:Record<string,any> = {
   Hero: { padding:{top:18,right:14,bottom:22,left:14}, margin:{top:0,right:0,bottom:0,left:0}, gap:0 },
 };
