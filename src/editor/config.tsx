@@ -20,40 +20,6 @@ const basePortfolioConfig = {
       render: (props: any) => <SiteNavigation onBack={() => {}} previewPath={props.previewPath || "/"} />,
     },
     ...nestedComponents,
-    HeroTextItem: {
-      label: "Text · Hero line",
-      fields: {
-        text: { type:"text", label:"Text" },
-        variant: { type:"select", label:"Style", options:[{label:"Primary name",value:"name"},{label:"Secondary name",value:"surname"},{label:"Eyebrow",value:"eyebrow"},{label:"Supporting text",value:"supporting"}] },
-        align: { type:"select", label:"Alignment", options:[{label:"Left",value:"left"},{label:"Centre",value:"center"},{label:"Right",value:"right"}] },
-      },
-      defaultProps: { text:"Your text", variant:"name", align:"left" },
-      render: ({text,variant,align}:any) => <div className={`hero-text-item hero-text-${variant||"name"} hero-text-align-${align||"left"}`}>{text}</div>,
-    },
-    HeroMetaItem: {
-      label: "Text · Metadata item",
-      fields: { text:{type:"text",label:"Text"}, align:{type:"select",label:"Alignment",options:[{label:"Left",value:"left"},{label:"Right",value:"right"}]} },
-      defaultProps: { text:"INDEPENDENT DESIGNER", align:"left" },
-      render: ({text,align}:any) => <span className={`intro-meta-item intro-meta-${align||"left"}`}>{text}</span>,
-    },
-    HeroKicker: {
-      label: "Hero · Eyebrow row",
-      fields: { left:{type:"slot",label:"Left text",allow:["HeroMetaItem"]}, right:{type:"slot",label:"Right text",allow:["HeroMetaItem"]} },
-      defaultProps: {
-        left:[{type:"HeroMetaItem",props:{text:"INDEPENDENT DESIGNER",align:"left"}}],
-        right:[{type:"HeroMetaItem",props:{text:"MANCHESTER, UK",align:"right"}}],
-      },
-      render: ({left:Left,right:Right,eyebrow,location}:any) => <div className="intro-kicker"><div className="intro-kicker-side">{typeof Left==="function"?<Left/>:<span className="intro-meta-item">{eyebrow||"INDEPENDENT DESIGNER"}</span>}</div><div className="intro-kicker-side">{typeof Right==="function"?<Right/>:<span className="intro-meta-item intro-meta-right">{location||"MANCHESTER, UK"}</span>}</div></div>,
-    },
-    HeroDisplay: {
-      label: "Hero · Display title",
-      fields: { firstLine:{type:"slot",label:"First line",allow:["HeroTextItem"]}, secondLine:{type:"slot",label:"Second line",allow:["HeroTextItem"]} },
-      defaultProps: {
-        firstLine:[{type:"HeroTextItem",props:{text:"JAMIE",variant:"name",align:"left"}}],
-        secondLine:[{type:"HeroTextItem",props:{text:"GOUGH",variant:"surname",align:"right"}}],
-      },
-      render: ({firstLine:FirstLine,secondLine:SecondLine}:any) => <div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true"/><div className="hero-display-lines">{typeof FirstLine==="function"?<FirstLine/>:<div className="hero-text-item hero-text-name">{String(FirstLine??"JAMIE")}</div>}{typeof SecondLine==="function"?<SecondLine/>:<div className="hero-text-item hero-text-surname">{String(SecondLine??"GOUGH")}</div>}</div></div>,
-    },
     HeroDescription: {
       label: "Hero · Introduction",
       fields: { text: { type: "textarea", label: "Introduction" } },
@@ -103,31 +69,16 @@ const basePortfolioConfig = {
     Hero: {
       label: "Portfolio hero",
       fields: {
-        heroMinHeight: { type: "number", label: "Hero minimum height · desktop (vh)" },
-        heroMinHeightMobile: { type: "number", label: "Hero minimum height · mobile (vh)" },
-        heroTitleAlignment: { type: "select", label: "Title vertical alignment", options: [{label:"Top",value:"flex-start"},{label:"Centre",value:"center"},{label:"Bottom",value:"flex-end"}] },
-        kicker: { type: "slot", allow: ["HeroKicker"] },
-        display: { type: "slot", allow: ["HeroDisplay"] },
-        introduction: { type: "slot", allow: ["HeroDescription", "HeroScrollCue"] },
+        eyebrow: { type:"text",label:"Top left label" },
+        location: { type:"text",label:"Top right label" },
+        firstLine: { type:"text",label:"First line" },
+        secondLine: { type:"text",label:"Second line" },
+        description: { type:"textarea",label:"Introduction" },
+        heroTitleAlignment: { type:"select",label:"Title vertical alignment",options:[{label:"Top",value:"flex-start"},{label:"Centre",value:"center"},{label:"Bottom",value:"flex-end"}] },
+        ...spacingField,
       },
-      defaultProps: {
-        heroMinHeight: 92,
-        heroMinHeightMobile: 82,
-        heroTitleAlignment: "center",
-        kicker: [{ type: "HeroKicker", props: { eyebrow: "INDEPENDENT DESIGNER", location: "MANCHESTER, UK" } }],
-        display: [{ type: "HeroDisplay", props: { firstLine: "JAMIE", secondLine: "GOUGH" } }],
-        introduction: [
-          { type: "HeroDescription", props: { text: "Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design." } },
-          { type: "HeroScrollCue", props: { label: "SCROLL TO EXPLORE ↓" } },
-        ],
-      },
-      render: ({ kicker: Kicker, display: Display, introduction: Introduction, eyebrow, location, firstLine, secondLine, description }:any) => (
-        <section className="home-intro editor-hero">
-          {typeof Kicker==="function"?<Kicker/>:<div className="intro-kicker"><span className="intro-meta-item">{eyebrow||"INDEPENDENT DESIGNER"}</span><span className="intro-meta-item intro-meta-right">{location||"MANCHESTER, UK"}</span></div>}
-          {typeof Display==="function"?<Display/>:<div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true"/><div className="hero-display-lines"><div className="hero-text-item hero-text-name">{String(firstLine||"JAMIE")}</div><div className="hero-text-item hero-text-surname">{String(secondLine||"GOUGH")}</div></div></div>}
-          <div className="intro-bottom">{typeof Introduction==="function"?<Introduction/>:<p>{description||"Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design."}</p>}</div>
-        </section>
-      ),
+      defaultProps: { eyebrow:"INDEPENDENT DESIGNER",location:"MANCHESTER, UK",firstLine:"JAMIE",secondLine:"GOUGH",description:"Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design.",heroTitleAlignment:"center" },
+      render: ({eyebrow,location,firstLine,secondLine,description}:any) => <section className="home-intro editor-hero"><div className="intro-kicker"><span className="intro-meta-item">{eyebrow}</span><span className="intro-meta-item intro-meta-right">{location}</span></div><div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true"/><div className="hero-display-lines"><div className="hero-text-item hero-text-name">{firstLine}</div><div className="hero-text-item hero-text-surname">{secondLine}</div></div></div><div className="intro-bottom"><p>{description}</p></div></section>,
     },
     Statement: {
       label: "Editorial statement",
