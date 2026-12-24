@@ -18,13 +18,16 @@ export function mergeProjectLayout(master:Data,overrides?:Data|null):Data{
   return override?{...item,props:{...item.props,...override.props}}:item;
  })} as Data;
 }
+const same=(a:any,b:any)=>JSON.stringify(a)===JSON.stringify(b);
 export function projectLayoutOverrides(master:Data,edited:Data):Data{
  const editedById=new Map((edited.content||[] as any[]).map((item:any)=>[String(item.props?.id||""),item]));
  return {...edited,content:(master.content||[]).flatMap((item:any)=>{
   const changed=editedById.get(String(item.props?.id||"")) as any;
   if(!changed)return [];
-  const props={...changed.props};
-  delete props.id;
-  return [{type:item.type,props:{id:item.props?.id,...props}}];
+  const props:Record<string,any>={id:item.props?.id};
+  Object.entries(changed.props||{}).forEach(([key,value])=>{
+   if(key!=="id"&&!same(value,item.props?.[key]))props[key]=value;
+  });
+  return Object.keys(props).length>1?[{type:item.type,props}]:[];
  })} as Data;
 }
