@@ -10,7 +10,7 @@ const basePortfolioConfig = {
   categories: {
     project: { title: "Project page", components: ["ProjectHero","ProjectOverview","ProjectChallenge","ProjectStory","ProjectGallery"] },
     layout: { title: "Structure", components: ["Navigation", "Container", "Stack", "Columns", "GridLayout", "Heading", "Paragraph", "Link", "Media", "Hero", "Statement", "TextBlock", "ImageBlock", "ProjectFeature", "ProjectGrid", "ExperienceList", "Spacer", "Divider", "CustomEmbed", "Button", "Contact"] },
-    heroLayers: { title: "Hero layers", components: ["HeroKicker", "HeroDisplay", "HeroDescription", "HeroScrollCue"] },
+    heroLayers: { title: "Hero layers", components: ["HeroKicker", "HeroDisplay", "HeroTextItem", "HeroMetaItem", "HeroDescription", "HeroScrollCue"] },
   },
   components: {
     Navigation: {
@@ -20,17 +20,39 @@ const basePortfolioConfig = {
       render: (props: any) => <SiteNavigation onBack={() => {}} previewPath={props.previewPath || "/"} />,
     },
     ...nestedComponents,
+    HeroTextItem: {
+      label: "Text · Hero line",
+      fields: {
+        text: { type:"text", label:"Text" },
+        variant: { type:"select", label:"Style", options:[{label:"Primary name",value:"name"},{label:"Secondary name",value:"surname"},{label:"Eyebrow",value:"eyebrow"},{label:"Supporting text",value:"supporting"}] },
+        align: { type:"select", label:"Alignment", options:[{label:"Left",value:"left"},{label:"Centre",value:"center"},{label:"Right",value:"right"}] },
+      },
+      defaultProps: { text:"Your text", variant:"name", align:"left" },
+      render: ({text,variant,align}:any) => <div className={`hero-text-item hero-text-${variant||"name"} hero-text-align-${align||"left"}`}>{text}</div>,
+    },
+    HeroMetaItem: {
+      label: "Text · Metadata item",
+      fields: { text:{type:"text",label:"Text"}, align:{type:"select",label:"Alignment",options:[{label:"Left",value:"left"},{label:"Right",value:"right"}]} },
+      defaultProps: { text:"INDEPENDENT DESIGNER", align:"left" },
+      render: ({text,align}:any) => <span className={`intro-meta-item intro-meta-${align||"left"}`}>{text}</span>,
+    },
     HeroKicker: {
       label: "Hero · Eyebrow row",
-      fields: { eyebrow: { type: "text", label: "Left label" }, location: { type: "text", label: "Right label" } },
-      defaultProps: { eyebrow: "INDEPENDENT DESIGNER", location: "MANCHESTER, UK" },
-      render: ({ eyebrow, location }) => <div className="intro-kicker"><span>{eyebrow}</span><span>{location}</span></div>,
+      fields: { left:{type:"slot",label:"Left text",allow:["HeroMetaItem"]}, right:{type:"slot",label:"Right text",allow:["HeroMetaItem"]} },
+      defaultProps: {
+        left:[{type:"HeroMetaItem",props:{text:"INDEPENDENT DESIGNER",align:"left"}}],
+        right:[{type:"HeroMetaItem",props:{text:"MANCHESTER, UK",align:"right"}}],
+      },
+      render: ({left:Left,right:Right}:any) => <div className="intro-kicker"><div className="intro-kicker-side"><Left/></div><div className="intro-kicker-side"><Right/></div></div>,
     },
     HeroDisplay: {
       label: "Hero · Display title",
-      fields: { firstLine: { type: "text", label: "First line" }, secondLine: { type: "text", label: "Second line" } },
-      defaultProps: { firstLine: "JAMIE", secondLine: "GOUGH" },
-      render: ({ firstLine, secondLine }) => <div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true" /><h1><span>{firstLine}</span><span>{secondLine}</span></h1></div>,
+      fields: { firstLine:{type:"slot",label:"First line",allow:["HeroTextItem"]}, secondLine:{type:"slot",label:"Second line",allow:["HeroTextItem"]} },
+      defaultProps: {
+        firstLine:[{type:"HeroTextItem",props:{text:"JAMIE",variant:"name",align:"left"}}],
+        secondLine:[{type:"HeroTextItem",props:{text:"GOUGH",variant:"surname",align:"right"}}],
+      },
+      render: ({firstLine:FirstLine,secondLine:SecondLine}:any) => <div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true"/><div className="hero-display-lines"><FirstLine/><SecondLine/></div></div>,
     },
     HeroDescription: {
       label: "Hero · Introduction",
