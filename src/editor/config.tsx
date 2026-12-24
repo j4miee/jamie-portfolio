@@ -123,9 +123,9 @@ const basePortfolioConfig = {
       },
       render: ({ kicker: Kicker, display: Display, introduction: Introduction, eyebrow, location, firstLine, secondLine, description }:any) => (
         <section className="home-intro editor-hero">
-          <Kicker />
-          <Display />
-          <div className="intro-bottom"><Introduction /></div>
+          {typeof Kicker==="function"?<Kicker/>:<div className="intro-kicker"><span className="intro-meta-item">{eyebrow||"INDEPENDENT DESIGNER"}</span><span className="intro-meta-item intro-meta-right">{location||"MANCHESTER, UK"}</span></div>}
+          {typeof Display==="function"?<Display/>:<div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true"/><div className="hero-display-lines"><div className="hero-text-item hero-text-name">{String(firstLine||"JAMIE")}</div><div className="hero-text-item hero-text-surname">{String(secondLine||"GOUGH")}</div></div></div>}
+          <div className="intro-bottom">{typeof Introduction==="function"?<Introduction/>:<p>{description||"Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design."}</p>}</div>
         </section>
       ),
     },
