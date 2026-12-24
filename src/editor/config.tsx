@@ -2,9 +2,11 @@ import type { Config } from "@puckeditor/core";
 import { nestedComponents } from "./NestedComponents";
 import SiteNavigation from "../components/SiteNavigation";
 import { CmsProjectGrid, CmsExperienceList, CmsFeaturedProject } from "./CmsBlocks";
+import { ProjectHeroBlock, ProjectOverviewBlock, ProjectChallengeBlock, ProjectStoryBlock, ProjectGalleryBlock } from "./ProjectPageBlocks";
 
 const basePortfolioConfig = {
   categories: {
+    project: { title: "Project page", components: ["ProjectHero","ProjectOverview","ProjectChallenge","ProjectStory","ProjectGallery"] },
     layout: { title: "Structure", components: ["Navigation", "Container", "Stack", "Columns", "GridLayout", "Heading", "Paragraph", "Link", "Media", "Hero", "Statement", "TextBlock", "ImageBlock", "ProjectFeature", "ProjectGrid", "ExperienceList", "Spacer", "Divider", "CustomEmbed", "Button", "Contact"] },
     heroLayers: { title: "Hero layers", components: ["HeroKicker", "HeroDisplay", "HeroDescription", "HeroScrollCue"] },
   },
@@ -39,6 +41,40 @@ const basePortfolioConfig = {
       fields: { label: { type: "text", label: "Label" } },
       defaultProps: { label: "SCROLL TO EXPLORE ↓" },
       render: ({ label }) => <span className="mono-link">{label}</span>,
+    },
+    ProjectHero: {
+      label: "Project · Hero",
+      fields: {
+        showMeta: { type: "radio", label: "Show project metadata", options: [{label:"Yes",value:true},{label:"No",value:false}] },
+        titleScale: { type: "select", label: "Title scale", options: [{label:"Display",value:"display"},{label:"Large",value:"large"},{label:"Medium",value:"medium"}] },
+        imageFit: { type: "select", label: "Cover image fit", options: [{label:"Cover",value:"cover"},{label:"Contain",value:"contain"}] },
+      },
+      defaultProps: { showMeta:true, titleScale:"display", imageFit:"cover" },
+      render: (props:any) => <ProjectHeroBlock {...props}/>,
+    },
+    ProjectOverview: {
+      label: "Project · Overview",
+      fields: { heading:{type:"text",label:"Section label"}, showFacts:{type:"radio",label:"Show project facts",options:[{label:"Yes",value:true},{label:"No",value:false}]} },
+      defaultProps: { heading:"PROJECT OVERVIEW", showFacts:true },
+      render: (props:any) => <ProjectOverviewBlock {...props}/>,
+    },
+    ProjectChallenge: {
+      label: "Project · Challenge",
+      fields: { heading:{type:"text",label:"Section label"}, showDeliverables:{type:"radio",label:"Show deliverables",options:[{label:"Yes",value:true},{label:"No",value:false}]} },
+      defaultProps: { heading:"THE CHALLENGE", showDeliverables:true },
+      render: (props:any) => <ProjectChallengeBlock {...props}/>,
+    },
+    ProjectStory: {
+      label: "Project · Story sections",
+      fields: { showMedia:{type:"radio",label:"Show associated media",options:[{label:"Yes",value:true},{label:"No",value:false}]} },
+      defaultProps: { showMedia:true },
+      render: (props:any) => <ProjectStoryBlock {...props}/>,
+    },
+    ProjectGallery: {
+      label: "Project · Gallery",
+      fields: { heading:{type:"text",label:"Section label"}, columns:{type:"select",label:"Gallery layout",options:[{label:"Two columns",value:"two"},{label:"Three columns",value:"three"}]} },
+      defaultProps: { heading:"PROJECT MEDIA", columns:"two" },
+      render: (props:any) => <ProjectGalleryBlock {...props}/>,
     },
     Hero: {
       label: "Portfolio hero",
