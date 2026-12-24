@@ -22,13 +22,13 @@ const basePortfolioConfig = {
     ...nestedComponents,
     HeroMeta: {
       label: "Text · Metadata",
-      fields: { text:{type:"text",label:"Text"}, align:{type:"select",label:"Alignment",options:[{label:"Left",value:"left"},{label:"Right",value:"right"}]} },
+      fields: { text:{type:"text",label:"Text",contentEditable:true}, align:{type:"select",label:"Alignment",options:[{label:"Left",value:"left"},{label:"Right",value:"right"}]} },
       defaultProps: { text:"INDEPENDENT DESIGNER",align:"left" },
       render: ({text,align}:any) => <span className={"intro-meta-item "+(align==="right"?"intro-meta-right":"")}>{text}</span>,
     },
     HeroText: {
       label: "Text · Display line",
-      fields: { text:{type:"text",label:"Text"}, weight:{type:"select",label:"Weight / style",options:[{label:"Light",value:"light"},{label:"Bold",value:"bold"}]}, align:{type:"select",label:"Alignment",options:[{label:"Left",value:"left"},{label:"Centre",value:"center"},{label:"Right",value:"right"}]} },
+      fields: { text:{type:"text",label:"Text",contentEditable:true}, weight:{type:"select",label:"Weight / style",options:[{label:"Light",value:"light"},{label:"Bold",value:"bold"}]}, align:{type:"select",label:"Alignment",options:[{label:"Left",value:"left"},{label:"Centre",value:"center"},{label:"Right",value:"right"}]} },
       defaultProps: { text:"JAMIE",weight:"light",align:"left" },
       render: ({text,weight,align}:any) => <div className={"hero-text-item "+(weight==="bold"?"hero-text-surname":"hero-text-name")+" hero-text-align-"+(align||"left")}>{text}</div>,
     },
@@ -36,7 +36,7 @@ const basePortfolioConfig = {
       label: "Hero · Introduction",
       fields: { text: { type: "textarea", label: "Introduction" } },
       defaultProps: { text: "Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design." },
-      render: ({ text }) => <p>{text}</p>,
+      render: ({ text }) => <p className="hero-description">{text}</p>,
     },
     HeroScrollCue: {
       label: "Hero · Scroll cue",
