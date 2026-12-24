@@ -111,7 +111,14 @@ const basePortfolioConfig = {
         introduction:[{type:"HeroDescription",props:{id:"hero-description",text:"Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design."}},{type:"HeroScrollCue",props:{id:"hero-scroll-cue",label:"SCROLL TO EXPLORE ↓"}}],
         heroTitleAlignment:"center",
       },
-      render: ({kicker:Kicker,display:Display,introduction:Introduction}:any) => <section className="home-intro editor-hero"><div className="intro-kicker"><Kicker /></div><div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true"/><div className="hero-display-lines"><Display /></div></div><div className="intro-bottom"><Introduction /></div></section>,
+      render: (props:any) => {
+        const {kicker:Kicker,display:Display,introduction:Introduction}=props;
+        return <section className="home-intro editor-hero">
+          <div className="intro-kicker">{Kicker?<Kicker/>:<><span className="intro-meta-item">{props.eyebrow||"INDEPENDENT DESIGNER"}</span><span className="intro-meta-item intro-meta-right">{props.location||"MANCHESTER, UK"}</span></>}</div>
+          <div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true"/><div className="hero-display-lines">{Display?<Display/>:<><div className="hero-text-item hero-text-name">{props.firstLine||"JAMIE"}</div><div className="hero-text-item hero-text-surname">{props.secondLine||"GOUGH"}</div></>}</div></div>
+          <div className="intro-bottom">{Introduction?<Introduction/>:<><p className="hero-description">{props.description||"Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design."}</p><span className="mono-link">SCROLL TO EXPLORE ↓</span></>}</div>
+        </section>;
+      },
     },
     Statement: {
       label: "Editorial statement",
