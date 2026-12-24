@@ -9,7 +9,9 @@ import { starterProjectLayout, mergeProjectLayout, projectLayoutOverrides } from
 type PageSlug=string;
 type PageOption={slug:PageSlug;label:string};
 type LayoutRow={slug:string;draft_data:Data;published_data:Data|null;published_at:string|null};
-type Layer={type:string;props:Record<string,unknown>};
+type Layer={type:string;props:Record<string,any>};
+const childLayers=(layer:Layer):Layer[]=>Object.values(layer.props||{}).flatMap(value=>Array.isArray(value)?value.filter((item:any)=>item&&typeof item.type==="string"&&item.props).map((item:any)=>item as Layer):[]);
+const layerNames:Record<string,string>={Navigation:"Site navigation",Container:"Container",Stack:"Stack / Flex",Columns:"Columns",GridLayout:"Grid",Heading:"Heading",Paragraph:"Paragraph",Link:"Link / CTA",Media:"Image / Media",Hero:"Hero section",HeroMeta:"Text · Metadata",HeroText:"Text · Display line",HeroDescription:"Text · Paragraph",HeroScrollCue:"Text · Scroll cue",HeroKicker:"Hero kicker",HeroDisplay:"Hero display",Statement:"Editorial statement",TextBlock:"Text block",ImageBlock:"Image",ProjectFeature:"Featured project",ProjectGrid:"Project collection",ExperienceList:"Experience",Spacer:"Spacer",Divider:"Divider",CustomEmbed:"Embed",Button:"Button",Contact:"Contact"};
 const defaultPages:PageOption[]=[{slug:"home",label:"Homepage"},{slug:"about",label:"About"},{slug:"works",label:"Works"}];
 const blankLayout:Data={content:[{type:"Hero",props:{id:"page-hero"}},{type:"Statement",props:{id:"page-intro"}},{type:"Contact",props:{id:"page-contact"}}],root:{props:{}}};
 const layoutFor=(slug:string)=>(starterLayouts as Record<string,Data>)[slug]||blankLayout;
@@ -21,8 +23,14 @@ const hydrateLayout=(layout:Data,slug:string):Data=>{
   const props={...defaults,...stored};
   if(item.type==="Hero"){
    const id=String(stored.id||"hero");
-   props.kicker=Array.isArray(stored.kicker)?stored.kicker:[{type:"HeroKicker",props:{id:id+"-kicker",eyebrow:stored.eyebrow??"INDEPENDENT DESIGNER",location:stored.location??"MANCHESTER, UK"}}];
-   props.display=Array.isArray(stored.display)?stored.display:[{type:"HeroDisplay",props:{id:id+"-display",firstLine:stored.firstLine??"JAMIE",secondLine:stored.secondLine??"GOUGH"}}];
+   props.kicker=Array.isArray(stored.kicker)?stored.kicker:[
+    {type:"HeroMeta",props:{id:id+"-meta-left",text:stored.eyebrow??"INDEPENDENT DESIGNER",align:"left"}},
+    {type:"HeroMeta",props:{id:id+"-meta-right",text:stored.location??"MANCHESTER, UK",align:"right"}}
+   ];
+   props.display=Array.isArray(stored.display)?stored.display:[
+    {type:"HeroText",props:{id:id+"-name",text:stored.firstLine??"JAMIE",weight:"light",align:"left"}},
+    {type:"HeroText",props:{id:id+"-surname",text:stored.secondLine??"GOUGH",weight:"bold",align:"right"}}
+   ];
    props.introduction=Array.isArray(stored.introduction)?stored.introduction:[
     {type:"HeroDescription",props:{id:id+"-description",text:stored.description??"Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design."}},
     {type:"HeroScrollCue",props:{id:id+"-scroll-cue",label:"SCROLL TO EXPLORE ↓"}}
@@ -56,6 +64,7 @@ export default function VisualEditor(){
  const [lastSaved,setLastSaved]=useState<string|null>(null);
  const [activePanel,setActivePanel]=useState<"pages"|"layers"|"add">("layers");
  const [addSearch,setAddSearch]=useState("");
+ const [expandedLayers,setExpandedLayers]=useState<Set<string>>(new Set());
  useEffect(()=>{
   if(!supabase)return;let alive=true;
   void supabase.from("site_pages").select("slug,title").order("sort_order").then(({data:rows})=>{
@@ -113,6 +122,8 @@ export default function VisualEditor(){
  },[page]);
  const onChange=useCallback((nextData:Data)=>{setData(nextData);setStatus("Unsaved changes");},[]);
  const layers=(data.content||[]) as Layer[];
+ const toggleLayer=(id:string)=>setExpandedLayers(current=>{const next=new Set(current);if(next.has(id))next.delete(id);else next.add(id);return next;});
+ const renderLayerTree=(items:Layer[],depth=0):any=>items.map((layer,index)=>{const id=String(layer.props?.id||`${depth}-${index}-${layer.type}`);const children=childLayers(layer);const expanded=expandedLayers.has(id);return <div className="editor-tree-node" key={id}><div className={`editor-tree-row ${depth===0?"root":""}`} style={{"--tree-depth":depth} as React.CSSProperties}><button className="editor-tree-disclosure" aria-label={expanded?"Collapse layer":"Expand layer"} disabled={!children.length} onClick={()=>toggleLayer(id)}>{children.length?(expanded?"⌄":"›"):""}</button><span className="editor-tree-type">{layer.type==="Container"||layer.type==="Stack"||layer.type==="Columns"||layer.type==="GridLayout"?"▱":layer.type==="HeroText"||layer.type==="HeroMeta"||layer.type==="Paragraph"||layer.type==="Heading"||layer.type==="HeroDescription"?"T":layer.type==="Media"||layer.type==="ImageBlock"?"▧":"◇"}</span><span className="editor-tree-name">{layerNames[layer.type]||layer.type}</span><small>{children.length?`${children.length}`:""}</small>{depth===0&&<span className="editor-tree-actions"><button title="Move up" disabled={index===0} onClick={()=>moveLayer(index,-1)}>↑</button><button title="Move down" disabled={index===layers.length-1} onClick={()=>moveLayer(index,1)}>↓</button><button title="Duplicate" onClick={()=>duplicateLayer(index)}>＋</button><button title="Delete" onClick={()=>removeLayer(index)}>×</button></span>}</div>{expanded&&children.length>0&&<div className="editor-tree-children">{renderLayerTree(children,depth+1)}</div>}</div>;});
  const updateLayers=(next:Layer[])=>{const nextData={...data,content:next} as Data;setData(nextData);setStatus("Unsaved changes");};
  const addLayer=(type:string)=>{
   const component=(portfolioConfig.components as Record<string,{defaultProps?:Record<string,unknown>}>)[type];
@@ -170,9 +181,9 @@ export default function VisualEditor(){
        {page.startsWith("project:")&&<button className="editor-page-row selected" onClick={()=>setPage("project-master")}>← Back to master template</button>}
       </div><a className="editor-panel-link" href="/admin/styles">Open global styles ↗</a>
      </section>}
-     {activePanel==="layers"&&<section className="editor-panel"><div className="editor-panel-heading"><span>PAGE STRUCTURE</span><small>{layers.length} ITEMS</small></div><p className="editor-panel-intro">Reorder, duplicate or remove sections on this page.</p>
-      <div className="editor-layer-list">{layers.map((layer,index)=><div className="editor-layer-row" key={String(layer.props.id||index)}><span className="editor-layer-number">{String(index+1).padStart(2,"0")}</span><strong>{labels[layer.type]||layer.type}</strong><div className="editor-layer-actions"><button title="Move up" aria-label="Move up" disabled={index===0} onClick={()=>moveLayer(index,-1)}>↑</button><button title="Move down" aria-label="Move down" disabled={index===layers.length-1} onClick={()=>moveLayer(index,1)}>↓</button><button title="Duplicate" aria-label="Duplicate" onClick={()=>duplicateLayer(index)}>＋</button><button title="Delete" aria-label="Delete" onClick={()=>removeLayer(index)}>×</button></div></div>)}</div>
-      {!layers.length&&<p className="editor-empty">No sections yet. Add an element to start building.</p>}
+     {activePanel==="layers"&&<section className="editor-panel"><div className="editor-panel-heading"><span>LAYERS</span><small>{layers.length} ROOT ITEMS</small></div><p className="editor-panel-intro">Expand containers and sections to inspect their individual elements. Select an element on the canvas to edit its properties.</p>
+      <div className="editor-layer-tree">{renderLayerTree(layers)}</div>
+      {!layers.length&&<p className="editor-empty">No elements yet. Add an element to start building.</p>}
      </section>}
      {activePanel==="add"&&<section className="editor-panel"><div className="editor-panel-heading"><span>INSERT ELEMENT</span><small>BUILD</small></div><input className="editor-add-search" value={addSearch} onChange={event=>setAddSearch(event.target.value)} placeholder="Search elements…" aria-label="Search elements"/>
       <div className="editor-add-group"><span>LAYOUT</span>{quickAdd.filter(type=>["Container","Stack","Columns","GridLayout","Spacer","Divider"].includes(type)).filter(type=>(labels[type]||type).toLowerCase().includes(addSearch.toLowerCase())).map(type=><button key={type} onClick={()=>addLayer(type)}><b>＋</b>{labels[type]||type}<small>Layout</small></button>)}</div>

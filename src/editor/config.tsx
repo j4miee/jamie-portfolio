@@ -20,11 +20,23 @@ const basePortfolioConfig = {
       render: (props: any) => <SiteNavigation onBack={() => {}} previewPath={props.previewPath || "/"} />,
     },
     ...nestedComponents,
+    HeroMeta: {
+      label: "Text · Metadata",
+      fields: { text:{type:"text",label:"Text",contentEditable:true}, align:{type:"select",label:"Alignment",options:[{label:"Left",value:"left"},{label:"Right",value:"right"}]} },
+      defaultProps: { text:"INDEPENDENT DESIGNER",align:"left" },
+      render: ({text,align}:any) => <span className={"intro-meta-item "+(align==="right"?"intro-meta-right":"")}>{text}</span>,
+    },
+    HeroText: {
+      label: "Text · Display line",
+      fields: { text:{type:"text",label:"Text",contentEditable:true}, weight:{type:"select",label:"Weight / style",options:[{label:"Light",value:"light"},{label:"Bold",value:"bold"}]}, align:{type:"select",label:"Alignment",options:[{label:"Left",value:"left"},{label:"Centre",value:"center"},{label:"Right",value:"right"}]} },
+      defaultProps: { text:"JAMIE",weight:"light",align:"left" },
+      render: ({text,weight,align}:any) => <div className={"hero-text-item "+(weight==="bold"?"hero-text-surname":"hero-text-name")+" hero-text-align-"+(align||"left")}>{text}</div>,
+    },
     HeroDescription: {
       label: "Hero · Introduction",
       fields: { text: { type: "textarea", label: "Introduction" } },
       defaultProps: { text: "Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design." },
-      render: ({ text }) => <p>{text}</p>,
+      render: ({ text }) => <p className="hero-description">{text}</p>,
     },
     HeroScrollCue: {
       label: "Hero · Scroll cue",
@@ -69,15 +81,18 @@ const basePortfolioConfig = {
     Hero: {
       label: "Portfolio hero",
       fields: {
-        eyebrow: { type:"text",label:"Top left label" },
-        location: { type:"text",label:"Top right label" },
-        firstLine: { type:"text",label:"First line" },
-        secondLine: { type:"text",label:"Second line" },
-        description: { type:"textarea",label:"Introduction" },
+        kicker: { type:"slot" },
+        display: { type:"slot" },
+        introduction: { type:"slot" },
         heroTitleAlignment: { type:"select",label:"Title vertical alignment",options:[{label:"Top",value:"flex-start"},{label:"Centre",value:"center"},{label:"Bottom",value:"flex-end"}] },
       },
-      defaultProps: { eyebrow:"INDEPENDENT DESIGNER",location:"MANCHESTER, UK",firstLine:"JAMIE",secondLine:"GOUGH",description:"Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design.",heroTitleAlignment:"center" },
-      render: ({eyebrow,location,firstLine,secondLine,description}:any) => <section className="home-intro editor-hero"><div className="intro-kicker"><span className="intro-meta-item">{eyebrow}</span><span className="intro-meta-item intro-meta-right">{location}</span></div><div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true"/><div className="hero-display-lines"><div className="hero-text-item hero-text-name">{firstLine}</div><div className="hero-text-item hero-text-surname">{secondLine}</div></div></div><div className="intro-bottom"><p>{description}</p></div></section>,
+      defaultProps: {
+        kicker:[{type:"HeroMeta",props:{id:"hero-meta-left",text:"INDEPENDENT DESIGNER",align:"left"}},{type:"HeroMeta",props:{id:"hero-meta-right",text:"MANCHESTER, UK",align:"right"}}],
+        display:[{type:"HeroText",props:{id:"hero-name",text:"JAMIE",weight:"light",align:"left"}},{type:"HeroText",props:{id:"hero-surname",text:"GOUGH",weight:"bold",align:"right"}}],
+        introduction:[{type:"HeroDescription",props:{id:"hero-description",text:"Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design."}},{type:"HeroScrollCue",props:{id:"hero-scroll-cue",label:"SCROLL TO EXPLORE ↓"}}],
+        heroTitleAlignment:"center",
+      },
+      render: ({kicker:Kicker,display:Display,introduction:Introduction}:any) => <section className="home-intro editor-hero"><div className="intro-kicker"><Kicker /></div><div className="home-hero-grid"><div className="hero-pattern" aria-hidden="true"/><div className="hero-display-lines"><Display /></div></div><div className="intro-bottom"><Introduction /></div></section>,
     },
     Statement: {
       label: "Editorial statement",
