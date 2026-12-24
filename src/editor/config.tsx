@@ -10,7 +10,7 @@ const basePortfolioConfig = {
   categories: {
     project: { title: "Project page", components: ["ProjectHero","ProjectOverview","ProjectChallenge","ProjectStory","ProjectGallery"] },
     layout: { title: "Structure", components: ["Navigation", "Container", "Stack", "Columns", "GridLayout", "Heading", "Paragraph", "Link", "Media", "Hero", "Statement", "TextBlock", "ImageBlock", "ProjectFeature", "ProjectGrid", "ExperienceList", "Spacer", "Divider", "CustomEmbed", "Button", "Contact"] },
-    heroLayers: { title: "Hero layers", components: ["HeroKicker", "HeroDisplay", "HeroTextItem", "HeroMetaItem", "HeroDescription", "HeroScrollCue"] },
+
   },
   components: {
     Navigation: {
