@@ -3,6 +3,8 @@ import { Puck } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import { supabase } from "../lib/supabase";
 import { portfolioConfig, starterLayouts } from "../editor/config";
+import { ProjectPageContext, type ProjectPageData } from "../editor/ProjectPageBlocks";
+import { starterProjectLayout, mergeProjectLayout, projectLayoutOverrides } from "../editor/projectLayout";
 
 type PageSlug=string;
 type PageOption={slug:PageSlug;label:string};
@@ -46,6 +48,7 @@ const labels:Record<string,string>={Navigation:"Site navigation",Container:"Cont
 export default function VisualEditor(){
  const [page,setPage]=useState<PageSlug>("home");
  const [pages,setPages]=useState<PageOption[]>(defaultPages);
+ const [projectRecords,setProjectRecords]=useState<ProjectPageData[]>([]);
  const [data,setData]=useState<Data>(starterLayouts.home as Data);
  const [loading,setLoading]=useState(true);
  const [status,setStatus]=useState("Loading page layout…");
@@ -111,7 +114,9 @@ export default function VisualEditor(){
   const copy={type:item.type,props:{...item.props,id:`section-${Date.now()}`}};
   const next=[...layers];next.splice(index+1,0,copy);updateLayers(next);
  };
- const pageLabel=useMemo(()=>pages.find(item=>item.slug===page)?.label||"Page", [page,pages]);
+ const pageLabel=useMemo(()=>page==="project-master"?"Project master":page.startsWith("project:")?(projectRecords.find(p=>p.slug===page.slice(8))?.title||"Project page"):pages.find(item=>item.slug===page)?.label||"Page", [page,pages,projectRecords]);
+ const isProjectPage=page==="project-master"||page.startsWith("project:");
+ const previewProject=page.startsWith("project:")?projectRecords.find(p=>p.slug===page.slice(8))||null:projectRecords[0]||null;
  return <div className="visual-editor editor-v2">
   <header className="editor-topbar">
    <a className="editor-brand" href="/" aria-label="Return to website">JG<span>/</span><small>STUDIO</small></a>
@@ -129,7 +134,18 @@ export default function VisualEditor(){
     <div className="editor-sidebar-content">
      {activePanel==="pages"&&<section className="editor-panel"><div className="editor-panel-heading"><span>WEBSITE</span><small>{pages.length} PAGES</small></div><p className="editor-panel-intro">Choose a page to edit.</p>
       {pages.map(item=><button key={item.slug} className={"editor-page-row "+(page===item.slug?"selected":"")} onClick={()=>setPage(item.slug)}><span>{item.label}</span><small>/{item.slug==="home"?"":item.slug}</small><b>↗</b></button>)}
-      <div className="editor-panel-note">Page structure and content are edited independently. Global styles apply across the site.</div><a className="editor-panel-link" href="/admin/styles">Open global styles ↗</a>
+      <div className="editor-panel-note">Page structure and content are edited independently. Global styles apply across the site.</div>
+      <div className="editor-project-pages">
+       <div className="editor-panel-heading"><span>PROJECT PAGES</span><small>{projectRecords.length} ITEMS</small></div>
+       <button className={"editor-page-row "+(page==="project-master"?"selected":"")} onClick={()=>setPage("project-master")}><span>Project master</span><small>Applies to all</small><b>↗</b></button>
+       <label className="editor-project-select">EDIT INDIVIDUAL PROJECT
+        <select value={page.startsWith("project:")?page.slice(8):""} onChange={e=>e.target.value&&setPage("project:"+e.target.value)}>
+         <option value="">Choose a project…</option>
+         {projectRecords.map(project=><option key={project.slug} value={project.slug}>{project.title}</option>)}
+        </select>
+       </label>
+       {page.startsWith("project:")&&<button className="editor-page-row selected" onClick={()=>setPage("project-master")}>← Back to master template</button>}
+      </div><a className="editor-panel-link" href="/admin/styles">Open global styles ↗</a>
      </section>}
      {activePanel==="layers"&&<section className="editor-panel"><div className="editor-panel-heading"><span>PAGE STRUCTURE</span><small>{layers.length} ITEMS</small></div><p className="editor-panel-intro">Reorder, duplicate or remove sections on this page.</p>
       <div className="editor-layer-list">{layers.map((layer,index)=><div className="editor-layer-row" key={String(layer.props.id||index)}><span className="editor-layer-number">{String(index+1).padStart(2,"0")}</span><strong>{labels[layer.type]||layer.type}</strong><div className="editor-layer-actions"><button title="Move up" aria-label="Move up" disabled={index===0} onClick={()=>moveLayer(index,-1)}>↑</button><button title="Move down" aria-label="Move down" disabled={index===layers.length-1} onClick={()=>moveLayer(index,1)}>↓</button><button title="Duplicate" aria-label="Duplicate" onClick={()=>duplicateLayer(index)}>＋</button><button title="Delete" aria-label="Delete" onClick={()=>removeLayer(index)}>×</button></div></div>)}</div>
@@ -146,7 +162,7 @@ export default function VisualEditor(){
    </aside>
    <main className="editor-canvas-area">
     <div className="editor-canvas-toolbar"><div><span className="canvas-live-dot"/><strong>{pageLabel}</strong><small>/{page==="home"?"":page}</small></div><span>CANVAS PREVIEW</span><div className="canvas-toolbar-right"><span>{lastSaved?"PUBLISHED "+new Date(lastSaved).toLocaleDateString():"NOT PUBLISHED"}</span></div></div>
-    <div className="editor-workspace">{loading?<div className="editor-loading">Preparing {pageLabel.toLowerCase()}…</div>:<Puck key={page} height="100%" config={portfolioConfig} data={data} onChange={onChange} onPublish={savePublished} headerTitle={pageLabel} headerPath={page==="home"?"/":"/"+page} viewports={[{width:1440,label:"Desktop",icon:"Monitor"},{width:1024,label:"Tablet",icon:"Tablet"},{width:390,label:"Mobile",icon:"Smartphone"}]}/>}</div>
+    <div className="editor-workspace">{loading?<div className="editor-loading">Preparing {pageLabel.toLowerCase()}…</div>:<ProjectPageContext.Provider value={isProjectPage?previewProject:null}><Puck key={page} height="100%" config={portfolioConfig} data={data} onChange={onChange} onPublish={savePublished} headerTitle={pageLabel} headerPath={page==="home"?"/":isProjectPage?"/works/"+(previewProject?.slug||"project"): "/"+page} viewports={[{width:1440,label:"Desktop",icon:"Monitor"},{width:1024,label:"Tablet",icon:"Tablet"},{width:390,label:"Mobile",icon:"Smartphone"}]}/></ProjectPageContext.Provider>}</div>
    </main>
   </div>
   <div className="editor-footnote">SAVE DRAFT BEFORE LEAVING · {lastSaved?"LAST PUBLISHED "+new Date(lastSaved).toLocaleDateString():"NOT YET PUBLISHED"}</div>
