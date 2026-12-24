@@ -23,8 +23,14 @@ const hydrateLayout=(layout:Data,slug:string):Data=>{
   const props={...defaults,...stored};
   if(item.type==="Hero"){
    const id=String(stored.id||"hero");
-   props.kicker=Array.isArray(stored.kicker)?stored.kicker:[{type:"HeroKicker",props:{id:id+"-kicker",eyebrow:stored.eyebrow??"INDEPENDENT DESIGNER",location:stored.location??"MANCHESTER, UK"}}];
-   props.display=Array.isArray(stored.display)?stored.display:[{type:"HeroDisplay",props:{id:id+"-display",firstLine:stored.firstLine??"JAMIE",secondLine:stored.secondLine??"GOUGH"}}];
+   props.kicker=Array.isArray(stored.kicker)?stored.kicker:[
+    {type:"HeroMeta",props:{id:id+"-meta-left",text:stored.eyebrow??"INDEPENDENT DESIGNER",align:"left"}},
+    {type:"HeroMeta",props:{id:id+"-meta-right",text:stored.location??"MANCHESTER, UK",align:"right"}}
+   ];
+   props.display=Array.isArray(stored.display)?stored.display:[
+    {type:"HeroText",props:{id:id+"-name",text:stored.firstLine??"JAMIE",weight:"light",align:"left"}},
+    {type:"HeroText",props:{id:id+"-surname",text:stored.secondLine??"GOUGH",weight:"bold",align:"right"}}
+   ];
    props.introduction=Array.isArray(stored.introduction)?stored.introduction:[
     {type:"HeroDescription",props:{id:id+"-description",text:stored.description??"Multimedia designer based in Manchester. Focussed on brand systems, motion, web and experience design."}},
     {type:"HeroScrollCue",props:{id:id+"-scroll-cue",label:"SCROLL TO EXPLORE ↓"}}
