@@ -32,6 +32,35 @@ const basePortfolioConfig = {
       defaultProps: { text:"JAMIE",weight:"light",align:"left" },
       render: ({text,weight,align}:any) => <div className={"hero-text-item "+(weight==="bold"?"hero-text-surname":"hero-text-name")+" hero-text-align-"+(align||"left")}>{text}</div>,
     },
+    // Backwards-compatible renderers for hero layers saved by earlier editor versions.
+    HeroKicker: {
+      label: "Hero · Metadata row (legacy)",
+      fields: {
+        eyebrow: { type: "text", label: "Left label", contentEditable: true },
+        location: { type: "text", label: "Right label", contentEditable: true },
+      },
+      defaultProps: { eyebrow: "INDEPENDENT DESIGNER", location: "MANCHESTER, UK" },
+      render: ({ eyebrow, location }: any) => (
+        <div className="legacy-hero-kicker" style={{ display: "flex", justifyContent: "space-between", width: "100%", gap: 16 }}>
+          <span className="intro-meta-item">{eyebrow}</span>
+          <span className="intro-meta-item intro-meta-right">{location}</span>
+        </div>
+      ),
+    },
+    HeroDisplay: {
+      label: "Hero · Display typography (legacy)",
+      fields: {
+        firstLine: { type: "text", label: "First line", contentEditable: true },
+        secondLine: { type: "text", label: "Second line", contentEditable: true },
+      },
+      defaultProps: { firstLine: "JAMIE", secondLine: "GOUGH" },
+      render: ({ firstLine, secondLine }: any) => (
+        <div className="legacy-hero-display" style={{ display: "flex", flexDirection: "column", width: "100%" }}>
+          <div className="hero-text-item hero-text-name">{firstLine}</div>
+          <div className="hero-text-item hero-text-surname">{secondLine}</div>
+        </div>
+      ),
+    },
     HeroDescription: {
       label: "Hero · Introduction",
       fields: { text: { type: "textarea", label: "Introduction" } },
