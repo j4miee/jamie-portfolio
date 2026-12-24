@@ -16,10 +16,10 @@ const sections=(p:ProjectPageData)=>Array.isArray(p.content?.sections)?p.content
 
 export function ProjectHeroBlock({showMeta=true,titleScale="display",imageFit="cover"}:{showMeta?:boolean;titleScale?:string;imageFit?:string}){
  const p=useProjectPage();if(!p)return <div className="project-template-placeholder">PROJECT HERO · SELECT A PROJECT TO PREVIEW</div>;
- return <header className={`project-template-hero title-${titleScale}`}>
+ return <header className={`project-editorial-head project-template-hero title-${titleScale}`}>
   {showMeta&&<div className="project-meta-line"><span>/ SELECTED WORKS</span><span>{p.year_label||p.year}</span></div>}
   <h1>{p.title}</h1><div className="project-deck-row"><p>{intro(p)}</p><div className="project-taxonomy"><span>{p.year_label||p.year}</span><span>{tags(p).join(" / ")}</span></div></div>
-  {p.cover_image&&<figure className="project-template-cover"><img src={p.cover_image} alt={p.image_alt||p.title} style={{objectFit:imageFit as any}}/></figure>}
+  {p.cover_image&&<figure className="project-editorial-hero project-template-cover"><img src={p.cover_image} alt={p.image_alt||p.title} style={{objectFit:imageFit as any}}/></figure>}
  </header>;
 }
 export function ProjectOverviewBlock({heading="PROJECT OVERVIEW",showFacts=true}:{heading?:string;showFacts?:boolean}){
