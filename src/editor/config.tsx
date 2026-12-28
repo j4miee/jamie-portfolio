@@ -403,7 +403,8 @@ export const portfolioConfig = {
 export const starterLayouts = {
   home: {
     content: [
-      { type: "Hero", props: { id: "home-hero" } },\n      { type: "SkillsMarquee", props: { id: "home-skills-marquee" } },
+      { type: "Hero", props: { id: "home-hero" } },
+      { type: "SkillsMarquee", props: { id: "home-skills-marquee" } },
       { type: "ProjectFeature", props: { id: "home-feature" } },
       { type: "ProjectGrid", props: { id: "home-projects" } },
       { type: "ExperienceList", props: { id: "home-experience" } },
