@@ -2387,3 +2387,21 @@ main .section-heading>*{min-width:0}
 .editor-hero .intro-bottom .hero-description{max-width:330px;margin:0;font:12px var(--mono);line-height:1.55}
 .editor-hero .intro-bottom .responsive-editor-block:last-child{flex:0 0 auto}
 @media(max-width:700px){.editor-hero .intro-bottom .hero-description{font-size:10px}}
+
+
+/* CMS-managed, continuously scrolling skills marquee */
+.skills-marquee{position:relative;width:100%;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;isolation:isolate}
+.skills-marquee-track{display:flex;width:max-content;min-width:max-content;will-change:transform;animation:cms-skills-marquee var(--marquee-duration,32s) linear infinite}
+.skills-marquee.direction-right .skills-marquee-track{animation-name:cms-skills-marquee-reverse}
+.skills-marquee.pause-on-hover:hover .skills-marquee-track{animation-play-state:paused}
+.skills-marquee-group{display:flex;flex:none;align-items:center;gap:var(--marquee-gap,46px);padding-right:var(--marquee-gap,46px);white-space:nowrap}
+.skills-marquee-item{display:inline-flex;align-items:center;gap:var(--marquee-gap,46px);flex:none;font:10px var(--mono,"Space Mono",monospace);letter-spacing:.045em;text-transform:uppercase;color:var(--blue)}
+.skills-marquee-separator{display:inline-block;width:17px;height:17px;flex:none;border:1px solid currentColor;border-radius:50%}
+.skills-marquee-separator.separator-star{width:auto;height:auto;border:0;border-radius:0}
+.skills-marquee-separator.separator-star:before{content:"✳"}
+.skills-marquee-separator.separator-slash{width:1px;height:18px;border:0;border-radius:0;background:currentColor;transform:rotate(22deg)}
+.skills-marquee-separator.separator-none{display:none}
+@keyframes cms-skills-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes cms-skills-marquee-reverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:700px){.skills-marquee{padding:14px 0}.skills-marquee-group{gap:24px;padding-right:24px}.skills-marquee-item{gap:24px}}
+@media(prefers-reduced-motion:reduce){.skills-marquee-track{animation:none!important;transform:none!important}}
