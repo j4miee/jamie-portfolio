@@ -9,7 +9,7 @@ import { ProjectHeroBlock, ProjectOverviewBlock, ProjectChallengeBlock, ProjectS
 const basePortfolioConfig = {
   categories: {
     project: { title: "Project page", components: ["ProjectHero","ProjectOverview","ProjectChallenge","ProjectStory","ProjectGallery"] },
-    layout: { title: "Structure", components: ["Navigation", "Container", "Stack", "Columns", "GridLayout", "Heading", "Paragraph", "Link", "Media", "Hero", "Statement", "TextBlock", "ImageBlock", "ProjectFeature", "ProjectGrid", "ExperienceList", "Spacer", "Divider", "CustomEmbed", "Button", "Contact"] },
+    layout: { title: "Structure", components: ["Navigation", "Container", "Stack", "Columns", "GridLayout", "Heading", "Paragraph", "Link", "Media", "Hero", "Statement", "TextBlock", "ImageBlock", "ProjectFeature", "ProjectGrid", "ExperienceList", "Spacer", "Divider", "CustomEmbed", "Button", "Contact", "SkillsMarquee"] },
 
   },
   components: {
@@ -72,6 +72,42 @@ const basePortfolioConfig = {
       fields: { label: { type: "text", label: "Label" } },
       defaultProps: { label: "SCROLL TO EXPLORE ↓" },
       render: ({ label }) => <span className="mono-link">{label}</span>,
+    },
+    MarqueeTag: {
+      label: "Marquee · Tag",
+      fields: {
+        text: { type: "text", label: "Tag text", contentEditable: true },
+        separator: { type: "select", label: "Separator", options: [{ label: "Circle", value: "circle" }, { label: "Star", value: "star" }, { label: "Slash", value: "slash" }, { label: "None", value: "none" }] },
+      },
+      defaultProps: { text: "BRAND", separator: "circle" },
+      render: ({ text, separator }: any) => <span className="skills-marquee-item">{text}<i className={`skills-marquee-separator separator-${separator || "circle"}`} aria-hidden="true" /></span>,
+    },
+    SkillsMarquee: {
+      label: "Scrolling skills marquee",
+      fields: {
+        content: { type: "slot", label: "Marquee tags" },
+        speed: { type: "number", label: "Loop duration (seconds)" },
+        gap: { type: "number", label: "Space between tags (px)" },
+        pauseOnHover: { type: "radio", label: "Pause on hover", options: [{ label: "Yes", value: true }, { label: "No", value: false }] },
+        direction: { type: "select", label: "Direction", options: [{ label: "Left", value: "left" }, { label: "Right", value: "right" }] },
+      },
+      defaultProps: {
+        content: [
+          { type: "MarqueeTag", props: { id: "marquee-brand", text: "BRAND", separator: "circle" } },
+          { type: "MarqueeTag", props: { id: "marquee-motion", text: "MOTION", separator: "circle" } },
+          { type: "MarqueeTag", props: { id: "marquee-web", text: "WEB", separator: "circle" } },
+          { type: "MarqueeTag", props: { id: "marquee-3d", text: "3D", separator: "circle" } },
+        ],
+        speed: 32, gap: 46, pauseOnHover: true, direction: "left",
+      },
+      render: ({ content: Content, speed, gap, pauseOnHover, direction }: any) => (
+        <section className={`skills-marquee ${pauseOnHover ? "pause-on-hover" : ""} direction-${direction || "left"}`} aria-label="Design disciplines">
+          <div className="skills-marquee-track" style={{ "--marquee-duration": `${Math.max(5, Math.min(180, Number(speed) || 32))}s`, "--marquee-gap": `${Math.max(8, Math.min(160, Number(gap) || 46))}px` } as React.CSSProperties}>
+            <div className="skills-marquee-group"><Content /></div>
+            <div className="skills-marquee-group" aria-hidden="true"><Content /></div>
+          </div>
+        </section>
+      ),
     },
     ProjectHero: {
       label: "Project · Hero",
@@ -367,7 +403,7 @@ export const portfolioConfig = {
 export const starterLayouts = {
   home: {
     content: [
-      { type: "Hero", props: { id: "home-hero" } },
+      { type: "Hero", props: { id: "home-hero" } },\n      { type: "SkillsMarquee", props: { id: "home-skills-marquee" } },
       { type: "ProjectFeature", props: { id: "home-feature" } },
       { type: "ProjectGrid", props: { id: "home-projects" } },
       { type: "ExperienceList", props: { id: "home-experience" } },
