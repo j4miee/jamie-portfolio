@@ -11,7 +11,7 @@ type PageOption={slug:PageSlug;label:string};
 type LayoutRow={slug:string;draft_data:Data;published_data:Data|null;published_at:string|null};
 type Layer={type:string;props:Record<string,any>};
 const childLayers=(layer:Layer):Layer[]=>Object.values(layer.props||{}).flatMap(value=>Array.isArray(value)?value.filter((item:any)=>item&&typeof item.type==="string"&&item.props).map((item:any)=>item as Layer):[]);
-const layerNames:Record<string,string>={Navigation:"Site navigation",Container:"Container",Stack:"Stack / Flex",Columns:"Columns",GridLayout:"Grid",Heading:"Heading",Paragraph:"Paragraph",Link:"Link / CTA",Media:"Image / Media",Hero:"Hero section",HeroMeta:"Text · Metadata",HeroText:"Text · Display line",HeroDescription:"Text · Paragraph",HeroScrollCue:"Text · Scroll cue",HeroKicker:"Hero kicker",HeroDisplay:"Hero display",Statement:"Editorial statement",TextBlock:"Text block",ImageBlock:"Image",ProjectFeature:"Featured project",ProjectGrid:"Project collection",ExperienceList:"Experience",Spacer:"Spacer",Divider:"Divider",CustomEmbed:"Embed",Button:"Button",Contact:"Contact"};
+const layerNames:Record<string,string>={Navigation:"Site navigation",Container:"Container",Stack:"Stack / Flex",Columns:"Columns",GridLayout:"Grid",Heading:"Heading",Paragraph:"Paragraph",Link:"Link / CTA",Media:"Image / Media",Hero:"Hero section",HeroMeta:"Text · Metadata",HeroText:"Text · Display line",HeroDescription:"Text · Paragraph",HeroScrollCue:"Text · Scroll cue",SkillsMarquee:"Scrolling skills marquee",MarqueeTag:"Marquee tag",HeroKicker:"Hero kicker",HeroDisplay:"Hero display",Statement:"Editorial statement",TextBlock:"Text block",ImageBlock:"Image",ProjectFeature:"Featured project",ProjectGrid:"Project collection",ExperienceList:"Experience",Spacer:"Spacer",Divider:"Divider",CustomEmbed:"Embed",Button:"Button",Contact:"Contact"};
 const defaultPages:PageOption[]=[{slug:"home",label:"Homepage"},{slug:"about",label:"About"},{slug:"works",label:"Works"}];
 const blankLayout:Data={content:[{type:"Hero",props:{id:"page-hero"}},{type:"Statement",props:{id:"page-intro"}},{type:"Contact",props:{id:"page-contact"}}],root:{props:{}}};
 const layoutFor=(slug:string)=>(starterLayouts as Record<string,Data>)[slug]||blankLayout;
@@ -50,8 +50,8 @@ const presets=[
  {label:"Experience set",items:["Statement","ExperienceList"]},
  {label:"Contact set",items:["Contact"]},
 ];
-const quickAdd=["Container","Stack","Columns","GridLayout","Heading","Paragraph","Link","Media","Hero","Statement","TextBlock","ImageBlock","ProjectGrid","ExperienceList","Spacer","Divider","CustomEmbed","Button","Contact"];
-const labels:Record<string,string>={Navigation:"Site navigation",Container:"Container",Stack:"Stack",Columns:"Columns",GridLayout:"Grid",Heading:"Heading",Paragraph:"Paragraph",Link:"Link",Media:"Media",Hero:"Hero",Statement:"Statement",TextBlock:"Text",ImageBlock:"Image",ProjectFeature:"Featured project",ProjectGrid:"Project collection",ExperienceList:"Experience",Spacer:"Spacing",Divider:"Divider",CustomEmbed:"Custom code",Button:"Button",Contact:"Contact"};
+const quickAdd=["Container","Stack","Columns","GridLayout","Heading","Paragraph","Link","Media","Hero","Statement","TextBlock","ImageBlock","ProjectGrid","ExperienceList","SkillsMarquee","Spacer","Divider","CustomEmbed","Button","Contact"];
+const labels:Record<string,string>={Navigation:"Site navigation",Container:"Container",Stack:"Stack",Columns:"Columns",GridLayout:"Grid",Heading:"Heading",Paragraph:"Paragraph",Link:"Link",Media:"Media",Hero:"Hero",Statement:"Statement",TextBlock:"Text",ImageBlock:"Image",ProjectFeature:"Featured project",ProjectGrid:"Project collection",ExperienceList:"Experience",SkillsMarquee:"Skills marquee",Spacer:"Spacing",Divider:"Divider",CustomEmbed:"Custom code",Button:"Button",Contact:"Contact"};
 
 export default function VisualEditor(){
  const [page,setPage]=useState<PageSlug>("home");
