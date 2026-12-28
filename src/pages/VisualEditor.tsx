@@ -39,6 +39,7 @@ const hydrateLayout=(layout:Data,slug:string):Data=>{
   }
   return {...item,props};
  });
+ if(slug==="home"&&!content.some((item:any)=>item.type==="SkillsMarquee")){const heroIndex=content.findIndex((item:any)=>item.type==="Hero");content.splice(heroIndex>=0?heroIndex+1:0,0,{type:"SkillsMarquee",props:{id:"home-skills-marquee"}});}
  const navigation={type:"Navigation",props:{id:"site-navigation",editorPreview:true,previewPath:slug==="home"?"/":"/"+slug}};
  if(!content.some((item:any)=>item.type==="Navigation"))content.unshift(navigation);
  else content[0]={...content[0],props:{...content[0].props,editorPreview:true,previewPath:slug==="home"?"/":"/"+slug}};
