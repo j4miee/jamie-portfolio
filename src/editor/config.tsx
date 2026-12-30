@@ -1,6 +1,8 @@
 import type { Config } from "@puckeditor/core";
 import React, { createContext, useContext } from "react";
 export const EditorViewportContext = createContext(1440);
+import { originalBlocks } from "./OriginalBlocks";
+import { disciplines } from "../content/portfolio";
 import { nestedComponents } from "./NestedComponents";
 import SiteNavigation from "../components/SiteNavigation";
 import { CmsProjectGrid, CmsExperienceList, CmsFeaturedProject } from "./CmsBlocks";
@@ -8,6 +10,7 @@ import { ProjectHeroBlock, ProjectOverviewBlock, ProjectChallengeBlock, ProjectS
 
 const basePortfolioConfig = {
   categories: {
+    original: { title: "Original site", components: ["OriginalHero","OriginalProfile","OriginalWorksIndex","OriginalBanner","OriginalWorkLink","OriginalContact"] },
     project: { title: "Project page", components: ["ProjectHero","ProjectOverview","ProjectChallenge","ProjectStory","ProjectGallery"] },
     layout: { title: "Structure", components: ["Navigation", "Container", "Stack", "Columns", "GridLayout", "Heading", "Paragraph", "Link", "Media", "Hero", "Statement", "TextBlock", "ImageBlock", "ProjectFeature", "ProjectGrid", "ExperienceList", "Spacer", "Divider", "CustomEmbed", "Button", "Contact", "SkillsMarquee"] },
 
@@ -20,6 +23,7 @@ const basePortfolioConfig = {
       render: (props: any) => <SiteNavigation onBack={() => {}} previewPath={props.previewPath || "/"} />,
     },
     ...nestedComponents,
+    ...originalBlocks,
     HeroMeta: {
       label: "Text · Metadata",
       fields: { text:{type:"text",label:"Text",contentEditable:true}, align:{type:"select",label:"Alignment",options:[{label:"Left",value:"left"},{label:"Right",value:"right"}]} },
@@ -196,9 +200,11 @@ const basePortfolioConfig = {
         heading: { type: "text", label: "Section heading" },
         subheading: { type: "text", label: "Date range" },
         intro: { type: "textarea", label: "Optional introduction" },
+        excludeSlugs: { type: "text", label: "Exclude project slugs (comma separated)" },
+        includeFeatured: { type: "radio", label: "Include featured project", options: [{label:"Yes",value:true},{label:"No",value:false}] },
       },
-      defaultProps: { heading: "/ SELECTED WORKS", subheading: "2023 — 26", intro: "A selection of recent projects." },
-      render: ({ heading, subheading, intro }) => <CmsProjectGrid heading={heading} subheading={subheading} intro={intro} />,
+      defaultProps: { heading: "/ SELECTED WORKS", subheading: "2023 — 26", intro: "", excludeSlugs:"", includeFeatured:false },
+      render: (props:any) => <CmsProjectGrid {...props} />,
     },
     ExperienceList: {
       label: "Experience timeline",
@@ -400,32 +406,33 @@ export const portfolioConfig = {
   })),
 } as Config;
 
+// Complete default props are shared by the public renderer and the visual editor.
+export function hydratePortfolioLayout(layout: import("@puckeditor/core").Data): import("@puckeditor/core").Data {
+ const components=portfolioConfig.components as Record<string,{defaultProps?:Record<string,unknown>}>;
+ const hydrate=(item:any):any=>{
+   const props={...(components[item.type]?.defaultProps||{}),...(item.props||{})};
+   for(const [key,value] of Object.entries(props))if(Array.isArray(value)&&value.every(v=>v&&typeof v.type==="string"&&v.props))props[key]=value.map(hydrate);
+   return {...item,props};
+ };
+ return {...layout,content:(layout.content||[]).map(hydrate)};
+}
+const layout=(content: {type:string;props:Record<string,any>}[])=>hydratePortfolioLayout({content,root:{props:{}}} as import("@puckeditor/core").Data);
+const marquee=(id:string)=>({type:"SkillsMarquee",props:{id,content:disciplines.map((text,i)=>({type:"MarqueeTag",props:{id:id+"-"+i,text,separator:"circle"}}))}});
 export const starterLayouts = {
-  home: {
-    content: [
-      { type: "Hero", props: { id: "home-hero" } },
-      { type: "SkillsMarquee", props: { id: "home-skills-marquee" } },
-      { type: "ProjectFeature", props: { id: "home-feature" } },
-      { type: "ProjectGrid", props: { id: "home-projects" } },
-      { type: "ExperienceList", props: { id: "home-experience" } },
-      { type: "Statement", props: { id: "home-statement" } },
-      { type: "Contact", props: { id: "home-contact" } },
-    ],
-    root: { props: {} },
-  },
-  about: {
-    content: [
-      { type: "Hero", props: { id: "about-hero", eyebrow: "/ ABOUT", firstLine: "MULTI", secondLine: "DISCIPLINARY", description: "Multidisciplinary designer based in Manchester, working across brand identity, motion and digital." } },
-      { type: "Statement", props: { id: "about-statement", eyebrow: "/ PROFILE", note: "MANCHESTER, UK", text: "My practice spans brand identity, motion, digital design, editorial and art direction.", columns: "narrow" } },
-      { type: "Contact", props: { id: "about-contact" } },
-    ],
-    root: { props: {} },
-  },
-  works: {
-    content: [
-      { type: "Statement", props: { id: "works-intro", eyebrow: "/ SELECTED WORKS", note: "2023 — 26", text: "A selection of projects across identity, campaigns, digital and art direction.", columns: "wide" } },
-      { type: "ProjectGrid", props: { id: "works-grid", heading: "/ ALL PROJECTS", subheading: "PROJECT ARCHIVE" } },
-    ],
-    root: { props: {} },
-  },
+ home:layout([
+  {type:"OriginalHero",props:{id:"home-original-hero"}},
+  {type:"ProjectFeature",props:{id:"home-feature",actionLabel:"View Project",arrow:"→",titleSize:"large"}},
+  {type:"ExperienceList",props:{id:"home-experience",heading:"",note:"",description:""}},
+  {type:"OriginalBanner",props:{id:"home-original-banner"}},
+  {type:"ProjectGrid",props:{id:"home-projects",heading:"",subheading:"",intro:"",excludeSlugs:"barkandbloom"}},
+  marquee("home-skills-marquee"),
+  {type:"OriginalWorkLink",props:{id:"home-all-works"}},
+  {type:"OriginalContact",props:{id:"home-original-contact"}},
+ ]),
+ about:layout([
+  {type:"OriginalProfile",props:{id:"about-original-profile"}},
+  marquee("about-skills-marquee"),
+  {type:"OriginalContact",props:{id:"about-original-contact"}},
+ ]),
+ works:layout([{type:"OriginalWorksIndex",props:{id:"works-original-index"}}]),
 };

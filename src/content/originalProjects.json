@@ -1,0 +1,750 @@
+[
+  {
+    "id": "thekirb",
+    "title": "The Kirb",
+    "slug": "thekirb",
+    "subtitle": null,
+    "summary": "Bar & Bistro based in the picturesque market town of Kirkbymoorside. Situated amongst a an array of traditional pubs, The Kirb does it differently.",
+    "category": "Identity / Web",
+    "categories": [
+      "Identity",
+      "Web"
+    ],
+    "tags": [
+      "Identity",
+      "Web"
+    ],
+    "year": "2026",
+    "year_label": "2026",
+    "cover_image": "/assets/portfolio/thekirb-cover.webp",
+    "image_alt": "The Kirb — project cover",
+    "description": "Bar & Bistro based in the picturesque market town of Kirkbymoorside. Situated amongst a an array of traditional pubs, The Kirb does it differently.",
+    "project_url": "/works/thekirb",
+    "challenge": "Craft a distinctive identity that resonates with locals whilst standing apart from the town's traditional pubs.",
+    "deliverables": [
+      "Brand Identity",
+      "Art Direction",
+      "Print Assets",
+      "Website"
+    ],
+    "content": {
+      "media": [
+        {
+          "id": "thekirb-media-1",
+          "type": "image",
+          "url": "/assets/portfolio/thekirb-01.webp",
+          "alt": "The Kirb — project artwork 1",
+          "width": "normal"
+        },
+        {
+          "id": "thekirb-media-2",
+          "type": "image",
+          "url": "/assets/portfolio/thekirb-02.webp",
+          "alt": "The Kirb — project artwork 2",
+          "width": "normal"
+        },
+        {
+          "id": "thekirb-media-3",
+          "type": "image",
+          "url": "/assets/portfolio/thekirb-03.webp",
+          "alt": "The Kirb — project artwork 3",
+          "width": "wide"
+        },
+        {
+          "id": "thekirb-media-4",
+          "type": "image",
+          "url": "/assets/portfolio/thekirb-04.webp",
+          "alt": "The Kirb — project artwork 4",
+          "width": "normal"
+        },
+        {
+          "id": "thekirb-media-5",
+          "type": "image",
+          "url": "/assets/portfolio/thekirb-05.webp",
+          "alt": "The Kirb — project artwork 5",
+          "width": "normal"
+        }
+      ],
+      "sections": [
+        {
+          "id": "thekirb-story",
+          "heading": "A cafe by day, a cocktail bar by night",
+          "body": "A cafe by day, a speakeasy inspired cocktail bar by night. It was important to highlight these distinctions whilst retaining brand cohesion. The brand cream colour dominates for daytime creatives, turning to a deep plum for the night."
+        }
+      ]
+    },
+    "sort_order": 1,
+    "is_featured": true,
+    "is_published": true
+  },
+  {
+    "id": "being",
+    "title": "Being",
+    "slug": "being",
+    "subtitle": null,
+    "summary": "A collection of work produced for Being Fragrance through my role at Perscent.",
+    "category": "Campaign / Packaging",
+    "categories": [
+      "Campaign",
+      "Packaging"
+    ],
+    "tags": [
+      "Campaign",
+      "Packaging"
+    ],
+    "year": "2026",
+    "year_label": "2026",
+    "cover_image": "/assets/portfolio/being-cover.webp",
+    "image_alt": "Being — project cover",
+    "description": "A collection of work produced for Being Fragrance through my role at Perscent.",
+    "project_url": "/works/being",
+    "challenge": "",
+    "deliverables": [],
+    "content": {
+      "media": [
+        {
+          "id": "being-media-1",
+          "type": "image",
+          "url": "/assets/portfolio/being-01.webp",
+          "alt": "Being — project artwork 1",
+          "width": "normal"
+        },
+        {
+          "id": "being-media-2",
+          "type": "image",
+          "url": "/assets/portfolio/being-02.webp",
+          "alt": "Being — project artwork 2",
+          "width": "normal"
+        },
+        {
+          "id": "being-media-3",
+          "type": "image",
+          "url": "/assets/portfolio/being-03.webp",
+          "alt": "Being — project artwork 3",
+          "width": "wide"
+        },
+        {
+          "id": "being-media-4",
+          "type": "image",
+          "url": "/assets/portfolio/being-04.webp",
+          "alt": "Being — project artwork 4",
+          "width": "normal"
+        }
+      ],
+      "sections": [
+        {
+          "id": "being-story",
+          "heading": "",
+          "body": "Being Fragrance is an in-house brand I worked on during my time at PerScent. My work spanned promotional content, product launches and campaign design, creating visual assets across a range of digital and print touchpoints."
+        }
+      ]
+    },
+    "sort_order": 2,
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "pulp",
+    "title": "Pulp",
+    "slug": "pulp",
+    "subtitle": null,
+    "summary": "Making the most of the mishapen bits",
+    "category": "Identity",
+    "categories": [
+      "Identity"
+    ],
+    "tags": [
+      "Identity"
+    ],
+    "year": "2024",
+    "year_label": "2024",
+    "cover_image": "/assets/portfolio/pulp-cover.webp",
+    "image_alt": "Pulp — project cover",
+    "description": "Making the most of the mishapen bits",
+    "project_url": "/works/pulp",
+    "challenge": "",
+    "deliverables": [],
+    "content": {
+      "media": [
+        {
+          "id": "pulp-media-1",
+          "type": "image",
+          "url": "/assets/portfolio/pulp-01.webp",
+          "alt": "Pulp — project artwork 1",
+          "width": "normal"
+        },
+        {
+          "id": "pulp-media-2",
+          "type": "image",
+          "url": "/assets/portfolio/pulp-02.webp",
+          "alt": "Pulp — project artwork 2",
+          "width": "normal"
+        },
+        {
+          "id": "pulp-media-3",
+          "type": "image",
+          "url": "/assets/portfolio/pulp-03.webp",
+          "alt": "Pulp — project artwork 3",
+          "width": "wide"
+        }
+      ],
+      "sections": []
+    },
+    "sort_order": 3,
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "missguided",
+    "title": "Missguided",
+    "slug": "missguided",
+    "subtitle": null,
+    "summary": "A collection of work produced for Missguided Beauty through my role at Perscent.",
+    "category": "Campaign / Activations / Brand Deck",
+    "categories": [
+      "Campaign",
+      "Activations",
+      "Brand Deck"
+    ],
+    "tags": [
+      "Campaign",
+      "Activations",
+      "Brand Deck"
+    ],
+    "year": "2026",
+    "year_label": "2026",
+    "cover_image": "/assets/portfolio/missguided-cover.webp",
+    "image_alt": "Missguided — project cover",
+    "description": "A collection of work produced for Missguided Beauty through my role at Perscent.",
+    "project_url": "/works/missguided",
+    "challenge": "",
+    "deliverables": [],
+    "content": {
+      "media": [
+        {
+          "id": "missguided-media-1",
+          "type": "image",
+          "url": "/assets/portfolio/missguided-01.webp",
+          "alt": "Missguided — project artwork 1",
+          "width": "normal"
+        },
+        {
+          "id": "missguided-media-2",
+          "type": "image",
+          "url": "/assets/portfolio/missguided-02.webp",
+          "alt": "Missguided — project artwork 2",
+          "width": "normal"
+        },
+        {
+          "id": "missguided-media-3",
+          "type": "image",
+          "url": "/assets/portfolio/missguided-03.webp",
+          "alt": "Missguided — project artwork 3",
+          "width": "wide"
+        },
+        {
+          "id": "missguided-media-4",
+          "type": "image",
+          "url": "/assets/portfolio/missguided-04.webp",
+          "alt": "Missguided — project artwork 4",
+          "width": "normal"
+        },
+        {
+          "id": "missguided-media-5",
+          "type": "image",
+          "url": "/assets/portfolio/missguided-05.webp",
+          "alt": "Missguided — project artwork 5",
+          "width": "normal"
+        },
+        {
+          "id": "missguided-media-6",
+          "type": "image",
+          "url": "/assets/portfolio/missguided-06.webp",
+          "alt": "Missguided — project artwork 6",
+          "width": "normal"
+        }
+      ],
+      "sections": []
+    },
+    "sort_order": 4,
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "barbour",
+    "title": "Barbour Fragrances",
+    "slug": "barbour",
+    "subtitle": null,
+    "summary": "A collection of work produced for Barbour through my role at PerScent",
+    "category": "Packaging / Campaign",
+    "categories": [
+      "Packaging",
+      "Campaign"
+    ],
+    "tags": [
+      "Packaging",
+      "Campaign"
+    ],
+    "year": "2026",
+    "year_label": "2026",
+    "cover_image": "/assets/portfolio/barbour-cover.webp",
+    "image_alt": "Barbour Fragrances — project cover",
+    "description": "A collection of work produced for Barbour through my role at PerScent",
+    "project_url": "/works/barbour",
+    "challenge": "",
+    "deliverables": [],
+    "content": {
+      "media": [
+        {
+          "id": "barbour-media-1",
+          "type": "image",
+          "url": "/assets/portfolio/barbour-01.webp",
+          "alt": "Barbour Fragrances — project artwork 1",
+          "width": "normal"
+        },
+        {
+          "id": "barbour-media-2",
+          "type": "image",
+          "url": "/assets/portfolio/barbour-02.webp",
+          "alt": "Barbour Fragrances — project artwork 2",
+          "width": "wide"
+        },
+        {
+          "id": "barbour-media-3",
+          "type": "image",
+          "url": "/assets/portfolio/barbour-03.webp",
+          "alt": "Barbour Fragrances — project artwork 3",
+          "width": "normal"
+        },
+        {
+          "id": "barbour-media-4",
+          "type": "image",
+          "url": "/assets/portfolio/barbour-04.webp",
+          "alt": "Barbour Fragrances — project artwork 4",
+          "width": "normal"
+        },
+        {
+          "id": "barbour-media-5",
+          "type": "image",
+          "url": "/assets/portfolio/barbour-05.webp",
+          "alt": "Barbour Fragrances — project artwork 5",
+          "width": "normal"
+        }
+      ],
+      "sections": [
+        {
+          "id": "barbour-story",
+          "heading": "",
+          "body": "My work for Barbour includes campaign generation, brand activation, product launches and packaging design."
+        }
+      ]
+    },
+    "sort_order": 5,
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "tfs",
+    "title": "Campaign | TFS",
+    "slug": "tfs",
+    "subtitle": null,
+    "summary": "Various assets for national fragrance retailer, The Fragrance Shop",
+    "category": "Editorial / Campaign / Motion",
+    "categories": [
+      "Editorial",
+      "Campaign",
+      "Motion"
+    ],
+    "tags": [
+      "Editorial",
+      "Campaign",
+      "Motion"
+    ],
+    "year": "2025-26",
+    "year_label": "2025-26",
+    "cover_image": "/assets/portfolio/tfs-cover.webp",
+    "image_alt": "Campaign | TFS — project cover",
+    "description": "Various assets for national fragrance retailer, The Fragrance Shop",
+    "project_url": "/works/tfs",
+    "challenge": "",
+    "deliverables": [],
+    "content": {
+      "media": [
+        {
+          "id": "tfs-media-1",
+          "type": "image",
+          "url": "/assets/portfolio/tfs-01.webp",
+          "alt": "Campaign | TFS — project artwork 1",
+          "width": "normal"
+        },
+        {
+          "id": "tfs-media-2",
+          "type": "image",
+          "url": "/assets/portfolio/tfs-02.webp",
+          "alt": "Campaign | TFS — project artwork 2",
+          "width": "normal"
+        },
+        {
+          "id": "tfs-media-3",
+          "type": "image",
+          "url": "/assets/portfolio/tfs-03.webp",
+          "alt": "Campaign | TFS — project artwork 3",
+          "width": "wide"
+        },
+        {
+          "id": "tfs-media-4",
+          "type": "image",
+          "url": "/assets/portfolio/tfs-04.webp",
+          "alt": "Campaign | TFS — project artwork 4",
+          "width": "normal"
+        },
+        {
+          "id": "tfs-media-5",
+          "type": "image",
+          "url": "/assets/portfolio/tfs-05.webp",
+          "alt": "Campaign | TFS — project artwork 5",
+          "width": "normal"
+        }
+      ],
+      "sections": [
+        {
+          "id": "tfs-story",
+          "heading": "",
+          "body": "At The Fragrance Shop, I led the design and formatting of two seasonal magazines, each with 100,000 copies printed and distributed nationwide."
+        }
+      ]
+    },
+    "sort_order": 6,
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "runriot",
+    "title": "Run Riot",
+    "slug": "runriot",
+    "subtitle": null,
+    "summary": "Showcasing the individuality of MSOA design graduates. Run Riot is the degree show concept I developed in my final year of university.",
+    "category": "Brand Identity / Motion / UX",
+    "categories": [
+      "Brand Identity",
+      "Motion",
+      "UX"
+    ],
+    "tags": [
+      "Brand Identity",
+      "Motion",
+      "UX"
+    ],
+    "year": "2025",
+    "year_label": "2025",
+    "cover_image": "/assets/portfolio/runriot-cover.webp",
+    "image_alt": "Run Riot — project cover",
+    "description": "Showcasing the individuality of MSOA design graduates. Run Riot is the degree show concept I developed in my final year of university.",
+    "project_url": "/works/runriot",
+    "challenge": "Build an visual language that speaks for all design students.",
+    "deliverables": [
+      "Identity",
+      "Web",
+      "Motion",
+      "Posters"
+    ],
+    "content": {
+      "media": [
+        {
+          "id": "runriot-media-1",
+          "type": "image",
+          "url": "/assets/portfolio/runriot-01.webp",
+          "alt": "Run Riot — project artwork 1",
+          "width": "normal"
+        },
+        {
+          "id": "runriot-media-2",
+          "type": "image",
+          "url": "/assets/portfolio/runriot-02.webp",
+          "alt": "Run Riot — project artwork 2",
+          "width": "normal"
+        }
+      ],
+      "sections": []
+    },
+    "sort_order": 7,
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "framer",
+    "title": "Web Design",
+    "slug": "framer",
+    "subtitle": null,
+    "summary": "A range of themes I made for the Framer Marketplace",
+    "category": "Web",
+    "categories": [
+      "Web"
+    ],
+    "tags": [
+      "Web"
+    ],
+    "year": "",
+    "year_label": "",
+    "cover_image": "/assets/portfolio/framer-cover.webp",
+    "image_alt": "Web Design — project cover",
+    "description": "A range of themes I made for the Framer Marketplace",
+    "project_url": "/works/framer",
+    "challenge": "",
+    "deliverables": [],
+    "content": {
+      "media": [
+        {
+          "id": "framer-media-1",
+          "type": "image",
+          "url": "/assets/portfolio/framer-01.webp",
+          "alt": "Web Design — project artwork 1",
+          "width": "normal"
+        },
+        {
+          "id": "framer-media-2",
+          "type": "image",
+          "url": "/assets/portfolio/framer-02.webp",
+          "alt": "Web Design — project artwork 2",
+          "width": "normal"
+        },
+        {
+          "id": "framer-media-3",
+          "type": "image",
+          "url": "/assets/portfolio/framer-03.webp",
+          "alt": "Web Design — project artwork 3",
+          "width": "wide"
+        },
+        {
+          "id": "framer-media-4",
+          "type": "image",
+          "url": "/assets/portfolio/framer-04.webp",
+          "alt": "Web Design — project artwork 4",
+          "width": "normal"
+        }
+      ],
+      "sections": []
+    },
+    "sort_order": 8,
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "mon",
+    "title": "Museum of Nostalgia",
+    "slug": "mon",
+    "subtitle": null,
+    "summary": "Celebrating 150 years of British culture through the eyes of the phenomenon that is nostalgia",
+    "category": "Identity",
+    "categories": [
+      "Identity"
+    ],
+    "tags": [
+      "Identity"
+    ],
+    "year": "2023",
+    "year_label": "2023",
+    "cover_image": "/assets/portfolio/mon-cover.webp",
+    "image_alt": "Museum of Nostalgia — project cover",
+    "description": "Celebrating 150 years of British culture through the eyes of the phenomenon that is nostalgia",
+    "project_url": "/works/mon",
+    "challenge": "",
+    "deliverables": [],
+    "content": {
+      "media": [
+        {
+          "id": "mon-media-1",
+          "type": "image",
+          "url": "/assets/portfolio/mon-01.webp",
+          "alt": "Museum of Nostalgia — project artwork 1",
+          "width": "normal"
+        },
+        {
+          "id": "mon-media-2",
+          "type": "image",
+          "url": "/assets/portfolio/mon-02.webp",
+          "alt": "Museum of Nostalgia — project artwork 2",
+          "width": "normal"
+        },
+        {
+          "id": "mon-media-3",
+          "type": "image",
+          "url": "/assets/portfolio/mon-03.webp",
+          "alt": "Museum of Nostalgia — project artwork 3",
+          "width": "wide"
+        },
+        {
+          "id": "mon-media-4",
+          "type": "image",
+          "url": "/assets/portfolio/mon-04.webp",
+          "alt": "Museum of Nostalgia — project artwork 4",
+          "width": "normal"
+        }
+      ],
+      "sections": []
+    },
+    "sort_order": 9,
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "myscript",
+    "title": "myScript",
+    "slug": "myscript",
+    "subtitle": null,
+    "summary": "Hassle-free online prescriptions",
+    "category": "Web / UX",
+    "categories": [
+      "Web",
+      "UX"
+    ],
+    "tags": [
+      "Web",
+      "UX"
+    ],
+    "year": "2025",
+    "year_label": "2025",
+    "cover_image": "/assets/portfolio/myscript-cover.webp",
+    "image_alt": "myScript — project cover",
+    "description": "Hassle-free online prescriptions",
+    "project_url": "/works/myscript",
+    "challenge": "",
+    "deliverables": [],
+    "content": {
+      "media": [
+        {
+          "id": "myscript-media-1",
+          "type": "image",
+          "url": "/assets/portfolio/myscript-01.webp",
+          "alt": "myScript — project artwork 1",
+          "width": "normal"
+        },
+        {
+          "id": "myscript-media-2",
+          "type": "image",
+          "url": "/assets/portfolio/myscript-02.webp",
+          "alt": "myScript — project artwork 2",
+          "width": "normal"
+        }
+      ],
+      "sections": []
+    },
+    "sort_order": 10,
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "kitchen-sink",
+    "title": "Kitchen Sink Film Festival",
+    "slug": "kitchen-sink",
+    "subtitle": null,
+    "summary": "Celebrating the grit of British cinema, in collaboration with MUBI",
+    "category": "Brand Identity / UX / Print",
+    "categories": [
+      "Brand Identity",
+      "UX",
+      "Print"
+    ],
+    "tags": [
+      "Brand Identity",
+      "UX",
+      "Print"
+    ],
+    "year": "2023",
+    "year_label": "2023",
+    "cover_image": "/assets/portfolio/kitchen-sink-cover.webp",
+    "image_alt": "Kitchen Sink Film Festival — project cover",
+    "description": "Celebrating the grit of British cinema, in collaboration with MUBI",
+    "project_url": "/works/kitchen-sink",
+    "challenge": "Create an interactive, community centred identity that delves into the stark realism of gritty British cinema. Offering a platform to learn and discuss themes from the films.",
+    "deliverables": [
+      "Identity",
+      "Website",
+      "Posters",
+      "Motion",
+      "Wayfinding"
+    ],
+    "content": {
+      "media": [
+        {
+          "id": "kitchen-sink-media-1",
+          "type": "image",
+          "url": "/assets/portfolio/kitchen-sink-01.webp",
+          "alt": "Kitchen Sink Film Festival — project artwork 1",
+          "width": "normal"
+        },
+        {
+          "id": "kitchen-sink-media-2",
+          "type": "image",
+          "url": "/assets/portfolio/kitchen-sink-02.webp",
+          "alt": "Kitchen Sink Film Festival — project artwork 2",
+          "width": "normal"
+        },
+        {
+          "id": "kitchen-sink-media-3",
+          "type": "image",
+          "url": "/assets/portfolio/kitchen-sink-03.webp",
+          "alt": "Kitchen Sink Film Festival — project artwork 3",
+          "width": "wide"
+        },
+        {
+          "id": "kitchen-sink-media-4",
+          "type": "image",
+          "url": "/assets/portfolio/kitchen-sink-04.webp",
+          "alt": "Kitchen Sink Film Festival — project artwork 4",
+          "width": "normal"
+        }
+      ],
+      "sections": []
+    },
+    "sort_order": 11,
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "barkandbloom",
+    "title": "Bark & Bloom",
+    "slug": "barkandbloom",
+    "subtitle": null,
+    "summary": "Premium dog groomers based in Melbourne.",
+    "category": "Brand Identity / Signage",
+    "categories": [
+      "Brand Identity",
+      "Signage"
+    ],
+    "tags": [
+      "Brand Identity",
+      "Signage"
+    ],
+    "year": "",
+    "year_label": "",
+    "cover_image": "/assets/portfolio/barkandbloom-cover.webp",
+    "image_alt": "Bark & Bloom — project cover",
+    "description": "Premium dog groomers based in Melbourne.",
+    "project_url": "/works/barkandbloom",
+    "challenge": "",
+    "deliverables": [],
+    "content": {
+      "media": [
+        {
+          "id": "barkandbloom-media-1",
+          "type": "image",
+          "url": "/assets/portfolio/barkandbloom-01.webp",
+          "alt": "Bark & Bloom — project artwork 1",
+          "width": "normal"
+        },
+        {
+          "id": "barkandbloom-media-2",
+          "type": "image",
+          "url": "/assets/portfolio/barkandbloom-02.webp",
+          "alt": "Bark & Bloom — project artwork 2",
+          "width": "normal"
+        }
+      ],
+      "sections": []
+    },
+    "sort_order": 12,
+    "is_featured": false,
+    "is_published": true
+  }
+]

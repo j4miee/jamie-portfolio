@@ -3,7 +3,6 @@ import type { Data } from "@puckeditor/core";
 export const starterProjectLayout:Data={
  content:[
   {type:"ProjectHero",props:{id:"project-hero",showMeta:true,titleScale:"display",imageFit:"cover"}},
-  {type:"ProjectOverview",props:{id:"project-overview",heading:"PROJECT OVERVIEW",showFacts:true}},
   {type:"ProjectChallenge",props:{id:"project-challenge",heading:"THE CHALLENGE",showDeliverables:true}},
   {type:"ProjectStory",props:{id:"project-story",showMedia:true}},
   {type:"ProjectGallery",props:{id:"project-gallery",heading:"PROJECT MEDIA",columns:"two"}},

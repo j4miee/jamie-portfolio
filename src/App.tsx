@@ -1,8 +1,6 @@
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Works from "./pages/Works";
+import Privacy from "./pages/Privacy";
 import Admin from "./pages/Admin";
 import DynamicPage from "./pages/DynamicPage";
 import ProjectDetail from "./pages/ProjectDetail";
@@ -65,11 +63,13 @@ function SiteShell(){
     <SiteNavigation onBack={()=>home?document.getElementById("selected-work")?.scrollIntoView({behavior:"smooth"}):navigate(-1)}/>
     <main>
       <Routes>
-        <Route path="/" element={<PublishedPage slug="home" fallback={<Home/>}/>}/>
-        <Route path="/about" element={<PublishedPage slug="about" fallback={<About/>}/>}/>
+        <Route path="/" element={<PublishedPage slug="home"/>}/>
+        <Route path="/about" element={<PublishedPage slug="about"/>}/>
         <Route path="/works/:slug" element={<ProjectDetail/>}/>
-        <Route path="/works" element={<PublishedPage slug="works" fallback={<Works/>}/>}/>
-        <Route path="/works/*" element={<PublishedPage slug="works" fallback={<Works/>}/>}/>
+        <Route path="/privacy-policy" element={<Privacy/>}/>
+        <Route path="/nav" element={<PublishedPage slug="works"/>}/>
+        <Route path="/works" element={<PublishedPage slug="works"/>}/>
+        <Route path="/works/*" element={<PublishedPage slug="works"/>}/>
         <Route path="/:slug" element={<DynamicPage/>}/>
         <Route path="*" element={<DynamicPage/>}/>
       </Routes>

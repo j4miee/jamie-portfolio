@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Puck } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import { supabase } from "../lib/supabase";
-import { portfolioConfig, starterLayouts, EditorViewportContext } from "../editor/config";
+import { portfolioConfig, starterLayouts, EditorViewportContext, hydratePortfolioLayout } from "../editor/config";
+import { originalProjects } from "../content/portfolio";
 import { ProjectPageContext, type ProjectPageData } from "../editor/ProjectPageBlocks";
 import { starterProjectLayout, mergeProjectLayout, projectLayoutOverrides } from "../editor/projectLayout";
 
@@ -42,8 +43,8 @@ const hydrateLayout=(layout:Data,slug:string):Data=>{
  if(slug==="home"&&!content.some((item:any)=>item.type==="SkillsMarquee")){const heroIndex=content.findIndex((item:any)=>item.type==="Hero");content.splice(heroIndex>=0?heroIndex+1:0,0,{type:"SkillsMarquee",props:{id:"home-skills-marquee"}});}
  const navigation={type:"Navigation",props:{id:"site-navigation",editorPreview:true,previewPath:slug==="home"?"/":"/"+slug}};
  if(!content.some((item:any)=>item.type==="Navigation"))content.unshift(navigation);
- else content[0]={...content[0],props:{...content[0].props,editorPreview:true,previewPath:slug==="home"?"/":"/"+slug}};
- return {...layout,content} as Data;
+ else {const index=content.findIndex((item:any)=>item.type==="Navigation");content[index]={...content[index],props:{...content[index].props,editorPreview:true,previewPath:slug==="home"?"/":"/"+slug}};}
+ return hydratePortfolioLayout({...layout,content} as Data);
 };
 const presets=[
  {label:"Intro set",items:["Hero","Statement"]},
@@ -51,15 +52,16 @@ const presets=[
  {label:"Experience set",items:["Statement","ExperienceList"]},
  {label:"Contact set",items:["Contact"]},
 ];
-const quickAdd=["Container","Stack","Columns","GridLayout","Heading","Paragraph","Link","Media","Hero","Statement","TextBlock","ImageBlock","ProjectGrid","ExperienceList","SkillsMarquee","Spacer","Divider","CustomEmbed","Button","Contact"];
+const quickAdd=["OriginalHero","OriginalProfile","OriginalWorksIndex","OriginalBanner","OriginalWorkLink","OriginalContact","Container","Stack","Columns","GridLayout","Heading","Paragraph","Link","Media","Hero","Statement","TextBlock","ImageBlock","ProjectGrid","ExperienceList","SkillsMarquee","Spacer","Divider","CustomEmbed","Button","Contact"];
 const labels:Record<string,string>={Navigation:"Site navigation",Container:"Container",Stack:"Stack",Columns:"Columns",GridLayout:"Grid",Heading:"Heading",Paragraph:"Paragraph",Link:"Link",Media:"Media",Hero:"Hero",Statement:"Statement",TextBlock:"Text",ImageBlock:"Image",ProjectFeature:"Featured project",ProjectGrid:"Project collection",ExperienceList:"Experience",SkillsMarquee:"Skills marquee",Spacer:"Spacing",Divider:"Divider",CustomEmbed:"Custom code",Button:"Button",Contact:"Contact"};
 
 export default function VisualEditor(){
  const [page,setPage]=useState<PageSlug>("home");
  const [pages,setPages]=useState<PageOption[]>(defaultPages);
- const [projectRecords,setProjectRecords]=useState<ProjectPageData[]>([]);
+ const [projectRecords,setProjectRecords]=useState<ProjectPageData[]>(supabase?[]:originalProjects);
  const [editorViewportWidth,setEditorViewportWidth]=useState(1440);
- const [data,setData]=useState<Data>(starterLayouts.home as Data);
+ const [data,setData]=useState<Data>(starterLayouts.home);
+ const [editorRevision,setEditorRevision]=useState(0);
  const [loading,setLoading]=useState(true);
  const [status,setStatus]=useState("Loading page layout…");
  const [lastSaved,setLastSaved]=useState<string|null>(null);
@@ -170,7 +172,7 @@ export default function VisualEditor(){
    <a className="editor-brand" href="/" aria-label="Return to website">JG<span>/</span><small>STUDIO</small></a>
    <div className="editor-breadcrumb"><span>WEBSITE</span><i>/</i><strong>{pageLabel}</strong></div>
    <div className="editor-status"><span className={status.startsWith("Unsaved")?"status-dot unsaved":"status-dot"}/>{status}</div>
-   <div className="editor-actions"><a className="editor-exit" href="/admin">EXIT</a><button className="editor-save" onClick={()=>void saveDraft(data)} disabled={loading}>Save draft</button><button className="editor-publish" onClick={()=>void savePublished(data)} disabled={loading}>Publish ↗</button></div>
+   <div className="editor-actions">{!isProjectPage&&page in starterLayouts&&<button className="editor-save" disabled={loading} onClick={()=>{if(window.confirm("Load the migrated original-site layout into the editor? This replaces the current unsaved canvas only. Save draft or Publish when ready.")){setData(hydrateLayout(layoutFor(page),page));setEditorRevision(r=>r+1);setStatus("Unsaved · original site layout loaded");}}}>Load original layout</button>}<a className="editor-exit" href="/admin">EXIT</a><button className="editor-save" onClick={()=>void saveDraft(data)} disabled={loading}>Save draft</button><button className="editor-publish" onClick={()=>void savePublished(data)} disabled={loading}>Publish ↗</button></div>
   </header>
   <div className="editor-shell">
    <aside className="editor-sidebar">
@@ -210,7 +212,7 @@ export default function VisualEditor(){
    </aside>
    <main className="editor-canvas-area">
     <div className="editor-canvas-toolbar"><div><span className="canvas-live-dot"/><strong>{pageLabel}</strong><small>/{page==="home"?"":page}</small></div><span>CANVAS PREVIEW</span><div className="canvas-toolbar-right"><span>{lastSaved?"PUBLISHED "+new Date(lastSaved).toLocaleDateString():"NOT PUBLISHED"}</span></div></div>
-    <div className="editor-workspace">{loading?<div className="editor-loading">Preparing {pageLabel.toLowerCase()}…</div>:<EditorViewportContext.Provider value={editorViewportWidth}><ProjectPageContext.Provider value={isProjectPage?previewProject:null}><Puck key={page} height="100%" config={portfolioConfig} data={data} onChange={onChange} onPublish={savePublished} onAction={(_action:any,appState:any)=>setEditorViewportWidth(Number(appState?.ui?.viewports?.current?.width)||1440)} headerTitle={pageLabel} headerPath={page==="home"?"/":isProjectPage?"/works/"+(previewProject?.slug||"project"): "/"+page} viewports={[{width:1440,label:"Desktop",icon:"Monitor"},{width:1024,label:"Tablet",icon:"Tablet"},{width:390,label:"Mobile",icon:"Smartphone"}]}/></ProjectPageContext.Provider></EditorViewportContext.Provider>}</div>
+    <div className="editor-workspace">{loading?<div className="editor-loading">Preparing {pageLabel.toLowerCase()}…</div>:<EditorViewportContext.Provider value={editorViewportWidth}><ProjectPageContext.Provider value={isProjectPage?previewProject:null}><Puck key={page+":"+editorRevision} height="100%" config={portfolioConfig} data={data} onChange={onChange} onPublish={savePublished} onAction={(_action:any,appState:any)=>setEditorViewportWidth(Number(appState?.ui?.viewports?.current?.width)||1440)} headerTitle={pageLabel} headerPath={page==="home"?"/":isProjectPage?"/works/"+(previewProject?.slug||"project"): "/"+page} viewports={[{width:1440,label:"Desktop",icon:"Monitor"},{width:1024,label:"Tablet",icon:"Tablet"},{width:390,label:"Mobile",icon:"Smartphone"}]}/></ProjectPageContext.Provider></EditorViewportContext.Provider>}</div>
    </main>
   </div>
   <div className="editor-footnote">SAVE DRAFT BEFORE LEAVING · {lastSaved?"LAST PUBLISHED "+new Date(lastSaved).toLocaleDateString():"NOT YET PUBLISHED"}</div>
