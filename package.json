@@ -10,12 +10,15 @@
     "typecheck": "tsc -b --pretty"
   },
   "dependencies": {
+    "@fontsource-variable/kode-mono": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.2",
+    "@fontsource-variable/syne": "^6.0.1",
+    "@puckeditor/core": "^0.24.2",
     "@supabase/supabase-js": "^2.57.0",
     "lucide-react": "^0.468.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-router-dom": "^7.9.0",
-    "@puckeditor/core": "^0.24.2"
+    "react-router-dom": "^7.9.0"
   },
   "devDependencies": {
     "@types/react": "^19.1.0",

@@ -1,23 +1,20 @@
 import { useEffect, useState } from "react";
-import type { ReactNode } from "react";
 import { Render } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
-import { portfolioConfig } from "../editor/config";
+import { portfolioConfig, starterLayouts, hydratePortfolioLayout } from "../editor/config";
 import { supabase } from "../lib/supabase";
+import Footer from "./Footer";
 
-export default function PublishedPage({slug,fallback}:{slug:string;fallback:ReactNode}){
-  const [data,setData]=useState<Data|null>(null);
+export default function PublishedPage({slug}:{slug:keyof typeof starterLayouts}){
+  const [published,setPublished]=useState<{slug:string;data:Data}|null>(null);
   useEffect(()=>{
     let alive=true;
-    setData(null);
-    if(!supabase)return;
-    void supabase.from("page_layouts").select("published_data").eq("slug",slug).maybeSingle().then(({data:row})=>{
-      if(alive&&row?.published_data){
-        const published=row.published_data as Data;
-        setData({...published,content:(published.content||[]).filter((item:any)=>item.type!=="Navigation")} as Data);
-      }
+    if(supabase)void supabase.from("page_layouts").select("published_data").eq("slug",slug).maybeSingle().then(({data:row})=>{
+      if(alive)setPublished(row?.published_data?{slug,data:row.published_data as Data}:null);
     });
     return()=>{alive=false;};
   },[slug]);
-  return data?<Render config={portfolioConfig} data={data}/>:<>{fallback}</>;
+  const layout=published?.slug===slug?published.data:starterLayouts[slug];
+  const data=hydratePortfolioLayout({...layout,content:(layout.content||[]).filter(item=>item.type!=="Navigation")});
+  return <><Render config={portfolioConfig} data={data}/><Footer/></>;
 }

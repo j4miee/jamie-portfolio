@@ -9,16 +9,17 @@ export type ProjectPageData = {
 export const ProjectPageContext = createContext<ProjectPageData|null>(null);
 export const useProjectPage = () => useContext(ProjectPageContext);
 
-const intro=(p:ProjectPageData)=>p.summary||p.description||`${p.title} is a ${(p.category||"design").toLowerCase()} project from ${p.year_label||p.year}.`;
+const intro=(p:ProjectPageData)=>p.summary||p.description||p.category||"";
 const tags=(p:ProjectPageData)=>(p.tags?.length?p.tags:(p.categories?.length?p.categories:p.category.split("/").map(x=>x.trim()))).filter(Boolean);
-const media=(p:ProjectPageData)=>Array.isArray(p.content?.media)?p.content.media:[];
+const media=(p:ProjectPageData)=>Array.isArray(p.content)?p.content.map((m:any,i:number)=>({id:String(i),type:"image",url:typeof m==="string"?m:m.url||m.src||m.image,alt:m.alt,caption:m.caption,width:m.size==="wide"?"wide":m.width})).filter(m=>m.url):Array.isArray(p.content?.media)?p.content.media:[];
 const sections=(p:ProjectPageData)=>Array.isArray(p.content?.sections)?p.content.sections:[];
 
 export function ProjectHeroBlock({showMeta=true,titleScale="display",imageFit="cover"}:{showMeta?:boolean;titleScale?:string;imageFit?:string}){
  const p=useProjectPage();if(!p)return <div className="project-template-placeholder">PROJECT HERO · SELECT A PROJECT TO PREVIEW</div>;
+ const TitleTag = (["h1","h2","h3","h4"].includes(p.content?.titleTag)?p.content.titleTag:"h1") as "h1"|"h2"|"h3"|"h4";
  return <header className={`project-editorial-head project-template-hero title-${titleScale}`}>
   {showMeta&&<div className="project-meta-line"><span>/ SELECTED WORKS</span><span>{p.year_label||p.year}</span></div>}
-  <h1>{p.title}</h1><div className="project-deck-row"><p>{intro(p)}</p><div className="project-taxonomy"><span>{p.year_label||p.year}</span><span>{tags(p).join(" / ")}</span></div></div>
+  <TitleTag className={p.content?.titleStyle||""}>{p.title}</TitleTag><div className="project-deck-row"><p>{intro(p)}</p><div className="project-taxonomy"><span>{p.year_label||p.year}</span><span>{tags(p).join(" / ")}</span></div></div>
   {p.cover_image&&<figure className="project-editorial-hero project-template-cover"><img src={p.cover_image} alt={p.image_alt||p.title} style={{objectFit:imageFit as any}}/></figure>}
  </header>;
 }
@@ -33,7 +34,7 @@ export function ProjectChallengeBlock({heading="THE CHALLENGE",showDeliverables=
 export function ProjectStoryBlock({showMedia=true}:{showMedia?:boolean}){
  const p=useProjectPage();if(!p)return <div className="project-template-placeholder">PROJECT STORY SECTIONS</div>;
  const items=sections(p);const assets=media(p);
- return <div className="project-content-sections">{items.map((s:any,i:number)=>{const asset=assets.find((m:any)=>m.id===s.mediaId);return <section className="project-content-section" key={s.id||i}><div className="project-overview-label">/ SECTION {String(i+1).padStart(2,"0")}</div><div><h2>{s.heading}</h2>{s.body&&<p>{s.body}</p>}{showMedia&&asset&&(asset.type==="video"?<video className="project-story-media" src={asset.url} controls playsInline/>:<figure className="project-story-media"><img src={asset.url} alt={asset.alt||p.title}/>{asset.caption&&<figcaption>{asset.caption}</figcaption>}</figure>)}</div></section>})}</div>;
+ return <div className="project-content-sections">{items.map((s:any,i:number)=>{const asset=assets.find((m:any)=>m.id===s.mediaId);return <section className="project-content-section" key={s.id||i}><div className="project-overview-label">/ SECTION {String(i+1).padStart(2,"0")}</div><div>{s.heading&&<h2>{s.heading}</h2>}{s.body&&<p>{s.body}</p>}{showMedia&&asset&&(asset.type==="video"?<video className="project-story-media" src={asset.url} controls playsInline/>:<figure className="project-story-media"><img src={asset.url} alt={asset.alt||p.title}/>{asset.caption&&<figcaption>{asset.caption}</figcaption>}</figure>)}</div></section>})}</div>;
 }
 export function ProjectGalleryBlock({heading="PROJECT MEDIA",columns="two"}:{heading?:string;columns?:string}){
  const p=useProjectPage();if(!p)return <div className="project-template-placeholder">PROJECT GALLERY</div>;

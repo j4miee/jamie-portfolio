@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 
 type Tokens={blue:string;ink:string;displaySize:string;h1Size:string;h2Size:string;h3Size:string;h4Size:string;bodySize:string;bodyLargeSize:string;lineHeight:string;letterSpacing:string;buttonRadius:string;monoSize:string};
-export const defaultTokens:Tokens={blue:"#101df5",ink:"#111111",displaySize:"13vw",h1Size:"9vw",h2Size:"5.5vw",h3Size:"3.6vw",h4Size:"2.4vw",bodySize:"16px",bodyLargeSize:"2.4vw",lineHeight:"1.5",letterSpacing:"-0.04em",buttonRadius:"0px",monoSize:"10px"};
+export const defaultTokens:Tokens={blue:"#111df4",ink:"#111111",displaySize:"13vw",h1Size:"9vw",h2Size:"5.5vw",h3Size:"3.6vw",h4Size:"2.4vw",bodySize:"16px",bodyLargeSize:"2.4vw",lineHeight:"1.5",letterSpacing:"-0.04em",buttonRadius:"0px",monoSize:"10px"};
 export default function GlobalStyles(){
  const [tokens,setTokens]=useState<Tokens>(defaultTokens);
  useEffect(()=>{

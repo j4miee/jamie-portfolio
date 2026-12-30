@@ -44,3 +44,5 @@ npm install
 npm run dev
 npm run build
 ```
+
+See [Original site migration](docs/original-site-migration.md) for the migrated responsive layouts, case studies, local media and non-destructive CMS rollout.

@@ -82,7 +82,8 @@ export default function ProjectCms({embedded=false}:{embedded?:boolean}){
  const save=async(e:FormEvent)=>{
   e.preventDefault();if(!supabase)return;
   setBusy(true);
-  const payload={...form,tags:asList(Array.isArray(form.tags)?form.tags.join(","):form.tags||""),deliverables:asList(Array.isArray(form.deliverables)?form.deliverables.join(","):form.deliverables||""),content:{...(form.content||{}),media,sections,titleTag:form.titleTag||"h1",titleStyle:form.titleStyle||"type-h1"},updated_at:new Date().toISOString()};
+  const {titleTag,titleStyle,...columns}=form;
+  const payload={...columns,tags:asList(Array.isArray(form.tags)?form.tags.join(","):form.tags||""),deliverables:asList(Array.isArray(form.deliverables)?form.deliverables.join(","):form.deliverables||""),content:{...(form.content||{}),media,sections,titleTag:titleTag||"h1",titleStyle:titleStyle||"type-h1"},updated_at:new Date().toISOString()};
   const q=editing?supabase.from("projects").update(payload).eq("id",editing):supabase.from("projects").insert(payload);
   const {error}=await q;
   if(error){setBusy(false);setMessage(error.message);return;}
