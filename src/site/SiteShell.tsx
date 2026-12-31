@@ -4,18 +4,18 @@ import { Arrow } from "./Icons";
 import { contact, projects } from "./content";
 import FitText from "./FitText";
 import useReveal from "./useReveal";
+import useParallax from "./useParallax";
 
 export function SiteHeader(){
   const {pathname} = useLocation();
   const home = pathname === "/";
   const archive = pathname === "/works" || pathname === "/nav";
   const about = pathname === "/about";
-  const project = pathname.startsWith("/works/");
   return <header className="v2-header">
     <div className="v2-header-edge">
-      {home || project
-        ? <a className="v2-edge-link" href={home ? "#intro" : "#project-artwork"} aria-label={home ? "Jump to introduction" : "Jump to project artwork"}><Arrow direction="down"/></a>
-        : <Link to="/" className="v2-edge-link" aria-label="Return home"><Arrow direction="left"/></Link>}
+      {archive
+        ? <Link to="/" className="v2-edge-link" aria-label="Return home"><Arrow direction="left"/></Link>
+        : <Link to="/works" className="v2-edge-link v2-work-menu-link" aria-label="Open works navigation"><Arrow direction="down"/></Link>}
     </div>
     <div className="v2-header-center">
       <Link className="v2-wordmark" to="/" aria-label="Jamie Gough, home">JAMIE GOUGH</Link>
@@ -32,7 +32,7 @@ export function SiteFooter(){
   const {pathname} = useLocation();
   const showHire = pathname === "/" || pathname === "/about";
   return <footer className="v2-footer" id="contact">
-    {showHire && <div className="v2-frame v2-footer-main">
+    {showHire && <div className="v2-frame v2-footer-main" data-reveal="">
       <a className="v2-footer-title" href={"mailto:" + contact.email}><FitText>HIRE ME</FitText></a>
       <a className="v2-email" href={"mailto:" + contact.email}>{contact.email}</a>
       <div className="v2-footer-links">
@@ -52,6 +52,7 @@ export default function SiteShell(){
   const location = useLocation();
   const prior = useRef(location.pathname);
   const main = useRef<HTMLElement>(null);
+  const shell = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const project = projects.find(p => location.pathname === "/works/" + p.slug);
     const page = project?.title || (location.pathname === "/about" ? "About" : location.pathname === "/works" || location.pathname === "/nav" ? "Works" : location.pathname === "/privacy-policy" ? "Privacy policy" : "");
@@ -66,8 +67,10 @@ export default function SiteShell(){
       return () => cancelAnimationFrame(frame);
     }
   }, [location.pathname,location.hash]);
-  useReveal(main, location.pathname);
-  return <div className={"portfolio-v2" + (location.pathname === "/" ? " is-home" : " is-inner")} id="top">
+  useReveal(shell, location.pathname);
+  useParallax(shell, location.pathname);
+  const archive = location.pathname === "/works" || location.pathname === "/nav";
+  return <div ref={shell} className={"portfolio-v2" + (location.pathname === "/" ? " is-home" : " is-inner") + (archive ? " is-archive" : "")} id="top">
     <a href="#main-content" className="v2-skip">Skip to content</a>
     <div className="v2-grid-lines" aria-hidden="true"><i/><i/></div>
     <SiteHeader/>
