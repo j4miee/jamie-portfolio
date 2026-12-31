@@ -1,48 +1,34 @@
 # Jamie Gough Portfolio
 
-React + Vite portfolio rebuild with a Puck drag-and-drop editor and Supabase CMS.
+A design-led React + Vite portfolio with a single responsive public design system. The existing Supabase CMS and visual-builder data are preserved but not used to render public pages during the redesign.
 
-## Stack
-- React + TypeScript + Vite
-- Puck visual page builder
-- Supabase Postgres, Auth and Storage-ready media URLs
+## Public website
 
-## Routes
-- Public homepage: `/`
-- About: `/about`
-- Works index: `/works`
+- Home: `/`
+- Work index: `/works`
 - Project details: `/works/:slug`
-- CMS-created pages: `/:slug`
-- Admin dashboard: `/admin`
-- Visual page builder: `/admin/editor`
-- CMS collections: `/admin/cms`
+- About: `/about`
+- Privacy: `/privacy-policy`
 
-## CMS collections
-- Pages: create and publish pages, then edit their layouts in the visual builder.
-- Navigation: add, reorder, hide and configure internal or external navigation links.
-- Projects: manage titles, slugs, categories, years, cover image URLs, descriptions, ordering and publication.
-- Experience: manage roles, organisations, dates and ordering.
+The public templates live in `src/site`. Project content and ordering come from `src/content/originalProjects.json`; artwork is in `public/assets/portfolio`. Shared design tokens and responsive styling live in `src/site/site.css`.
 
-The homepage and Works index read the Projects collection. The homepage reads Experience. The header reads Navigation. Puck's Project Collection and Experience Timeline blocks also read from the CMS.
+## Admin and CMS
 
-## Database setup
-Apply all SQL migrations in `supabase/migrations` in filename order. Existing `page_layouts` migration must be applied before the CMS migrations.
+- Site management: `/admin`
+- Archived CMS collections: `/admin/cms`
+- Visual builder: paused during the public design phase. The old `/admin/editor` URL opens the management dashboard instead.
 
-## Environment
-Create `.env` from `.env.example` and set:
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
+Existing database records and editor components remain in the repository. Changes made to archived CMS records **do not** publish to the public design. Previously CMS-created custom routes are not served in this phase.
 
-Never expose a Supabase service-role key in browser code.
-
-## Admin access
-The Supabase Auth user must have app metadata `{ "role": "admin" }`. The database enforces this with row-level security.
+For Supabase Auth, configure `.env` from `.env.example` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Never expose a service-role key. The administrator account must have app metadata `{ "role": "admin" }`. Existing row-level security remains unchanged.
 
 ## Development
+
 ```bash
 npm install
+npm run test:content
 npm run dev
 npm run build
 ```
 
-See [Original site migration](docs/original-site-migration.md) for the migrated responsive layouts, case studies, local media and non-destructive CMS rollout.
+See [Portfolio foundation v2](docs/portfolio-foundation-v2.md) for architecture and the design-first implementation plan. [Original site migration](docs/original-site-migration.md) documents the previous version; its instructions for publishing Puck layouts are not active during this redesign.

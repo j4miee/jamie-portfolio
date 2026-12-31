@@ -54,9 +54,9 @@ export default function CmsManager(){
   setMessage(error?error.message:"Item deleted");if(!error)await load();
  };
  return <main className="cms-manager">
-  <header className="cms-header"><Link to="/admin/editor">VISUAL EDITOR</Link><span>JAMIE GOUGH / ADMIN</span><nav><Link to="/admin/editor">PAGES</Link>　<Link to="/admin/cms">CMS</Link>　<Link to="/admin">DASHBOARD</Link></nav></header>
+  <header className="cms-header"><Link to="/admin">SITE MANAGEMENT</Link><span>JAMIE GOUGH / ADMIN</span><nav><Link to="/admin/cms">CMS</Link>　<Link to="/admin">DASHBOARD</Link></nav></header>
   <section className="cms-content">
-   <div className="cms-title-row"><div><span className="cms-kicker">SITE CONTENT / CMS</span><h1>Content<span>.</span></h1></div><span className="cms-status">{active==="projects"?"Project content, cover images and page media":message}</span></div>
+   <div className="cms-title-row"><div><span className="cms-kicker">EXISTING CMS / NOT CONNECTED TO PUBLIC SITE</span><h1>Content<span>.</span></h1></div><span className="cms-status">{active==="projects"?"Project content, cover images and page media":message}</span></div>
    <div className="cms-tabs"><button className={active==="projects"?"active":""} onClick={()=>setActive("projects")}>Projects</button>{collections.map(item=><button key={item.id} className={active===item.id?"active":""} onClick={()=>setActive(item.id)}>{item.label}<span>{item.id===active?rows.length:""}</span></button>)}</div>
    {active==="projects"?<ProjectCms embedded/>:<div className="cms-layout">
     <section className="cms-list"><div className="cms-list-head"><span>{collection?.label.toUpperCase()}</span><span>{rows.length} ITEMS</span></div>
