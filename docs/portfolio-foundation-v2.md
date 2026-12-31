@@ -34,6 +34,6 @@ This separates design decisions from editor configuration. Once the design is ap
 
 ## Verification / rollback
 
-Run `npm run test:content` and `npm run build`. Review Home, Work, About, and several case studies at desktop and phone widths. Test hover/focus preview, previous/next navigation, the moving discipline strip, reduced motion and the admin route. Confirm no archived CMS layout is rendering on the public site.
+Run `npm run test:content` and `npm run build`. Review Home, Work, About, and several case studies at desktop and phone widths. Test actual pointer clicks and keyboard activation of the homepage wordmark, Works, About, introduction and contact links at desktop and mobile widths (the oversized hero must never intercept header clicks). Test hover/focus preview, previous/next navigation, the moving discipline strip, reduced motion and the admin route. Confirm no archived CMS layout is rendering on the public site.
 
 The deployment workflow is unchanged. The new version can be rolled back by reverting the redesign commit; it does not alter existing database contents.
