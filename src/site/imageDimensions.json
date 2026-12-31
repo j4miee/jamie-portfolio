@@ -1,0 +1,242 @@
+{
+  "/assets/portfolio/barbour-01.webp": {
+    "width": 1800,
+    "height": 994
+  },
+  "/assets/portfolio/barbour-02.webp": {
+    "width": 1800,
+    "height": 1033
+  },
+  "/assets/portfolio/barbour-03.webp": {
+    "width": 1397,
+    "height": 1126
+  },
+  "/assets/portfolio/barbour-04.webp": {
+    "width": 1800,
+    "height": 1763
+  },
+  "/assets/portfolio/barbour-05.webp": {
+    "width": 1794,
+    "height": 877
+  },
+  "/assets/portfolio/barbour-cover.webp": {
+    "width": 1800,
+    "height": 1013
+  },
+  "/assets/portfolio/barkandbloom-01.webp": {
+    "width": 1800,
+    "height": 1350
+  },
+  "/assets/portfolio/barkandbloom-02.webp": {
+    "width": 1575,
+    "height": 1800
+  },
+  "/assets/portfolio/barkandbloom-cover.webp": {
+    "width": 1800,
+    "height": 1350
+  },
+  "/assets/portfolio/being-01.webp": {
+    "width": 840,
+    "height": 1191
+  },
+  "/assets/portfolio/being-02.webp": {
+    "width": 1273,
+    "height": 1800
+  },
+  "/assets/portfolio/being-03.webp": {
+    "width": 1086,
+    "height": 1448
+  },
+  "/assets/portfolio/being-04.webp": {
+    "width": 1800,
+    "height": 1350
+  },
+  "/assets/portfolio/being-cover.webp": {
+    "width": 1800,
+    "height": 1013
+  },
+  "/assets/portfolio/framer-01.webp": {
+    "width": 1800,
+    "height": 1012
+  },
+  "/assets/portfolio/framer-02.webp": {
+    "width": 1800,
+    "height": 1013
+  },
+  "/assets/portfolio/framer-03.webp": {
+    "width": 1800,
+    "height": 1020
+  },
+  "/assets/portfolio/framer-04.webp": {
+    "width": 1800,
+    "height": 1013
+  },
+  "/assets/portfolio/framer-cover.webp": {
+    "width": 1800,
+    "height": 873
+  },
+  "/assets/portfolio/hero-texture.gif": {
+    "width": 1162,
+    "height": 313
+  },
+  "/assets/portfolio/kitchen-sink-01.webp": {
+    "width": 1800,
+    "height": 1200
+  },
+  "/assets/portfolio/kitchen-sink-02.webp": {
+    "width": 1800,
+    "height": 1499
+  },
+  "/assets/portfolio/kitchen-sink-03.webp": {
+    "width": 1800,
+    "height": 1049
+  },
+  "/assets/portfolio/kitchen-sink-04.webp": {
+    "width": 1800,
+    "height": 1350
+  },
+  "/assets/portfolio/kitchen-sink-cover.webp": {
+    "width": 1800,
+    "height": 1201
+  },
+  "/assets/portfolio/missguided-01.webp": {
+    "width": 1800,
+    "height": 1201
+  },
+  "/assets/portfolio/missguided-02.webp": {
+    "width": 1152,
+    "height": 1536
+  },
+  "/assets/portfolio/missguided-03.webp": {
+    "width": 1800,
+    "height": 1169
+  },
+  "/assets/portfolio/missguided-04.webp": {
+    "width": 1800,
+    "height": 1013
+  },
+  "/assets/portfolio/missguided-05.webp": {
+    "width": 1800,
+    "height": 1200
+  },
+  "/assets/portfolio/missguided-06.webp": {
+    "width": 1800,
+    "height": 1044
+  },
+  "/assets/portfolio/missguided-cover.webp": {
+    "width": 1800,
+    "height": 1013
+  },
+  "/assets/portfolio/mon-01.webp": {
+    "width": 1388,
+    "height": 1800
+  },
+  "/assets/portfolio/mon-02.webp": {
+    "width": 1358,
+    "height": 1774
+  },
+  "/assets/portfolio/mon-03.webp": {
+    "width": 1800,
+    "height": 1080
+  },
+  "/assets/portfolio/mon-04.webp": {
+    "width": 1800,
+    "height": 1013
+  },
+  "/assets/portfolio/mon-cover.webp": {
+    "width": 1500,
+    "height": 1000
+  },
+  "/assets/portfolio/myscript-01.webp": {
+    "width": 1800,
+    "height": 1350
+  },
+  "/assets/portfolio/myscript-02.webp": {
+    "width": 1800,
+    "height": 1350
+  },
+  "/assets/portfolio/myscript-cover.webp": {
+    "width": 1800,
+    "height": 1138
+  },
+  "/assets/portfolio/portrait.webp": {
+    "width": 596,
+    "height": 596
+  },
+  "/assets/portfolio/pulp-01.webp": {
+    "width": 1800,
+    "height": 1013
+  },
+  "/assets/portfolio/pulp-02.webp": {
+    "width": 1552,
+    "height": 1509
+  },
+  "/assets/portfolio/pulp-03.webp": {
+    "width": 1800,
+    "height": 1137
+  },
+  "/assets/portfolio/pulp-cover.webp": {
+    "width": 1800,
+    "height": 942
+  },
+  "/assets/portfolio/runriot-01.webp": {
+    "width": 1800,
+    "height": 1259
+  },
+  "/assets/portfolio/runriot-02.webp": {
+    "width": 1800,
+    "height": 1350
+  },
+  "/assets/portfolio/runriot-cover.webp": {
+    "width": 1200,
+    "height": 1800
+  },
+  "/assets/portfolio/tfs-01.webp": {
+    "width": 1012,
+    "height": 1800
+  },
+  "/assets/portfolio/tfs-02.webp": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/assets/portfolio/tfs-03.webp": {
+    "width": 1800,
+    "height": 1066
+  },
+  "/assets/portfolio/tfs-04.webp": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/assets/portfolio/tfs-05.webp": {
+    "width": 1615,
+    "height": 1487
+  },
+  "/assets/portfolio/tfs-cover.webp": {
+    "width": 1800,
+    "height": 1800
+  },
+  "/assets/portfolio/thekirb-01.webp": {
+    "width": 1350,
+    "height": 1800
+  },
+  "/assets/portfolio/thekirb-02.webp": {
+    "width": 1099,
+    "height": 1587
+  },
+  "/assets/portfolio/thekirb-03.webp": {
+    "width": 1800,
+    "height": 1013
+  },
+  "/assets/portfolio/thekirb-04.webp": {
+    "width": 1800,
+    "height": 1110
+  },
+  "/assets/portfolio/thekirb-05.webp": {
+    "width": 1800,
+    "height": 1013
+  },
+  "/assets/portfolio/thekirb-cover.webp": {
+    "width": 1800,
+    "height": 1016
+  }
+}
