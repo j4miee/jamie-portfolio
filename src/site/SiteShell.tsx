@@ -1,69 +1,71 @@
 import { useEffect, useRef } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import { Arrow } from "./Icons";
 import { contact, projects } from "./content";
+import FitText from "./FitText";
 
 export function SiteHeader(){
- const location=useLocation();
- const workActive=location.pathname.startsWith("/works")||location.pathname==="/nav";
- const home=location.pathname==="/";
- return <header className="v2-header">
-   <div className="v2-header-edge">
-     {home?<a className="v2-edge-link" href="#work" aria-label="Jump to selected work"><Arrow direction="down"/></a>:<Link to={location.pathname.startsWith("/works/")?"/works":"/"} className="v2-edge-link" aria-label={location.pathname.startsWith("/works/")?"Return to work index":"Return home"}><Arrow direction="left"/></Link>}
-   </div>
-   <div className="v2-header-center">
-     <Link className="v2-wordmark" to="/" aria-label="Jamie Gough, home">Jamie Gough<span>.</span></Link>
-     <nav className="v2-nav" aria-label="Primary navigation">
-       <Link className={workActive?"is-active":undefined} aria-current={workActive?"page":undefined} to="/works">Work</Link>
-       <NavLink to="/about" className={({isActive})=>isActive?"is-active":undefined}>About</NavLink>
-     </nav>
-     <a className="v2-header-contact" href={"mailto:"+contact.email}>Get in touch <Arrow/></a>
-   </div>
-   <a className="v2-header-edge v2-edge-link" href="#contact" aria-label="Jump to contact"><Arrow direction="down"/></a>
- </header>
+  const {pathname} = useLocation();
+  const home = pathname === "/";
+  const archive = pathname === "/works" || pathname === "/nav";
+  const about = pathname === "/about";
+  const project = pathname.startsWith("/works/");
+  return <header className="v2-header">
+    <div className="v2-header-edge">
+      {home || project
+        ? <a className="v2-edge-link" href={home ? "#intro" : "#project-artwork"} aria-label={home ? "Jump to introduction" : "Jump to project artwork"}><Arrow direction="down"/></a>
+        : <Link to="/" className="v2-edge-link" aria-label="Return home"><Arrow direction="left"/></Link>}
+    </div>
+    <div className="v2-header-center">
+      <Link className="v2-wordmark" to="/" aria-label="Jamie Gough, home">JAMIE GOUGH</Link>
+      <nav className="v2-nav" aria-label="Primary navigation">
+        {!archive && <Link to="/works">works</Link>}
+        {!about && <Link to="/about">about</Link>}
+      </nav>
+    </div>
+    <a className="v2-header-edge v2-edge-link v2-header-contact" href={home || about ? "#contact" : "mailto:" + contact.email} aria-label="Contact Jamie">@</a>
+  </header>;
 }
 
 export function SiteFooter(){
- return <footer className="v2-footer" id="contact">
-   <div className="v2-frame v2-footer-main">
-     <div className="v2-footer-heading">
-       <p className="v2-eyebrow">Get in touch</p>
-       <a className="v2-footer-title" href={"mailto:"+contact.email}>Let's talk<Arrow/></a>
-       <a className="v2-email" href={"mailto:"+contact.email}>{contact.email}</a>
-     </div>
-     <nav className="v2-socials" aria-label="External links">
-       <a href={contact.instagram} target="_blank" rel="noreferrer">Instagram <Arrow/></a>
-       <a href={contact.behance} target="_blank" rel="noreferrer">Behance <Arrow/></a>
-       <a href={contact.cv} target="_blank" rel="noreferrer">CV <Arrow/></a>
-     </nav>
-   </div>
-   <div className="v2-frame v2-footer-bottom">
-     <span>© Jamie Gough</span><Link to="/privacy-policy">Privacy policy</Link><a href="#top">Back to top <Arrow direction="up-right"/></a>
-   </div>
- </footer>;
+  const {pathname} = useLocation();
+  const showHire = pathname === "/" || pathname === "/about";
+  return <footer className="v2-footer" id="contact">
+    {showHire && <div className="v2-frame v2-footer-main">
+      <a className="v2-footer-title" href={"mailto:" + contact.email}><FitText>HIRE ME</FitText></a>
+      <a className="v2-email" href={"mailto:" + contact.email}>{contact.email}</a>
+      <div className="v2-footer-links">
+        <nav aria-label="External links">
+          <a className="v2-pill" href={contact.cv} target="_blank" rel="noreferrer">CV</a>
+          <a className="v2-pill" href={contact.behance} target="_blank" rel="noreferrer">BEHANCE</a>
+        </nav>
+        <span>SITE DESIGNED &amp; BUILT BY ME</span>
+      </div>
+    </div>}
+    <div className="v2-footer-line"><div className="v2-frame">(C) JAMIE GOUGH</div></div>
+    <div className="v2-footer-privacy"><div className="v2-frame"><Link to="/privacy-policy">PRIVACY POLICY</Link></div></div>
+  </footer>;
 }
 
 export default function SiteShell(){
- const location=useLocation();
- const prior=useRef(location.pathname);
- useEffect(()=>{
-   const project=projects.find(p=>location.pathname==="/works/"+p.slug);
-   const page=project?.title||(location.pathname==="/about"?"About":location.pathname==="/works"||location.pathname==="/nav"?"Work":location.pathname==="/privacy-policy"?"Privacy policy":"");
-   document.title=page?page+" — Jamie Gough":"Jamie Gough — Multidisciplinary Designer";
-   const previous=prior.current; prior.current=location.pathname;
-   if(previous!==location.pathname){
+  const location = useLocation();
+  const prior = useRef(location.pathname);
+  useEffect(() => {
+    const project = projects.find(p => location.pathname === "/works/" + p.slug);
+    const page = project?.title || (location.pathname === "/about" ? "About" : location.pathname === "/works" || location.pathname === "/nav" ? "Works" : location.pathname === "/privacy-policy" ? "Privacy policy" : "");
+    document.title = page ? page + " — Jamie Gough" : "Jamie Gough — Multimedia Designer";
+    const previous = prior.current; prior.current = location.pathname;
+    if (previous !== location.pathname) {
       window.scrollTo({top:0,behavior:"instant"});
       document.getElementById("main-content")?.focus({preventScroll:true});
-   }
-   if(location.hash){
-      requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
-   }
- },[location.pathname,location.hash]);
- return <div className="portfolio-v2" id="top">
-   <a href="#main-content" className="v2-skip">Skip to content</a>
-   <div className="v2-grid-lines" aria-hidden="true"><i/><i/></div>
-   <SiteHeader/>
-   <main id="main-content" tabIndex={-1}><Outlet/></main>
-   <SiteFooter/>
- </div>
+    }
+    if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+  }, [location.pathname,location.hash]);
+  return <div className={"portfolio-v2" + (location.pathname === "/" ? " is-home" : " is-inner")} id="top">
+    <a href="#main-content" className="v2-skip">Skip to content</a>
+    <div className="v2-grid-lines" aria-hidden="true"><i/><i/></div>
+    <SiteHeader/>
+    <main id="main-content" tabIndex={-1}><Outlet/></main>
+    <SiteFooter/>
+  </div>;
 }

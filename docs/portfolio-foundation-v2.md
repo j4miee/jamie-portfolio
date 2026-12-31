@@ -4,13 +4,15 @@
 
 The public portfolio now has a single responsive, typography-led design system, built around the original portfolio's blue grid, neutral paper, large Space Grotesk typography and actual project artwork. The former Puck layouts and CMS global style overrides no longer determine public output.
 
-- Home: large typographic entrance, featured Kirb project, six curated project cards and a short practice section.
-- Work: searchable text index, linked case studies, sticky desktop hover/focus preview.
-- Projects: one consistent case-study template, project metadata, editorial text, gallery and next-project navigation.
-- About: portrait, original career history and disciplines.
-- Shared navigation, contact footer, privacy page and responsive layouts.
+The second pass follows Jamie's screenshots of the original Framer site rather than interpreting the aesthetic:
 
-Every migrated project remains accessible in the work index. The homepage is curated instead of trying to show every project at once.
+- Home: full-viewport, two-line JAMIE / animated GOUGH wordmark, short introduction, the featured Kirb image, three-column experience rows, / WORKS statement, ten image-led project tiles, animated skills, outlined All Works link and oversized HIRE ME contact area.
+- Work: oversized text-only, full-width ruled index in the reference order, with an arrow and floating image on desktop hover or keyboard focus. A mobile viewer can select any project without hovering.
+- Projects: full-width ruled title, summary, pipe-separated disciplines and year, previous/next links, wide cover image and artwork galleries. The Missguided sample uses three pairs of square desktop gallery tiles to match the reference; other case studies retain their wide-image flags and editorial sections. On phones every gallery image is presented uncropped.
+- About: original two-column biography/qualification, animated discipline strip, left-aligned portrait and HIRE ME.
+- Near-white background, electric blue one-pixel rules tied to the continuous outer rails, compact left-aligned navigation and responsive mobile layouts.
+
+Every migrated project remains accessible in the work index. The animated surname is the original locally stored GIF, with a live-text reduced-motion fallback; the marquee also stops when reduced motion is requested. The Framer editor overlay is intentionally not part of the public site. The supplied screenshots cover only part of the original portfolio, so unsampled project rows use the same design system.
 
 ## Architecture
 
@@ -26,6 +28,6 @@ This separates design decisions from editor configuration. Once the design is ap
 
 ## Verification / rollback
 
-Run `npm run test:content` and `npm run build`. Review Home, Work, About, and several case studies at desktop and phone widths. Test search, preview, project navigation and the admin route. Confirm no archived CMS layout is rendering on the public site.
+Run `npm run test:content` and `npm run build`. Review Home, Work, About, and several case studies at desktop and phone widths. Test hover/focus preview, previous/next navigation, the moving discipline strip, reduced motion and the admin route. Confirm no archived CMS layout is rendering on the public site.
 
 The deployment workflow is unchanged. The new version can be rolled back by reverting the redesign commit; it does not alter existing database contents.
