@@ -1,5 +1,6 @@
 import manifest from "../content/originalProjects.json";
 import privacy from "../content/privacy.json";
+import dimensions from "./imageDimensions.json";
 import type { PortfolioProject, PortfolioMedia, PortfolioSection } from "../content/portfolio";
 
 // Keep the public design independent of the archived visual-editor records.
@@ -17,6 +18,7 @@ const caseStudyOrder = ["thekirb", "being", "pulp", "framer", "missguided", "bar
 export const caseStudies = [...ordered(caseStudyOrder), ...published.filter(p => !caseStudyOrder.includes(p.slug))];
 export const projectPath = (p: Project) => "/works/" + p.slug;
 export const projectThumbnail = (p: Project) => p.slug === "runriot" ? "/assets/portfolio/runriot-01.webp" : p.cover_image;
+export const imageDimensions = (src: string): {width?: number; height?: number} => (dimensions as Record<string, {width: number; height: number}>)[src] || {};
 export const projectYear = (p: Project) => p.year_label || p.year || "";
 export const mediaFor = (p: Project): Media[] => Array.isArray(p.content?.media) ? p.content.media : [];
 export const storiesFor = (p: Project): Story[] => Array.isArray(p.content?.sections) ? p.content.sections : [];

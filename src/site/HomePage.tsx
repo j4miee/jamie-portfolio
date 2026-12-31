@@ -13,7 +13,7 @@ export default function HomePage() {
           <FitText className="v2-name-first">JAMIE</FitText>
           <span className="v2-name-last">
             <span className="v2-sr-only v2-animated-name-label">GOUGH</span>
-            <img src="/assets/portfolio/hero-texture.gif" width="1162" height="313" alt="" className="v2-name-animation" fetchPriority="high"/>
+            <img src="/assets/portfolio/hero-texture.gif" width="1162" height="313" alt="" decoding="async" className="v2-name-animation" fetchPriority="high"/>
             <FitText className="v2-still-name">GOUGH</FitText>
           </span>
         </h1>

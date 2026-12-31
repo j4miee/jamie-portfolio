@@ -1,8 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { Arrow } from "./Icons";
 import { contact, projects } from "./content";
 import FitText from "./FitText";
+import useReveal from "./useReveal";
 
 export function SiteHeader(){
   const {pathname} = useLocation();
@@ -50,22 +51,27 @@ export function SiteFooter(){
 export default function SiteShell(){
   const location = useLocation();
   const prior = useRef(location.pathname);
-  useEffect(() => {
+  const main = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
     const project = projects.find(p => location.pathname === "/works/" + p.slug);
     const page = project?.title || (location.pathname === "/about" ? "About" : location.pathname === "/works" || location.pathname === "/nav" ? "Works" : location.pathname === "/privacy-policy" ? "Privacy policy" : "");
     document.title = page ? page + " — Jamie Gough" : "Jamie Gough — Multimedia Designer";
     const previous = prior.current; prior.current = location.pathname;
     if (previous !== location.pathname) {
       window.scrollTo({top:0,behavior:"instant"});
-      document.getElementById("main-content")?.focus({preventScroll:true});
+      main.current?.focus({preventScroll:true});
     }
-    if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+    if (location.hash) {
+      const frame = requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+      return () => cancelAnimationFrame(frame);
+    }
   }, [location.pathname,location.hash]);
+  useReveal(main, location.pathname);
   return <div className={"portfolio-v2" + (location.pathname === "/" ? " is-home" : " is-inner")} id="top">
     <a href="#main-content" className="v2-skip">Skip to content</a>
     <div className="v2-grid-lines" aria-hidden="true"><i/><i/></div>
     <SiteHeader/>
-    <main id="main-content" tabIndex={-1}><Outlet/></main>
+    <main ref={main} id="main-content" tabIndex={-1}><div className="v2-route-content" key={location.pathname}><Outlet/></div></main>
     <SiteFooter/>
   </div>;
 }

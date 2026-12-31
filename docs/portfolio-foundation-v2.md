@@ -14,6 +14,12 @@ The second pass follows Jamie's screenshots of the original Framer site rather t
 
 Every migrated project remains accessible in the work index. The animated surname is the original locally stored GIF, with a live-text reduced-motion fallback; the marquee also stops when reduced motion is requested. The Framer editor overlay is intentionally not part of the public site. The supplied screenshots cover only part of the original portfolio, so unsampled project rows use the same design system.
 
+## Motion polish
+
+The hero GIF keeps its native 1162 × 313 ratio on every screen. Its artwork width is unchanged; adjusted vertical spacing allows the unwarped animation to sit against the JAMIE wordmark. The original four-frame asset remains intact. Public navigation, project previews, card hover states and arrow interactions use the same short easing scale. Following a route change scroll position is reset before paint, and project imagery below the fold gets a restrained, one-time intersection reveal. Intrinsic image dimensions are bundled so artwork reserves space while loading.
+
+The discipline marquee measures its own repeated group width to maintain a consistent apparent speed. Both repeated groups fill at least the viewport, and the strip can be paused persistently by clicking, tapping or pressing the keyboard control. Desktop hover pauses temporarily. With reduced motion the hero is static, the marquee becomes a wrapping list and reveals/transitions are disabled.
+
 ## Architecture
 
 `src/site/site.css` defines public tokens and layouts; the public route tree uses native React templates only. `src/site/content.ts` is the typed content entry point and reads the migrated manifest. Local artwork is retained in `public/assets/portfolio`. The public views do not fetch Puck layout JSON, CMS project lists or global styling from Supabase.

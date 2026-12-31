@@ -1,12 +1,12 @@
 import { Link, useParams } from "react-router-dom";
-import { caseStudies, mediaFor, projectPath, projectYear, storiesFor } from "./content";
+import { caseStudies, imageDimensions, mediaFor, projectPath, projectYear, storiesFor } from "./content";
 import type { Media, Project } from "./content";
 import { NotFound } from "./UtilityPages";
 
 function ProjectImage({item,index,title,wide}: {item: Media; index: number; title: string; wide: boolean}) {
-  return <figure className={"v2-gallery-item" + (wide ? " is-wide" : "")}>
+  return <figure data-reveal="" className={"v2-gallery-item" + (wide ? " is-wide" : "")}>
     <div className="v2-gallery-art">
-      {item.type === "video" ? <video controls playsInline preload="metadata" src={item.url}/> : <img src={item.url} alt={item.alt || title + " — artwork " + (index + 1)} loading="lazy" decoding="async"/>}
+      {item.type === "video" ? <video controls playsInline preload="metadata" src={item.url}/> : <img {...imageDimensions(item.url)} src={item.url} alt={item.alt || title + " — artwork " + (index + 1)} loading="lazy" decoding="async"/>}
     </div>
     {item.caption && <figcaption>{item.caption}</figcaption>}
   </figure>;
@@ -32,7 +32,7 @@ export default function ProjectPage() {
       <div className="v2-detail-meta"><div className="v2-frame"><span>{project.category.replaceAll(" / ", " | ")}</span>{projectYear(project) && <span>{projectYear(project)}</span>}</div></div>
       <Neighbours previous={previous} next={next}/>
     </header>
-    <figure className="v2-bleed v2-detail-cover" id="project-artwork"><img src={project.cover_image} alt={project.image_alt || project.title} fetchPriority="high" decoding="async"/></figure>
+    <figure className="v2-bleed v2-detail-cover" id="project-artwork"><img {...imageDimensions(project.cover_image)} src={project.cover_image} alt={project.image_alt || project.title} fetchPriority="high" decoding="async"/></figure>
     {(project.challenge || Boolean(project.deliverables?.length) || stories.length > 0) && <div className="v2-project-story">
       {(project.challenge || Boolean(project.deliverables?.length)) && <section className="v2-story-section"><div className="v2-frame"><h2>Project</h2><div>{project.challenge && <p>{project.challenge}</p>}{Boolean(project.deliverables?.length) && <ul className="v2-deliverables" aria-label="Deliverables">{project.deliverables?.map(d => <li key={d}>{d}</li>)}</ul>}</div></div></section>}
       {stories.map(s => <section className="v2-story-section" key={s.id}><div className="v2-frame"><h2>{s.heading || "Overview"}</h2><p>{s.body}</p></div></section>)}
