@@ -45,9 +45,11 @@ body:has(.portfolio-v2) { margin: 0; background: #fdfdfd; }
 .v2-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .v2-skip { position: absolute; z-index: 30; top: 8px; left: 12px; transform: translateY(-150%); padding: 12px; background: var(--blue); color: white!important; }
 .v2-skip:focus { transform: none; }
-.v2-header { display: grid; grid-template-columns: var(--rail) minmax(0,1fr) var(--rail); min-height: var(--header-height); border-bottom: 1px solid var(--blue); align-items: stretch; font-size: clamp(17px,1.52vw,38px); }
+/* The oversized wordmark's font box extends beyond its visible glyphs.
+   Keep the header above hero content and all decorative motion layers. */
+.v2-header { position: relative; z-index: 10; background: var(--paper); display: grid; grid-template-columns: var(--rail) minmax(0,1fr) var(--rail); min-height: var(--header-height); border-bottom: 1px solid var(--blue); align-items: stretch; font-size: clamp(17px,1.52vw,38px); }
 .is-inner .v2-header { border-top: 1px solid var(--blue); }
-.v2-header-center { display: flex; align-items: center; gap: 1.65vw; padding-inline: 2.05vw; }
+.v2-header-center { display: flex; align-items: stretch; gap: 1.65vw; padding-inline: 2.05vw; }
 .v2-header-edge, .v2-edge-link { display: flex; align-items: center; justify-content: center; }
 .v2-header-edge .v2-edge-link { width: 100%; height: 100%; }
 .v2-edge-link svg { width: .96em; height: .96em; transition: transform var(--motion-medium) var(--ease-out); }
@@ -55,9 +57,9 @@ body:has(.portfolio-v2) { margin: 0; background: #fdfdfd; }
 .v2-edge-link[aria-label="Return home"]:hover svg, .v2-edge-link[aria-label="Return home"]:focus-visible svg { transform: translateX(-3px); }
 .v2-header-contact { transition: background-color var(--motion-fast), color var(--motion-fast); }
 .v2-header-contact:hover, .v2-header-contact:focus-visible { background: var(--blue); color: var(--paper); }
-.v2-wordmark { font-weight: 400; letter-spacing: -.035em; white-space: nowrap; }
-.v2-nav { display: flex; gap: 1.65vw; align-items: center; }
-.v2-nav a { letter-spacing: .005em; white-space: nowrap; }
+.v2-wordmark { display: flex; align-items: center; font-weight: 400; letter-spacing: -.035em; white-space: nowrap; }
+.v2-nav { display: flex; gap: 1.65vw; align-items: stretch; }
+.v2-nav a { display: flex; align-items: center; letter-spacing: .005em; white-space: nowrap; }
 .v2-wordmark, .v2-nav a, .v2-neighbours a {
   background-image: linear-gradient(currentColor,currentColor);
   background-repeat: no-repeat;
@@ -65,13 +67,14 @@ body:has(.portfolio-v2) { margin: 0; background: #fdfdfd; }
   background-size: 0 1px;
   transition: background-size var(--motion-medium) var(--ease-out);
 }
+.v2-wordmark, .v2-nav a { background-position: 0 calc(50% + .65em); }
 .v2-wordmark:hover, .v2-wordmark:focus-visible, .v2-nav a:hover, .v2-nav a:focus-visible, .v2-neighbours a:hover, .v2-neighbours a:focus-visible { background-size: 100% 1px; }
 .v2-header-contact { font-size: 1.02em; }
 
 .v2-fit { position: relative; display: block; width: 100%; white-space: nowrap; }
 .v2-fit > span { display: block; width: max-content; transform: scaleX(var(--text-fit, 1)); transform-origin: left center; }
 .v2-hero { position: relative; min-height: min(calc(100svh - var(--header-height)), 64vw); display: flex; align-items: center; padding: 2.9vw 0 1vw; }
-.v2-hero-wordmark { width: 100%; padding-inline: 6.9vw; min-width: 0; }
+.v2-hero-wordmark { pointer-events: none; width: 100%; padding-inline: 6.9vw; min-width: 0; }
 .v2-hero-name { font-weight: 400; font-size: 29.8vw; letter-spacing: -.045em; line-height: .82; }
 .v2-name-first { width: 98.6%; margin-inline: auto; animation: v2-hero-in 650ms var(--ease-out) backwards; }
 .v2-name-last { display: block; width: 100%; position: relative; margin-top: -.55vw; animation: v2-hero-in 750ms 75ms var(--ease-out) backwards; }
