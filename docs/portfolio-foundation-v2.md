@@ -10,7 +10,7 @@ The second pass follows Jamie's screenshots of the original Framer site rather t
 - Work: oversized text-only, full-width ruled index in the reference order, with an arrow and floating image on desktop hover or keyboard focus. A mobile viewer can select any project without hovering.
 - Projects: full-width ruled title, summary, pipe-separated disciplines and year, previous/next links, wide cover image and artwork galleries. The Missguided sample uses three pairs of square desktop gallery tiles to match the reference; other case studies retain their wide-image flags and editorial sections. On phones every gallery image is presented uncropped.
 - About: original two-column biography/qualification, animated discipline strip, left-aligned portrait and HIRE ME.
-- Near-white background, electric blue one-pixel rules tied to the continuous outer rails, compact left-aligned navigation and responsive mobile layouts.
+- Near-white background, electric blue one-pixel rules tied to the continuous outer rails, compact left-aligned navigation and responsive mobile layouts. The two desktop rails share one position on every page and continue across the header through non-interactive rules. Every desktop page has the same 24px top inset and top border; the mobile layout retains its compact three-part header.
 
 Every migrated project remains accessible in the work index. The animated surname is the original locally stored GIF, with a live-text reduced-motion fallback; the marquee also stops when reduced motion is requested. The Framer editor overlay is intentionally not part of the public site. The supplied screenshots cover only part of the original portfolio, so unsampled project rows use the same design system.
 
