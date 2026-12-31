@@ -27,4 +27,5 @@ for (const slug of ['thekirb', 'being', 'pulp', 'missguided', 'barbour', 'tfs', 
 }
 checkAsset('/assets/portfolio/runriot-01.webp');
 checkAsset('/assets/portfolio/portrait.webp');
+checkAsset('/assets/portfolio/hero-texture.gif');
 console.log('Verified ' + projects.length + ' projects and ' + assets + ' asset references.');

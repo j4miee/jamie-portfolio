@@ -10,7 +10,7 @@ A design-led React + Vite portfolio with a single responsive public design syste
 - About: `/about`
 - Privacy: `/privacy-policy`
 
-The public templates live in `src/site`. Project content and ordering come from `src/content/originalProjects.json`; artwork is in `public/assets/portfolio`. Shared design tokens and responsive styling live in `src/site/site.css`.
+The public templates live in `src/site`. Project content comes from `src/content/originalProjects.json`; the homepage, index and case-study navigation order are defined in `src/site/content.ts`. Artwork is in `public/assets/portfolio`. Shared design tokens and responsive styling live in `src/site/site.css`.
 
 ## Admin and CMS
 
