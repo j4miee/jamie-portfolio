@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
+import type { HTMLAttributes } from "react";
 
 // A live, accessible wordmark with a responsive optical fit, not a flattened screenshot.
-export default function FitText({children, className = ""}: {children: string; className?: string}) {
+export default function FitText({children, className = "", ...props}: HTMLAttributes<HTMLSpanElement> & {children: string}) {
   const outer = useRef<HTMLSpanElement>(null);
   const text = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
@@ -18,5 +19,5 @@ export default function FitText({children, className = ""}: {children: string; c
     void document.fonts.ready.then(fit);
     return () => {disposed = true; observer.disconnect();};
   }, [children]);
-  return <span className={"v2-fit " + className} ref={outer}><span ref={text}>{children}</span></span>;
+  return <span {...props} className={"v2-fit " + className} ref={outer}><span ref={text}>{children}</span></span>;
 }

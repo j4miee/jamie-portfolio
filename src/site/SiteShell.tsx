@@ -1,31 +1,16 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { Arrow } from "./Icons";
 import { contact, projects } from "./content";
 import FitText from "./FitText";
 import useReveal from "./useReveal";
 import useParallax from "./useParallax";
+import { DocumentStyles, LayerTree, NavigationTree } from "../studio/render";
+import type { StoredDocument } from "../studio/storage";
+import { keyFor, seedWorkspace } from "../studio/seed";
 
 export function SiteHeader(){
-  const {pathname} = useLocation();
-  const home = pathname === "/";
-  const archive = pathname === "/works" || pathname === "/nav";
-  const about = pathname === "/about";
-  return <header className="v2-header">
-    <div className="v2-header-edge">
-      {archive
-        ? <Link to="/" className="v2-edge-link" aria-label="Return home"><Arrow direction="left"/></Link>
-        : <Link to="/works" className="v2-edge-link v2-work-menu-link" aria-label="Open works navigation"><Arrow direction="down"/></Link>}
-    </div>
-    <div className="v2-header-center">
-      <Link className="v2-wordmark" to="/" aria-label="Jamie Gough, home">JAMIE GOUGH</Link>
-      <nav className="v2-nav" aria-label="Primary navigation">
-        {!archive && <Link to="/works">works</Link>}
-        {!about && <Link to="/about">about</Link>}
-      </nav>
-    </div>
-    <a className="v2-header-edge v2-edge-link v2-header-contact" href={home || about ? "#contact" : "mailto:" + contact.email} aria-label="Contact Jamie">@</a>
-  </header>;
+  const {pathname}=useLocation();
+  return <NavigationTree layers={seedWorkspace.documents["shared-nav"]} path={pathname}/>;
 }
 
 export function SiteFooter(){
@@ -53,6 +38,14 @@ export default function SiteShell(){
   const prior = useRef(location.pathname);
   const main = useRef<HTMLElement>(null);
   const shell = useRef<HTMLDivElement>(null);
+  const [published,setPublished]=useState<StoredDocument|null>(null);
+  useEffect(()=>{
+    let active=true;
+    if(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY)void import("../studio/storage").then(({readLayout})=>readLayout("published")).then(doc=>{if(active)setPublished(doc);}).catch(()=>{/* Keep the bundled, approved portfolio available. */});
+    return()=>{active=false;};
+  },[]);
+  const key=keyFor(location.pathname);
+  const layout=key&&published?published.workspace:null;
   useLayoutEffect(() => {
     const project = projects.find(p => location.pathname === "/works/" + p.slug);
     const page = project?.title || (location.pathname === "/about" ? "About" : location.pathname === "/works" || location.pathname === "/nav" ? "Works" : location.pathname === "/privacy-policy" ? "Privacy policy" : "");
@@ -67,14 +60,15 @@ export default function SiteShell(){
       return () => cancelAnimationFrame(frame);
     }
   }, [location.pathname,location.hash]);
-  useReveal(shell, location.pathname);
-  useParallax(shell, location.pathname);
+  useReveal(shell, location.pathname+":"+(published?.revision||0));
+  useParallax(shell, location.pathname+":"+(published?.revision||0));
   const archive = location.pathname === "/works" || location.pathname === "/nav";
   return <div ref={shell} className={"portfolio-v2" + (location.pathname === "/" ? " is-home" : " is-inner") + (archive ? " is-archive" : "")} id="top">
     <a href="#main-content" className="v2-skip">Skip to content</a>
     <div className="v2-grid-lines" aria-hidden="true"><i/><i/></div>
-    <SiteHeader/>
-    <main ref={main} id="main-content" tabIndex={-1}><div className="v2-route-content" key={location.pathname}><Outlet/></div></main>
-    <SiteFooter/>
+    {layout&&key?<DocumentStyles workspace={layout} pageKey={key}/>:null}
+    {layout?<NavigationTree layers={layout.documents["shared-nav"]} path={location.pathname}/>:<SiteHeader/>}
+    <main ref={main} id="main-content" tabIndex={-1}><div className="v2-route-content" key={location.pathname}>{layout&&key?<LayerTree layers={layout.documents[key]} path={location.pathname}/>:<Outlet/>}</div></main>
+    {layout?<LayerTree layers={layout.documents["shared-footer"]} path={location.pathname}/>:<SiteFooter/>}
   </div>;
 }

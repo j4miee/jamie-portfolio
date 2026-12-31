@@ -1,0 +1,12 @@
+html:has(.studio-canvas) { scrollbar-width:thin; }
+html:has(.studio-edit) { scroll-behavior:auto; }
+.studio-edit *, .studio-edit *::before,.studio-edit *::after { animation:none!important;transition:none!important; }
+.studio-edit .v2-hero-wordmark { pointer-events:auto; }
+.studio-edit .v2-index-preview { pointer-events:none; }
+.studio-edit [data-studio-layer] { cursor:default; }
+.studio-edit [data-studio-selected] { outline:2px solid #0d8bff!important; outline-offset:-1px; }
+.studio-edit [data-studio-selected].v2-sr-only { outline:none!important; }
+.studio-edit .v2-card-hover:has([data-studio-selected]),.studio-edit .v2-card-hover[data-studio-selected],.studio-edit .v2-index-preview:has([data-studio-selected]),.studio-edit .v2-index-preview[data-studio-selected] { opacity:1;transform:none; }
+.studio-edit .v2-index-row:has([data-studio-selected]) .v2-index-preview { z-index:1001; }
+.studio-edit .v2-marquee-track { animation:none!important; }
+.studio-edit .v2-project-card:hover img { scale:1; }

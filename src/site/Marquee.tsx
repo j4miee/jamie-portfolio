@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { disciplines } from "./content";
 
-export default function Marquee() {
+export default function Marquee({items=disciplines,speed:customSpeed,layerId,className=""}:{items?:string[];speed?:number;layerId?:string;className?:string}={}) {
   const track = useRef<HTMLSpanElement>(null);
   const firstGroup = useRef<HTMLSpanElement>(null);
   const [paused, setPaused] = useState(false);
@@ -14,7 +14,7 @@ export default function Marquee() {
     const measure = () => {
       if (disposed || !track.current || !firstGroup.current) return;
       const distance = firstGroup.current.getBoundingClientRect().width;
-      const speed = Math.max(48, Math.min(86, window.innerWidth * .045));
+      const speed = customSpeed || Math.max(48, Math.min(86, window.innerWidth * .045));
       if (distance) track.current.style.setProperty("--marquee-duration", (distance / speed) + "s");
     };
     measure();
@@ -22,7 +22,7 @@ export default function Marquee() {
     if (firstGroup.current) observer.observe(firstGroup.current);
     void document.fonts.ready.then(measure);
     return () => { disposed = true; observer.disconnect(); };
-  }, []);
+  }, [items,customSpeed]);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -31,9 +31,9 @@ export default function Marquee() {
     return () => preference.removeEventListener("change", update);
   }, []);
 
-  return <button type="button" className="v2-marquee" aria-label={(reduced ? "Disciplines: " : "Pause scrolling disciplines: ") + disciplines.join(", ")} aria-pressed={paused} disabled={reduced} data-paused={paused} title={reduced ? undefined : "Click or tap to pause / resume"} onClick={() => setPaused(value => !value)}>
+  return <button type="button" className={"v2-marquee "+className} data-studio-layer={layerId} aria-label={(reduced ? "Disciplines: " : "Pause scrolling disciplines: ") + items.join(", ")} aria-pressed={paused} disabled={reduced} data-paused={paused} title={reduced ? undefined : "Click or tap to pause / resume"} onClick={() => setPaused(value => !value)}>
     <span className="v2-marquee-track" ref={track} aria-hidden="true">
-      {[0,1].map(copy => <span key={copy} ref={copy === 0 ? firstGroup : undefined} className="v2-marquee-group">{disciplines.map(d => <span key={d}>{d}<i/></span>)}</span>)}
+      {[0,1].map(copy => <span key={copy} ref={copy === 0 ? firstGroup : undefined} className="v2-marquee-group">{items.map((d,i) => <span key={i}>{d}<i/></span>)}</span>)}
     </span>
   </button>;
 }

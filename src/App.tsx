@@ -7,9 +7,11 @@ import AboutPage from "./site/AboutPage";
 import ProjectPage from "./site/ProjectPage";
 import { NotFound, PrivacyPage } from "./site/UtilityPages";
 
+const StudioCanvas = lazy(() => import("./studio/Canvas"));
 const Admin = lazy(() => import("./site/AdminBoundary"));
 export default function App(){
  return <Routes>
+   <Route path="/__studio-canvas" element={<Suspense fallback={null}><StudioCanvas/></Suspense>}/>
    <Route path="/admin/*" element={<Suspense fallback={<p role="status">Loading administration…</p>}><Admin/></Suspense>}/>
    <Route element={<SiteShell/>}>
      <Route index element={<HomePage/>}/>
