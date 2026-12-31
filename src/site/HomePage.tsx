@@ -18,24 +18,24 @@ export default function HomePage() {
           </span>
         </h1>
       </div>
-      <a className="v2-scroll-circle" href="#intro" aria-label="Scroll to introduction"><Arrow direction="down"/></a>
+      <a className="v2-scroll-circle" href="#intro" aria-label="Scroll to introduction"><span className="v2-scroll-badge"><Arrow direction="down"/></span></a>
     </section>
-    <section className="v2-frame v2-intro" id="intro">
+    <section className="v2-frame v2-intro" id="intro" data-reveal="">
       <h2>MULTIMEDIA DESIGNER</h2>
       <p>Focussed on brand systems, motion, web<br className="v2-desktop-break"/> and experience design.</p>
       <a href={contact.cv} className="v2-pill v2-cv-link" target="_blank" rel="noreferrer">CV</a>
     </section>
     {featured && <section className="v2-bleed v2-featured" aria-label="Featured project"><ProjectCard project={featured} featured eager/></section>}
     <section className="v2-experience" aria-label="Experience">
-      {experience.map(item => <div className="v2-experience-row" key={item.organisation}><div className="v2-frame"><span>{item.role}</span><span>{item.organisation}</span><span>{item.year}</span></div></div>)}
+      {experience.map(item => <div className="v2-experience-row" key={item.organisation}><div className="v2-frame" data-reveal=""><span>{item.role}</span><span>{item.organisation}</span><span>{item.year}</span></div></div>)}
     </section>
     <section id="work" className="v2-work-section">
       <header className="v2-work-title"><div className="v2-frame"><h2>/ WORKS</h2></div></header>
-      <div className="v2-work-intro"><div className="v2-frame"><p>My work focusses primarily on brand identity, motion design but also extends into campaign, 3D design and web development.</p><span>2023-26</span></div></div>
+      <div className="v2-work-intro"><div className="v2-frame" data-reveal=""><p>My work focusses primarily on brand identity, motion design but also extends into campaign, 3D design and web development.</p><span>2023-26</span></div></div>
       <div className="v2-bleed v2-project-grid">{selectedProjects.map(p => <ProjectCard key={p.slug} project={p}/>)}</div>
     </section>
     <Marquee/>
-    <section className="v2-frame v2-all-work">
+    <section className="v2-frame v2-all-work" data-reveal="">
       <Link to="/works" className="v2-all-work-panel" aria-label="View all works"><span>All Works</span></Link>
     </section>
   </>;

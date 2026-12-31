@@ -16,6 +16,6 @@ export default function AboutPage() {
       <p className="v2-about-brands">In my current role, I have worked with a range of high visibility brands such as Barbour, Belstaff, Missguided and others.</p>
     </section>
     <Marquee/>
-    <div className="v2-about-portrait-row"><div className="v2-frame"><figure className="v2-portrait" data-reveal=""><img src="/assets/portfolio/portrait.webp" alt="Portrait of Jamie Gough" width="596" height="596"/></figure></div></div>
+    <div className="v2-about-portrait-row"><div className="v2-frame"><figure className="v2-portrait" data-reveal="" data-parallax="crop"><img src="/assets/portfolio/portrait.webp" alt="Portrait of Jamie Gough" width="596" height="596"/></figure></div></div>
   </article>;
 }
